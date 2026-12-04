@@ -9,7 +9,7 @@
  */
 const SITE = "https://naijaouting-ng.vercel.app";
 const slug = s => String(s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-const esc = s => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const esc = s => String(s || "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n");
 const ymd = s => s.replace(/-/g, "");
 const nextDay = s => { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 const STAMP = s => s.replace(/[-:]/g, "").replace(/\.\d+/, "").slice(0, 15) + "Z";
@@ -32,8 +32,8 @@ function addHours(day, hm, h) {
 
 module.exports = async (req, res) => {
   const q = req.query || {};
-  const city = slug(String(q.city || "all").replace(/\.ics$/, "")) || "all";
-  const toks = String(q.cats || "all").replace(/\.ics$/, "").split(",").map(slug).filter(Boolean);
+  const city = slug(String(q.city || "all").slice(0, 60).replace(/\.ics$/, "")) || "all";
+  const toks = String(q.cats || "all").replace(/\.ics$/, "").slice(0, 300).split(",").map(slug).filter(Boolean).slice(0, 20);
   const free = toks.includes("free"), cats = toks.filter(t => t !== "free" && t !== "all");
   let feed;
   try {

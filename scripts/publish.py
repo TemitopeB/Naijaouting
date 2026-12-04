@@ -101,7 +101,8 @@ def load_events(offline):
         b.close()
     seen, out = set(), []
     for e in ev:
-        if e["k"] in seen:
+        # the slug becomes a folder name: only plain letters, digits and dashes, ending in the date
+        if e["k"] in seen or not re.fullmatch(r"[a-z0-9-]{1,80}-\d{4}-\d{2}-\d{2}", e["k"]):
             continue
         seen.add(e["k"])
         out.append(e)
@@ -280,8 +281,8 @@ def load_picture(src):
                 data = r.read(8_000_000)
             im = Image.open(io.BytesIO(data))
         else:
-            p = ROOT / ("events/" + src if src.startswith("flyers/") else src.lstrip("/").split("?")[0])
-            if not p.exists():
+            p = (ROOT / ("events/" + src if src.startswith("flyers/") else src.lstrip("/").split("?")[0])).resolve()
+            if not p.is_relative_to(ROOT.resolve()) or not p.exists():  # only pictures inside the site
                 return None
             im = Image.open(p)
         im.load()

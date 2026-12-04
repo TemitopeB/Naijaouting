@@ -3,7 +3,8 @@ Daily re-check: looks again at the official page of every upcoming event and spo
 cancellations, postponements, new dates, venue changes and sold-out notices.
 
 Clear changes are applied on the site straight away: Eventbrite's own data, or a sentence copied
-from the official page (or a news report) that really is on that page, with high confidence.
+from the official page (or a report from an established Nigerian news outlet) that really is on
+that page, with high confidence. Web-search findings from any other site wait in Review.
 Each one is also listed in Review ("Updated on the site by the daily check") with the page link,
 the exact sentence and an Undo button. Less certain findings wait in Review for one tap.
 Set RECHECK_AUTO_APPLY=0 to go back to suggestions only.
@@ -346,10 +347,33 @@ def site_hash(s):
     return h
 
 
+# Web-search findings can come from any page, and anyone can publish a page saying an event is off.
+# So a search finding only goes live by itself when it comes from an established Nigerian news outlet;
+# anything else waits in Review for a person to look at.
+TRUSTED_NEWS = re.compile(r"(^|\.)(punchng\.com|vanguardngr\.com|premiumtimesng\.com|thecable\.ng|guardian\.ng|"
+                          r"channelstv\.com|thisdaylive\.com|dailytrust\.com|businessday\.ng|pulse\.ng|legit\.ng|"
+                          r"tribuneonlineng\.com|leadership\.ng|thenationonlineng\.net|bellanaija\.com|nairametrics\.com|"
+                          r"techcabal\.com|arise\.tv|tvcnews\.tv|independent\.ng|dailypost\.ng|sunnewsonline\.com|"
+                          r"blueprint\.ng|notjustok\.com|nan\.ng)$", re.I)
+
+
 def sure_enough(r):
-    """Only clear, verified findings go live by themselves: Eventbrite's own data, or a sentence copied
-    from the official page / a news source that really is on that page, with high confidence."""
-    return r.get("how") == "eventbrite" or (r.get("how") in ("page", "search") and r.get("confidence", 0) >= 0.85)
+    """Only clear, verified findings go live by themselves: Eventbrite's own data, a sentence copied from
+    the event's own official page, or one from a trusted news outlet, each really on that page, with high confidence."""
+    if r.get("how") == "eventbrite":
+        return True
+    if r.get("confidence", 0) < 0.85:
+        return False
+    if r.get("how") == "page":
+        return True
+    return r.get("how") == "search" and bool(TRUSTED_NEWS.search(host(r.get("url", ""))))
+
+
+def clean_public(s, n=90):
+    """Text that appears on the site by itself: no links, emails, phone numbers or @handles."""
+    s = re.sub(r"(https?://|www\.)\S+|\S+@\S+|@\w+|\+?\d[\d\s().-]{7,}\d", "", str(s or ""))
+    s = re.sub(r"[<>{}\[\]`|\\]", "", s)
+    return re.sub(r"\s+", " ", s).strip(" ,.;:-")[:n]
 
 # ---------------- suggestions ----------------
 def human_date(d):
@@ -365,9 +389,9 @@ def make_item(e, url, r):
     public = ""
     if st == "postponed" and r.get("new_date"):
         public = "New date: " + human_date(r["new_date"])
-    elif st == "venue" and r.get("new_venue"):
-        public = "Now at " + r["new_venue"]
-    note = "Daily check: the official page says it is " + LABEL[st] + ((" (" + public[0].lower() + public[1:] + ")") if public else "")
+    elif st == "venue" and clean_public(r.get("new_venue")):
+        public = "Now at " + clean_public(r.get("new_venue"))
+    note = "Daily check: " + ("a news report says" if r.get("how") == "search" else "the official page says") + " it is " + LABEL[st] + ((" (" + public[0].lower() + public[1:] + ")") if public else "")
     return {"iid": f"{int(time.time() * 1000)}-{hashlib.md5((e['n'] + st + url).encode()).hexdigest()[:5]}",
             "eid": e["id"], "name": e["n"], "kind": "status", "st": st, "by": "check", "note": note,
             "url": url, "quote": r.get("quote", ""), "snote": public, "contact": "",
