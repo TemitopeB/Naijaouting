@@ -507,6 +507,20 @@ body>footer{margin-top:var(--sec)!important}
 /* phones: 16px in the Where/When boxes so tapping them never zooms or shifts the page */
 @media (max-width:760px){select,input,textarea{font-size:16px!important}}
 </style>
+<style id="type-v3">
+/* type scale v3 (4 Dec 2026): headline brought in line with calmer reference sites (about 52px on a laptop, 32px on a phone,
+   medium weight, two lines); body text and buttons up to 16px on computers so reading text is not smaller than the headline suggests. */
+.hp h1{font-size:clamp(36px,3.5vw,54px)!important;font-weight:500!important;line-height:1.06!important;letter-spacing:-.025em!important;max-width:19ch!important;text-wrap:balance}
+@media (min-width:761px){
+ .bx p,.og2 p,.steps li,.og1 p{font-size:16px!important}
+ .btn{font-size:16px!important}
+ .btn.sm{font-size:15px!important}
+ .top nav,.lsi{font-size:15px!important}
+}
+@media (max-width:760px){
+ .hp h1{font-size:32px!important;line-height:1.08!important;max-width:none!important}
+}
+</style>
 </head>
 <body>
 <header class="top" id="top"><div class="w">
