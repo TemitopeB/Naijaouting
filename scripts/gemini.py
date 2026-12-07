@@ -137,10 +137,11 @@ def model():
     raise QuotaError("every available Gemini model is out of free quota for now")
 
 
-# Google Search grounding is free (500 requests a day) only on the 2.5 Flash models; newer Flash
-# models need a paid plan for it. Searches therefore try these first.
+# Web searches try the newest Flash models first: on the paid plan they include 5,000 free searches
+# a month (shared across Gemini 3 and newer). On the free plan those refuse, and the 2.5 Flash
+# models, which allow some free searches, are tried next.
 def search_models():
-    """2.5 Flash models this key can use (any variant name), newest first, then the usual ones."""
+    """Newest Flash models first, then 2.5 Flash models this key can use (any variant name)."""
     names, token = [], ""
     while True:
         j = _call("GET", "/models?pageSize=200" + (f"&pageToken={token}" if token else ""))
@@ -151,7 +152,9 @@ def search_models():
     two5 = [n for n in names if re.search(r"gemini-2\.5-flash", n) and not re.search(r"image|tts|audio|live", n)]
     two5.sort(key=lambda n: ("lite" in n, "preview" in n, -len(n)))
     print("  models for web search:", ", ".join(x.split("/")[-1] for x in two5[:6]) or "(no 2.5 Flash model on this key)")
-    return two5[:4] + [m for m in candidates()[:2] if m not in two5]
+    newest = [m for m in candidates() if "lite" not in m and m not in two5][:2]
+    print("  search order:", ", ".join(x.split("/")[-1] for x in newest + two5[:4]))
+    return newest + two5[:4]
 
 
 def ask(prompt, search=False, temperature=0.2, models=None):
@@ -167,7 +170,7 @@ def ask(prompt, search=False, temperature=0.2, models=None):
             try:
                 j = _call("POST", f"/{m}:generateContent", body)
                 break
-            except (QuotaError, SlowError) as ex:
+            except GeminiError as ex:  # quota, slow-down or "not available on this plan": try the next one
                 last = ex
                 QUOTA_LOG.append(f"{m.split('/')[-1]}{' + Google Search' if search else ''}: {ex}")
         else:
