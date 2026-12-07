@@ -1,5 +1,5 @@
 {
-"updated": "7 Dec 2026, 3:06 pm WAT",
+"updated": "7 Dec 2026, 3:12 pm WAT",
 "items": [
 {
 "c": "Politics",
@@ -51,6 +51,13 @@
 "u": "https://www.channelstv.com/2026/12/07/the-attack-is-becoming-a-trend-plateau-govt-calls-for-state-police-to-resolve-crisis/"
 },
 {
+"c": "Business",
+"t": "I’m broke’: Taribo West cries out over alleged takeover of five properties",
+"s": "BusinessDay",
+"d": "2026-12-07",
+"u": "https://businessday.ng/sports/article/im-broke-taribo-west-cries-out-over-alleged-takeover-of-five-properties/"
+},
+{
 "c": "Security",
 "t": "POWA empowers police wives in Lagos",
 "s": "Punch",
@@ -93,6 +100,13 @@
 "u": "https://www.vanguardngr.com/2026/12/meet-17-year-old-emmanuella-ogbonnayah-who-debuted-as-anchor-on-ait-world-news/"
 },
 {
+"c": "Sports",
+"t": "Nigeria’s defence manufacturers seek bigger role in military procurement",
+"s": "BusinessDay",
+"d": "2026-12-07",
+"u": "https://businessday.ng/news/article/nigerias-defence-manufacturers-seek-bigger-role-in-military-procurement/"
+},
+{
 "c": "Health",
 "t": "Tinubu orders annual reports on Nigeria’s antimicrobial resistance response",
 "s": "Premium Times",
@@ -100,18 +114,25 @@
 "u": "https://www.premiumtimesng.com/health/health-interviews/930727-tinubu-orders-annual-reports-on-nigerias-antimicrobial-resistance-response.html"
 },
 {
+"c": "Business",
+"t": "Mastercard research finds Africa’s SMEs are ready to grow, with nine in 10 seeing value in support to turn ambition into progress",
+"s": "BusinessDay",
+"d": "2026-12-07",
+"u": "https://businessday.ng/supported/article/mastercard-research-finds-africas-smes-are-ready-to-grow-with-nine-in-10-seeing-value-in-support-to-turn-ambition-into-progress/"
+},
+{
+"c": "Security",
+"t": "Dangote bets on rice with $150m Jigawa mill amid sector-wide shutdown",
+"s": "BusinessDay",
+"d": "2026-12-07",
+"u": "https://businessday.ng/agriculture/article/dangote-bets-on-rice-with-150m-jigawa-mill-amid-sector-wide-shutdown/"
+},
+{
 "c": "Security",
 "t": "Police Strengthen PPROs’ Capacity Against GBV, Fake News",
 "s": "Channels TV",
 "d": "2026-12-07",
 "u": "https://www.channelstv.com/2026/12/07/police-strengthen-ppros-capacity-against-gbv-fake-news/"
-},
-{
-"c": "Security",
-"t": "Zelenskiy warns UK of possible Russian hybrid attacks",
-"s": "Daily Post",
-"d": "2026-12-07",
-"u": "https://dailypost.ng/2026/12/07/zelenskiy-warns-uk-of-possible-russian-hybrid-attacks/"
 },
 {
 "c": "Business",
@@ -128,32 +149,11 @@
 "u": "https://dailypost.ng/2026/12/07/who-hails-nigerias-42-days-without-new-ebola-case/"
 },
 {
-"c": "Business",
-"t": "FG identifies investor for proposed $2bn Ajaokuta Steel revival",
-"s": "BusinessDay",
-"d": "2026-12-07",
-"u": "https://businessday.ng/news/article/fg-identifies-investor-for-proposed-2bn-ajaokuta-steel-revival/"
-},
-{
 "c": "Entertainment",
 "t": "Marcus Rashford Returns to team training following injury recovery",
 "s": "Notjustok",
 "d": "2026-12-07",
 "u": "https://notjustok.com/sports/marcus-rashford-returns-to-manchester-united-training/"
-},
-{
-"c": "Business",
-"t": "Explainer: What happens to your shares when a company delists from NGX",
-"s": "BusinessDay",
-"d": "2026-12-07",
-"u": "https://businessday.ng/companies/article/explainer-what-happens-to-your-shares-when-a-company-delists-from-ngx/"
-},
-{
-"c": "Health",
-"t": "RIGO bets on young entrepreneurs to strengthen Nigeria’s healthcare sector",
-"s": "BusinessDay",
-"d": "2026-12-07",
-"u": "https://businessday.ng/bd-weekender/entrepreneurship/article/rigo-bets-on-young-entrepreneurs-to-strengthen-nigerias-healthcare-sector/"
 },
 {
 "c": "Entertainment",
@@ -177,13 +177,6 @@
 "u": "https://www.bellanaija.com/2026/12/priscilla-ojo-the-four-premiere-maternity-look/"
 },
 {
-"c": "Economy",
-"t": "Oyedele defends Nigeria’s debt profile, says borrowing sustains economy",
-"s": "BusinessDay",
-"d": "2026-12-07",
-"u": "https://businessday.ng/news/article/oyedele-defends-nigerias-debt-profile-says-borrowing-sustains-economy/"
-},
-{
 "c": "Entertainment",
 "t": "Morgan Rogers defends Cole Palmer's poor form",
 "s": "Notjustok",
@@ -196,13 +189,6 @@
 "s": "Vanguard",
 "d": "2026-12-07",
 "u": "https://www.vanguardngr.com/2026/12/inuwa-presents-n640-2bn-2027-budget-pledges-orderly-transition/"
-},
-{
-"c": "Entertainment",
-"t": "Full list: Kane, Mbappé, Messi, Bellingham lead 2026 Globe Soccer Awards shortlist",
-"s": "Vanguard",
-"d": "2026-12-07",
-"u": "https://www.vanguardngr.com/2026/12/full-list-kane-mbappe-messi-bellingham-lead-2026-globe-soccer-awards-shortlist/"
 },
 {
 "c": "Entertainment",
@@ -226,11 +212,25 @@
 "u": "https://www.bellanaija.com/2026/12/bn-2026-epilogues-fajolu-tolulope/"
 },
 {
+"c": "Health",
+"t": "Updated: Nigeria declares end of Ebola outbreak",
+"s": "Premium Times",
+"d": "2026-12-07",
+"u": "https://www.premiumtimesng.com/health/health-news/930674-nigeria-declares-end-of-ebola-outbreak.html"
+},
+{
 "c": "Entertainment",
 "t": "Wesley Fofana reportedly set to leave Chelsea",
 "s": "Notjustok",
 "d": "2026-12-07",
 "u": "https://notjustok.com/sports/wesley-fofana-reportedly-set-to-leave-chelsea/"
+},
+{
+"c": "Entertainment",
+"t": "Queen Geradzzy Introduces Her Sound With Four-Track Debut EP “The Girl I Became”",
+"s": "BellaNaija",
+"d": "2026-12-07",
+"u": "https://www.bellanaija.com/2026/12/queen-geradzzy-the-girl-i-became-debut-ep/"
 },
 {
 "c": "Sports",
