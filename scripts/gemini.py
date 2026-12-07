@@ -78,7 +78,11 @@ def _call(method, path, body=None, tries=3, timeout=45):
                 time.sleep(10 * (n + 1))
                 continue
             if e.code in (404, 500, 503):
-                raise SlowError(f"HTTP {e.code}: model not available right now")
+                try:
+                    why = json.loads(raw).get("error", {}).get("message", "")[:160]
+                except Exception:
+                    why = raw[:160]
+                raise SlowError(f"HTTP {e.code}: model not available right now ({why})")
             raise GeminiError(f"HTTP {e.code}: {raw[:300]}")
         except (urllib.error.URLError, TimeoutError, socket.timeout, ConnectionError) as e:
             if n < tries - 1 and not isinstance(e, (TimeoutError, socket.timeout)):

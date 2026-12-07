@@ -492,7 +492,7 @@ def main():
             r = search_check(e)
         except gemini.GeminiError as ex:
             log(f"  Gemini search unavailable ({str(ex)[:120]}); stopping web searches for today")
-            for q_ in gemini.QUOTA_LOG[-2:]:
+            for q_ in gemini.QUOTA_LOG[-6:]:
                 log("    limit hit: " + q_[:220])
             break
         searched += 1
