@@ -1,5 +1,5 @@
 name: Site check
-# Manual check that the live website answers, from outside (run it from the Actions tab).
+# Manual check that the live website answers and opens quickly, from outside (run it from the Actions tab).
 on:
   workflow_dispatch:
 permissions:
@@ -12,10 +12,41 @@ jobs:
         run: |
           for p in / /events/ /sw.js /js/pwa.js /data/feed.json /cal/lagos/music.ics; do
             printf '%-22s ' "$p"
-            curl -s -o /tmp/body -w '%{http_code} %{time_total}s %{size_download}B %{redirect_url}\n' -A "NaijaOuting-sitecheck" "https://naijaouting-ng.vercel.app$p"
+            curl -s -o /tmp/body --compressed -w '%{http_code} %{time_total}s %{size_download}B\n' -A "NaijaOuting-sitecheck" "https://naijaouting-ng.vercel.app$p"
           done
-          echo "--- events page markers ---"
-          curl -s "https://naijaouting-ng.vercel.app/events/" | grep -o 'id="ftladd"\|name="linkl"\|id="addrow-v1"' | sort | uniq -c
           curl -s "https://naijaouting-ng.vercel.app/sw.js" | grep -o 'VERSION = "v[0-9]*"'
-          echo "--- DNS ---"
-          getent hosts naijaouting-ng.vercel.app || true
+      - name: Open the site in a real browser
+        run: |
+          pip install -q playwright >/dev/null && python -m playwright install --with-deps chromium >/dev/null 2>&1
+          cat > /tmp/open.py <<'PY'
+          import time
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for label, vp in [("phone", {"width": 390, "height": 844}), ("computer", {"width": 1366, "height": 800})]:
+                  ctx = b.new_context(viewport=vp)
+                  pg = ctx.new_page()
+                  slow, errs = [], []
+                  pg.on("requestfinished", lambda r: slow.append((r.timing.get("responseEnd", 0), r.url[:110])))
+                  pg.on("requestfailed", lambda r: errs.append("FAILED " + r.url[:110] + " " + str(r.failure)))
+                  pg.on("pageerror", lambda e: errs.append("JS ERROR " + str(e)[:200]))
+                  for visit in (1, 2):
+                      t = time.time()
+                      pg.goto("https://naijaouting-ng.vercel.app/events/", wait_until="domcontentloaded", timeout=60000)
+                      dcl = time.time() - t
+                      try:
+                          pg.wait_for_function("document.querySelectorAll('#view [data-id]').length>3", timeout=60000)
+                          shown = f"{time.time() - t:.1f}s"
+                      except Exception:
+                          shown = "events never appeared"
+                      print(f"{label} visit {visit}: page ready {dcl:.1f}s, events showing {shown}")
+                      pg.wait_for_timeout(3000)
+                  print("  slowest requests:")
+                  for ms, u in sorted(slow, reverse=True)[:6]:
+                      print(f"    {ms/1000:5.1f}s  {u}")
+                  for e in errs[:8]:
+                      print("  " + e)
+                  ctx.close()
+              b.close()
+          PY
+          python /tmp/open.py
