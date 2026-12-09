@@ -92,7 +92,7 @@ def load_events(offline):
             return dedupeEv(allRaw()).filter(v=>!v.hide&&!v.pend&&(v.e&&v.e!=='?'?v.e:v.s)>=cut).map(v=>{
               const a=access(v),en=entLabel(v),x=stOf(v),L=(a.l||[]).filter(l=>/^https:\\/\\//.test(l[1]||''));
               return {k:evSlug(v),n:v.name,c:v.cat,ci:v.city,stt:v.state||'',s:v.s,e:(v.e&&v.e!=='?'?v.e:v.s),
-                ve:v.venue||'',t:v.time||'',f:en[0]||'',fr:en[1]?1:0,at:a.t,p:a.p||'',lk:L.length?L[0][1]:'',
+                ve:v.venue||'',t:v.time||'',f:en[0]||'',fr:en[1]?1:0,at:a.t,p:a.p||'',lk:L.length?L[0][1]:'',lx:L.slice(1,6).map(l=>[String(l[0]||'').slice(0,60),l[1]]),
                 im:safeImg(v.img)||'',ab:String(v.about||'').slice(0,600),onl:v.online?1:0,pl:v.plat||'',
                 st:x&&x.st!=='ok'?x.st:'',sn:x&&x.st!=='ok'?(x.note||''):'',vx:vxOf(v).slice(0,5).map(o=>[o.venue||'',o.city||'']),
                 cl:cc(v.cat),cv:coverImg(v.cat)||''}})}""",
@@ -460,6 +460,9 @@ def event_page(e, ver):
     btns = ""
     if e["lk"] and e["st"] != "cancelled":
         btns += f'<a class="b p" href="{esc(e["lk"])}" target="_blank" rel="noopener">{esc(ticket_label(e))}</a>'
+        for name, url in e.get("lx") or []:  # extra official ticket links
+            if re.match(r"https://", url or ""):
+                btns += f'<a class="b" href="{esc(url)}" target="_blank" rel="noopener">{esc(name or host(url))} ↗</a>'
     btns += f'<a class="b{"" if btns else " p"}" href="{esc(app)}">Directions, save and more details</a>'
     city_link = f"/events/#v=events&city={urllib.parse.quote(e['ci'])}" if not e["onl"] else "/events/#v=online"
     more = f"More events in {e['ci']}" if not e["onl"] else "More online events"

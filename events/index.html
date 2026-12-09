@@ -1731,7 +1731,7 @@ html.app .zctl{bottom:10px;right:10px}html.app .zctl button{width:34px;height:34
 #form label.fonl{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;cursor:pointer;font-weight:400}
 #form label.fonl input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ac)}
 #form label.fonl>span{display:flex;flex-direction:column;gap:2px}#form label.fonl b{font-size:15px}
-#form .fplatl{display:none}#form.isonl .fplatl{display:flex}#form.isonl .fcityl,#form.isonl .fvenl,#form.isonl .fvx,#form.isonl .fvxadd{display:none}
+#form .fplatl{display:none}#form.isonl .fplatl{display:flex}#form.isonl .fcityl,#form.isonl .fvenl,#form.isonl .fvx,#form.isonl .fvxadd{display:none} #form.isonl #ftl:not(:empty){display:flex}#form.isonl #ftladd:not([hidden]){display:inline-flex}
 
 /* ===== "This event has ended" page ===== */
 .endp{max-width:1100px}
@@ -2597,7 +2597,8 @@ html:not(.app) #side .nav.on .cnt{background:var(--ac);color:#fff}
  <div class="fvx" id="fvx"></div><button type="button" class="fvxadd" id="fvxadd"><span aria-hidden="true">+</span> Add another venue <span class="opt">optional</span></button>
  <div class="row2"><label><span class="lt">Start date <span class="rq">Required</span></span><input name="s" type="date" required></label><label><span class="lt">End date <span class="opt">if longer</span></span><input name="e" type="date"></label></div>
  <div class="row2"><label>Time<input name="time" placeholder="e.g. 7pm"></label><label>Entry or price<input name="fee" placeholder="e.g. Free, ₦10,000, Free with RSVP"></label></div>
- <label>Official ticket or info link<input name="link" type="url" placeholder="https://"><span class="fuph">Where people buy tickets or register. No resale links.</span></label>
+ <div class="row2 ftl1"><label>Official ticket or info link<input name="link" type="url" placeholder="https://"><span class="fuph">Where people buy tickets or register. No resale links.</span></label><label><span class="lt">Button name <span class="opt">optional</span></span><input name="linkl" maxlength="60" placeholder="e.g. Tix.Africa, Regular"></label></div>
+ <div class="fvx" id="ftl"></div><button type="button" class="fvxadd" id="ftladd"><span aria-hidden="true">+</span> Add another ticket link <span class="opt">optional</span></button>
  <label>Short description<textarea name="about" rows="3" placeholder="One or two sentences about the event"></textarea></label>
  <label>Instagram post link (optional)<input name="ig" type="url" placeholder="https://www.instagram.com/p/…"></label>
  <label class="fup" hidden>Upload flyer<input name="flyer" id="fflyer" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"><span class="fuph" id="fuph">JPG, PNG or WebP, up to 5 MB.</span></label>
@@ -4750,6 +4751,13 @@ function nearLL(v){const a=evLL(v);if(!NEAR)return a;let best=a,bd=a?km(NEAR.lat
 function vxRow(x,i){x=x||{};return '<div class="fvxr"><div class="fvxh"><b>Venue '+(i+2)+'</b><button type="button" class="lnk fvxdel">Remove</button></div><label><span class="vh">Venue '+(i+2)+'</span><input class="vxv" maxlength="160" placeholder="Venue and area" value="'+esc(x.venue||"")+'"></label><div class="row2"><label>City<select class="vxc">'+Object.keys(CITY).concat(["Other"]).map(c=>'<option'+(c===(x.city||"")?" selected":"")+'>'+c+'</option>').join("")+'</select></label><label><span class="lt">Date here <span class="opt">if different</span></span><input class="vxs" type="date" value="'+esc(x.s||"")+'"></label></div></div>'}
 function vxFill(list){const b=$("#fvx");if(!b)return;b.innerHTML=(list||[]).map(vxRow).join("");vxNum()}
 function vxNum(){const rows=[...document.querySelectorAll("#fvx .fvxr")];rows.forEach((r,i)=>{const t=r.querySelector(".fvxh b");if(t)t.textContent="Venue "+(i+2)});const a=$("#fvxadd");if(a)a.hidden=rows.length>=5}
+function tlRow(x,i){x=x||["",""];return '<div class="fvxr ftlr"><div class="fvxh"><b>Ticket link '+(i+2)+'</b><button type="button" class="lnk ftldel">Remove</button></div><div class="row2"><label>Link<input class="tlu" type="url" inputmode="url" placeholder="https://" value="'+esc(x[1]||"")+'"></label><label><span class="lt">Button name <span class="opt">optional</span></span><input class="tll" maxlength="60" placeholder="e.g. VIP tables, Nairabox" value="'+esc(x[0]||"")+'"></label></div></div>'}
+function tlFill(list){const b=$("#ftl");if(!b)return;b.innerHTML=(list||[]).slice(0,5).map(tlRow).join("");tlNum()}
+function tlNum(){const rows=[...document.querySelectorAll("#ftl .ftlr")];rows.forEach((r,i)=>{const t=r.querySelector(".fvxh b");if(t)t.textContent="Ticket link "+(i+2)});const a=$("#ftladd");if(a)a.hidden=rows.length>=5}
+/* a readable button name when the admin leaves it empty */
+function tlName(u){const h=hostOf(u),K={"tix.africa":"Tix.Africa","eventbrite.com":"Eventbrite","eventbrite.co.uk":"Eventbrite","nairabox.com":"Nairabox","shows.ng":"Shows.ng","dice.fm":"DICE","ticketmaster.com":"Ticketmaster","instagram.com":"Instagram","paystack.com":"Paystack","paystack.shop":"Paystack","flutterwave.com":"Flutterwave","lu.ma":"Luma","luma.com":"Luma","forms.gle":"Google Form","docs.google.com":"Google Form","bit.ly":"Tickets","linktr.ee":"Linktree"};return K[h]||h||"Tickets"}
+/* the main link plus any extra rows → [[name, url], …]; first one stays the main link */
+function tlRead(main,mainName){const rows=[[String(mainName||"").trim(),String(main||"").trim()]].concat([...document.querySelectorAll("#ftl .ftlr")].map(r=>[r.querySelector(".tll").value.trim(),r.querySelector(".tlu").value.trim()]));const seen=new Set();return rows.filter(x=>/^https:\/\//i.test(x[1])&&safeUrl(x[1])&&!seen.has(x[1])&&seen.add(x[1])).slice(0,6).map(x=>[(x[0]||tlName(x[1])).slice(0,60),safeUrl(x[1])])}
 function vxRead(){return [...document.querySelectorAll("#fvx .fvxr")].map(r=>({venue:r.querySelector(".vxv").value.trim(),city:r.querySelector(".vxc").value,s:r.querySelector(".vxs").value||""})).filter(x=>x.venue).map(x=>Object.assign(x,{city:CITY[x.city]?x.city:""}))}
 function cleanEv(o){if(!o||typeof o!=="object")return o;const v=Object.assign({},o);
  if("vx" in v)v.vx=(Array.isArray(v.vx)?v.vx:[]).map(x=>({venue:String(x&&x.venue||"").trim().slice(0,160),city:CITY[x&&x.city]?x.city:"",s:/^\d{4}-\d{2}-\d{2}$/.test(x&&x.s||"")?x.s:""})).filter(x=>x.venue).slice(0,5);
@@ -5091,6 +5099,8 @@ $("#form").addEventListener("submit",async e=>{e.preventDefault();const F=e.targ
  const onl=!!f.get("online");const d={name:(f.get("name")||"").trim(),cat:f.get("cat"),s:f.get("s"),e:f.get("e")||f.get("s"),venue:onl?"":(f.get("venue")||"").trim(),city:onl?"Online":f.get("city"),state:"",fee:(f.get("fee")||"").trim()||SEE,about:(f.get("about")||"").trim()||(eid||ADMIN?"":"Submitted by the organiser."),link:/^https:\/\//i.test(f.get("link")||"")?f.get("link"):"",img:safeImg((f.get("img")||"").trim()),time:(f.get("time")||"").trim()};
  if(onl){d.online=1;d.plat=PLATS.includes(f.get("plat"))?f.get("plat"):"Online"}
  {const vx=onl?[]:vxRead();if(vx.length||eid)d.vx=vx}
+ {const bad=[...document.querySelectorAll("#ftl .tlu")].find(i=>i.value.trim()&&!(/^https:\/\//i.test(i.value.trim())&&safeUrl(i.value.trim())));if(bad){toast("Check the extra ticket link. It should start with https://");bad.focus();return}
+  const tl=tlRead(f.get("link"),f.get("linkl"));if(tl.length){d.link=tl[0][1]}if(tl.length>1||(tl.length&&(f.get("linkl")||"").trim()))d.tl=tl;else if(eid)d.tl=[]}
  if(d.e<d.s){toast("The end date is before the start date.");return}
  if(!ADMIN&&riskOf(d).rej){toast("We can’t list this. NaijaOuting doesn’t list money-making schemes, trading signals, paid grants or loans, miracle cures, betting, or events that ask for bank details.");return}
  const igu=(f.get("ig")||"").trim();if(/^https:\/\/(www\.)?instagram\.com\//i.test(igu)){const m=igu.match(/instagram\.com\/([^\/?#]+)\/?$/);d.ig=[m&&!/^(p|reel|tv)$/.test(m[1])?m[1]:"",igu]}
@@ -5129,7 +5139,7 @@ function revBack(){const p=$("#revpill");if(p)p.hidden=true;if(REVBACK&&ADMIN){R
 function outcome(uid,iid,name,st){return inOrder("outcomes/"+uid,async()=>{try{const r=DB.doc("outcomes/"+uid),sn=await r.get(),it=(sn.exists&&sn.data().items||[]).filter(x=>x.iid!==iid).slice(-80);it.push({iid,n:name||"",st,at:new Date().toISOString()});await r.set({items:it})}catch(x){}})}
 function revDrop(sid,saved){const v=PEND.find(x=>x.sid===sid);if(!v||!DB)return Promise.resolve();revHide(sid);return Promise.resolve(saved).then(()=>Promise.all([qDrop("submissions",v),outcome(v.uid,v.iid,v.name,"approved")])).catch(e=>{revUnhide(sid,"submissions");throw e})}
 function revEdit(sid){const v=PEND.find(x=>x.sid===sid);if(!v)return;revLeave();openForm(null);REVEDIT=sid;const E=$("#form").elements,set=(k,val)=>{if(E[k]&&val!=null&&val!=="")E[k].value=val};
- set("name",v.name);if(CAT[v.cat])E.cat.value=v.cat;if(CITY[v.city])E.city.value=v.city;set("venue",v.venue);set("s",v.s);if(v.e&&v.e!==v.s)set("e",v.e);set("time",v.time);if(v.fee&&v.fee!==SEE)set("fee",v.fee);set("about",v.about);set("link",v.link);set("img",v.img);vxFill(vxOf(v));
+ set("name",v.name);if(CAT[v.cat])E.cat.value=v.cat;if(CITY[v.city])E.city.value=v.city;set("venue",v.venue);set("s",v.s);if(v.e&&v.e!==v.s)set("e",v.e);set("time",v.time);if(v.fee&&v.fee!==SEE)set("fee",v.fee);set("about",v.about);{const T=Array.isArray(v.tl)&&v.tl.length?v.tl:null;set("link",T?T[0][1]:v.link);set("linkl",T?T[0][0]:"");tlFill(T?T.slice(1):[])}set("img",v.img);vxFill(vxOf(v));
  $("#form h2").textContent="Check and approve";$("#fbtn").textContent="Approve and publish"}
 function renderRev(){const hid=Object.values(OVR).filter(o=>o.hide);$("#revlist").innerHTML='<div class="otools"><div><b>Add events</b><span class="sm">Publish straight to the site. Only you see these tools.</span></div><div class="act" style="margin:0"><button class="btn p" data-a="ffopen">Find flyers</button><button class="btn" data-a="impopen">Import events</button><button class="btn" data-a="submit">Add one event</button></div></div>'+dupSiteHtml()+
  (hid.length?'<div class="h3" style="margin:12px 0 0">Removed events</div>'+hid.map(o=>'<div class="rv"><b>'+esc(o.name)+'</b><div class="act" style="margin:6px 0 0"><button class="btn" data-a="arest" data-v="'+esc(o.oid)+'">Restore</button></div></div>').join(""):"")+
@@ -5371,7 +5381,9 @@ function onlForm(){const F=$("#form");if(!F)return;const sel=$("#fplat");if(sel&
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="fonl")onlForm()});
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("#fvxadd")){e.preventDefault();const b=$("#fvx"),n=b.querySelectorAll(".fvxr").length;if(n>=5)return;const c=fe("city");b.insertAdjacentHTML("beforeend",vxRow({city:c&&c.value||""},n));vxNum();const r=b.lastElementChild;r&&r.querySelector(".vxv").focus();return}
- const del=t.closest(".fvxdel");if(del){e.preventDefault();const r=del.closest(".fvxr");if(r)r.remove();vxNum()}});
+ const del=t.closest(".fvxdel");if(del){e.preventDefault();const r=del.closest(".fvxr");if(r)r.remove();vxNum();return}
+  if(t.closest("#ftladd")){e.preventDefault();const b=$("#ftl"),n=b.querySelectorAll(".ftlr").length;if(n>=5)return;b.insertAdjacentHTML("beforeend",tlRow(["",""],n));tlNum();const r=b.lastElementChild;r&&r.querySelector(".tlu").focus();return}
+  const tdel=t.closest(".ftldel");if(tdel){e.preventDefault();const r=tdel.closest(".ftlr");if(r)r.remove();tlNum()}});
 /* ---------- patch25: order, map key, cover variety ---------- */
 let LGO=false,CVN={};
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("lgd"))LGO=d.open},true);
@@ -5406,7 +5418,7 @@ function qDrop(col,v){return inOrder(col+"/"+v.uid,async()=>{const ref=DB.doc(co
 function modMsg(id){const v=MSG.find(x=>x.sid===id);if(!v||!DB)return;revHide(id);toast("Marked as done.");
  qDrop("messages",v).catch(()=>{revUnhide(id,"messages");toast("That didn’t save. Check your connection and try again.")})}
 function moderate(a,id){const isC=a==="dismiss",v=(isC?CORR:PEND).find(x=>x.sid===id);if(!v||!DB)return Promise.resolve();const col=isC?"corrections":"submissions";
- let o=null;if(a==="approve"){o={};["name","cat","s","e","venue","city","state","fee","about","link","img","time","ig","online","plat","vx"].forEach(k=>{if(v[k]!=null&&v[k]!=="")o[k]=v[k]});Object.assign(o,cleanEv(o));if(!o.name||!/^\d{4}-\d{2}-\d{2}$/.test(o.s||"")){toast("This submission is missing a name or date, so it can’t be approved.");return Promise.resolve()}o.rev=1;o.at=new Date().toISOString()}
+ let o=null;if(a==="approve"){o={};["name","cat","s","e","venue","city","state","fee","about","link","tl","img","time","ig","online","plat","vx"].forEach(k=>{if(v[k]!=null&&v[k]!=="")o[k]=v[k]});Object.assign(o,cleanEv(o));if(!o.name||!/^\d{4}-\d{2}-\d{2}$/.test(o.s||"")){toast("This submission is missing a name or date, so it can’t be approved.");return Promise.resolve()}o.rev=1;o.at=new Date().toISOString()}
  revHide(id);toast(a==="approve"?"Approved. It is now on the map.":a==="reject"?"Rejected and removed.":"Marked as done.");
  /* approve: the event is saved first; the submission is removed only once the event is safely saved */
  const job=(o?DB.collection("events").add(o):Promise.resolve()).then(()=>Promise.all([qDrop(col,v),!isC&&(a==="approve"||a==="reject")?outcome(v.uid,v.iid,v.name,a==="approve"?"approved":"rejected"):null]));
@@ -5428,8 +5440,8 @@ function moderate(a,id){const isC=a==="dismiss",v=(isC?CORR:PEND).find(x=>x.sid=
 let ASSETS=null;const IMP={rows:[],files:{},busy:0};
 const fe=n=>$("#form").elements.namedItem(n);
 function openForm(id){const F=$("#form");F.reset();REVEDIT=null;const v=id?all().find(x=>x.id===id):null;fe("eid").value=v?id:"";
- if(v){fe("name").value=v.name;fe("cat").value=v.cat;if(CITY[v.city])fe("city").value=v.city;fe("venue").value=v.venue||"";fe("s").value=v.s;fe("e").value=v.e&&v.e!==v.s?v.e:"";fe("time").value=v.time||"";fe("fee").value=v.fee&&v.fee!==SEE?v.fee:"";fe("about").value=v.about||"";fe("link").value=v.link||"";fe("img").value=v.img||"";fe("ig").value=v.ig&&v.ig[1]||"";fe("online").checked=!!v.online;if(v.online)fe("plat").value=v.plat||"Online"}
- vxFill(v?vxOf(v):[]);onlForm();
+ if(v){fe("name").value=v.name;fe("cat").value=v.cat;if(CITY[v.city])fe("city").value=v.city;fe("venue").value=v.venue||"";fe("s").value=v.s;fe("e").value=v.e&&v.e!==v.s?v.e:"";fe("time").value=v.time||"";fe("fee").value=v.fee&&v.fee!==SEE?v.fee:"";fe("about").value=v.about||"";{const T=Array.isArray(v.tl)&&v.tl.length?v.tl:null;fe("link").value=T?T[0][1]:(v.link||"");fe("linkl").value=T?T[0][0]:"";}fe("img").value=v.img||"";fe("ig").value=v.ig&&v.ig[1]||"";fe("online").checked=!!v.online;if(v.online)fe("plat").value=v.plat||"Online"}
+ vxFill(v?vxOf(v):[]);tlFill(v&&Array.isArray(v.tl)?v.tl.slice(1):[]);onlForm();
  $("#form h2").textContent=v?"Edit event":ADMIN?"Add an event":"Add event";$("#fbtn").textContent=v?"Save changes":ADMIN&&DB?"Publish now":"Send for review";
  $("#form .fnote").hidden=!!(ADMIN&&DB);$("#ffw").hidden=!!v;$("#ffst").textContent=FFDEF;$("#ffthumb").hidden=true;F.querySelectorAll(".af").forEach(x=>x.classList.remove("af"));$("#form .fup").hidden=!ASSETS;revLeave();$("#modal").hidden=false}
 
