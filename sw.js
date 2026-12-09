@@ -7,7 +7,7 @@
  * - The database (Supabase) and other websites are never cached here.
  * Change VERSION to make every phone refresh its saved copy.
  */
-const VERSION = "v114";
+const VERSION = "v115";
 // Pictures keep the same saved copy across updates (their file names change when the picture changes),
 // so a new version of the site doesn't make every phone download all the pictures again.
 const SHELL = `shell-${VERSION}`, MEDIA = "media-keep-1";
@@ -26,32 +26,6 @@ self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => ![SHELL, MEDIA, "no-data"].includes(k)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-
-/* The main pages (landing and events) open straight from the saved copy, so a weak connection doesn't
-   keep people waiting for the whole page. The latest copy downloads in the background; if it changed,
-   the open page is told and shows "NaijaOuting has been updated · Refresh". First visits and offline
-   use work as before. */
-function quickPage(e, req) {
-  const key = new URL(req.url); key.search = ""; key.hash = "";
-  if (key.pathname === "/events" || key.pathname === "/events/index.html") key.pathname = "/events/";
-  return caches.open(SHELL).then(c => c.match(key.href).then(hit => {
-    const net = fetch(req).then(res => {
-      if (res && res.ok && res.type === "basic") {
-        const fresh = res.clone();
-        const changed = hit && (hit.headers.get("etag") || "") !== (res.headers.get("etag") || "");
-        c.put(key.href, fresh).then(() => { if (changed) tellPages(key.pathname); }).catch(() => {});
-      }
-      return res;
-    });
-    if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
-    return net.catch(() => caches.match("/events/").then(r => r || Response.error()));
-  }));
-}
-function tellPages(path) {
-  self.clients.matchAll({ type: "window" }).then(cs => cs.forEach(cl => {
-    try { if (new URL(cl.url).pathname.replace(/index\.html$/, "") === path) cl.postMessage({ t: "page-updated" }); } catch (x) {}
-  }));
-}
 
 function networkFirst(req) {
   return fetch(req).then(res => {
@@ -84,7 +58,6 @@ self.addEventListener("fetch", e => {
   // the app instead of loading the preview page first (this helper only exists for people who've used it).
   const m = req.mode === "navigate" && url.pathname.match(/^\/e\/([^\/]+)\/?$/);
   if (m && m[1] !== "_" && m[1] !== "img") { e.respondWith(Response.redirect(new URL("/events/#e=" + m[1], location.origin).href, 302)); return; }
-  if (req.mode === "navigate" && /^\/(events\/?(index\.html)?)?$/.test(url.pathname)) { e.respondWith(quickPage(e, req)); return; }
   e.respondWith(networkFirst(req));
 });
 

@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* self-repair: if the offline helper ever stops answering (requests hang), remove it and reload once */
+(function(){var w=navigator.serviceWorker;if(!w||!w.controller)return;var ok=false,t=setTimeout(function(){if(ok)return;try{if(sessionStorage.getItem("no-heal"))return;sessionStorage.setItem("no-heal","1")}catch(e){}w.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}).then(function(){location.reload()},function(){})},12000);fetch("/robots.txt?ping="+Date.now(),{cache:"no-store"}).then(function(){ok=true;clearTimeout(t)},function(){ok=true;clearTimeout(t)})})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>NaijaOuting · What’s on in Nigeria</title>
 <meta name="description" content="Find concerts, parties, festivals, comedy and more across Nigeria, checked and linked to the official ticket seller.">
