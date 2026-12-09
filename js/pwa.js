@@ -17,10 +17,16 @@
         setInterval(check, 30 * 60 * 1000);
       }).catch(function () {});
     });
-    /* a new version has taken over: offer a refresh, or refresh quietly if the tab is in the background */
+    /* a new version has taken over (or the page opened from a saved copy that has since changed):
+       offer a refresh, or refresh quietly if the tab is in the background */
+    navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.t === "page-updated") updated(); });
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (!hadController) { hadController = true; return; }
-      if (document.hidden) { location.reload(); return; }
+      updated();
+    });
+    function updated() {
+      var busy = document.querySelector('#modal:not([hidden]), [role="dialog"]:not([hidden]), input:focus, textarea:focus');
+      if (document.hidden && !busy) { location.reload(); return; }
       if (document.getElementById("no-upd")) return;
       var b = document.createElement("div");
       b.id = "no-upd"; b.setAttribute("role", "status");
@@ -28,7 +34,7 @@
       b.innerHTML = '<span>NaijaOuting has been updated.</span><button type="button" style="border:0;border-radius:999px;padding:8px 14px;background:#1E9E6A;color:#fff;font:600 14px/1 system-ui,sans-serif;cursor:pointer">Refresh</button>';
       b.querySelector("button").addEventListener("click", function () { location.reload(); });
       document.body.appendChild(b);
-    });
+    }
   }
   var deferred = null;
   var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
