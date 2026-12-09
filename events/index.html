@@ -4782,7 +4782,7 @@ function cleanEv(o){if(!o||typeof o!=="object")return o;const v=Object.assign({}
  if("lb" in v){if(Array.isArray(v.lb))v.lb=v.lb.filter(x=>typeof x==="string"&&LBK.has(x)).slice(0,24);else delete v.lb}
  if(v.igx)v.igx=(Array.isArray(v.igx)?v.igx:[]).filter(u=>IGRX.test(u)).slice(0,60);
  for(const k in CAPS)if(typeof v[k]==="string"&&v[k].length>CAPS[k])v[k]=v[k].slice(0,CAPS[k]);return v}
-const safeImg=u=>/^(https:\/\/[^\s"'<>]+|\/_blob\/[0-9a-zA-Z_-]+|flyers\/[a-z0-9_-]+\.jpg)$/i.test(u||"")?u:"";
+const safeImg=u=>/^(https:\/\/[^\s"'<>]+|\/_blob\/[0-9a-zA-Z_-]+|flyers\/[a-z0-9_-]+\.jpg)$/i.test(u||"")&&!/^https:\/\/(www\.)?(instagram\.com|instagr\.am|facebook\.com|fb\.com|x\.com|twitter\.com|tiktok\.com)\//i.test(u)?u:""; /* a link to a social media post is a page, not a picture: show the category cover instead */
 function evHero(v){const a=v.s.split("-"),b=v.e.split("-"),one=v.s===v.e,d=new Date(v.s+"T00:00:00"),now=isLive(v),img=safeImg(v.img);
  const nd=Math.round((new Date(v.e+"T00:00:00")-new Date(v.s+"T00:00:00"))/864e5)+1,sm=a[1]===b[1];const de=new Date(v.e+"T00:00:00"),WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],mo=MON[+a[1]-1].toUpperCase()+(one||sm?"":" – "+MON[+b[1]-1].toUpperCase());
  const stamp='<div class="stamp2'+(one?"":" rng")+'" aria-label="'+esc(fd(v.s,v.e))+'"><span class="sb" aria-hidden="true"><i></i><i></i>'+mo+'</span><b aria-hidden="true">'+(+a[2])+(one?"":"<em>–</em>"+(+b[2]))+'</b><span class="sf" aria-hidden="true">'+(one?WD[d.getDay()]:DOW[d.getDay()]+" – "+DOW[de.getDay()]+" · "+nd+" days")+'</span></div>';
