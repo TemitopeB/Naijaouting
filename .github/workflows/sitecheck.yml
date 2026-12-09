@@ -41,6 +41,15 @@ jobs:
                           shown = "events never appeared"
                       print(f"{label} visit {visit}: page ready {dcl:.1f}s, events showing {shown}")
                       pg.wait_for_timeout(3000)
+                  for visit in (1, 2, 3):
+                      t = time.time()
+                      pg.goto("https://naijaouting-ng.vercel.app/", wait_until="domcontentloaded", timeout=60000)
+                      try:
+                          pg.wait_for_function("window.NO && NO.ev && NO.ev.length > 0", timeout=30000)
+                          print(f"{label} landing visit {visit}: event data loaded in {time.time() - t:.1f}s")
+                      except Exception:
+                          print(f"{label} landing visit {visit}: EVENT DATA NEVER LOADED")
+                      pg.wait_for_timeout(2000)
                   print("  slowest requests:")
                   for ms, u in sorted(slow, reverse=True)[:6]:
                       print(f"    {ms/1000:5.1f}s  {u}")
