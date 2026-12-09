@@ -1,4 +1,5 @@
 name: Site check
+# Manual check that the live website answers, from outside (run it from the Actions tab).
 on:
   workflow_dispatch:
 permissions:
@@ -6,32 +7,15 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Fetch live pages
+      - name: Check the live pages
         run: |
-          for p in / /events/ /sw.js /js/pwa.js; do
-            echo "$p -> $(curl -s -o /dev/null -w '%{http_code} %{time_total}s %{size_download}B' "https://naijaouting-ng.vercel.app$p")"
+          for p in / /events/ /sw.js /js/pwa.js /data/feed.json /cal/lagos/music.ics; do
+            printf '%-22s ' "$p"
+            curl -s -o /tmp/body -w '%{http_code} %{time_total}s %{size_download}B %{redirect_url}\n' -A "NaijaOuting-sitecheck" "https://naijaouting-ng.vercel.app$p"
           done
-      - name: Open the site like a first-time visitor
-        run: |
-          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1
-          cat > /tmp/t.py <<'PY'
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as p:
-              b = p.chromium.launch()
-              for name, vw in (("computer", {"width": 1366, "height": 800}), ("phone", {"width": 390, "height": 844})):
-                  pg = b.new_page(viewport=vw)
-                  errs = []
-                  pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
-                  pg.goto("https://naijaouting-ng.vercel.app/events/", wait_until="domcontentloaded", timeout=60000)
-                  pg.wait_for_timeout(8000)
-                  r = pg.evaluate("""()=>{let cards=document.querySelectorAll('.card,.ev,.tc,[data-id]').length;
-                     let f=null;try{openForm(null);document.getElementById('modal').hidden=false;const a=document.getElementById('ftladd');
-                     f={btn:!!a,shown:a&&a.getBoundingClientRect().height,linkl:!!document.querySelector('#form [name=linkl]')}}catch(e){f='error '+e}
-                     return {title:document.title,cards,form:f,events:(typeof all==='function')?all().length:-1}}""")
-                  print(name, r, "errors:", errs[:5])
-                  pg.close()
-              b.close()
-          PY
-          python /tmp/t.py
+          echo "--- events page markers ---"
+          curl -s "https://naijaouting-ng.vercel.app/events/" | grep -o 'id="ftladd"\|name="linkl"\|id="addrow-v1"' | sort | uniq -c
+          curl -s "https://naijaouting-ng.vercel.app/sw.js" | grep -o 'VERSION = "v[0-9]*"'
+          echo "--- DNS ---"
+          getent hosts naijaouting-ng.vercel.app || true
