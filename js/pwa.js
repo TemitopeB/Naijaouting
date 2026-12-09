@@ -8,7 +8,27 @@
 (function () {
   "use strict";
   if ("serviceWorker" in navigator) {
-    addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+    var hadController = !!navigator.serviceWorker.controller;
+    addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").then(function (reg) {
+        /* look for a new version when the tab comes back into view, and every 30 minutes */
+        function check() { try { reg.update(); } catch (x) {} }
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+        setInterval(check, 30 * 60 * 1000);
+      }).catch(function () {});
+    });
+    /* a new version has taken over: offer a refresh, or refresh quietly if the tab is in the background */
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) { hadController = true; return; }
+      if (document.hidden) { location.reload(); return; }
+      if (document.getElementById("no-upd")) return;
+      var b = document.createElement("div");
+      b.id = "no-upd"; b.setAttribute("role", "status");
+      b.style.cssText = "position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:999px;background:#0F1A15;color:#fff;font:500 14px/1.2 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 24px)";
+      b.innerHTML = '<span>NaijaOuting has been updated.</span><button type="button" style="border:0;border-radius:999px;padding:8px 14px;background:#1E9E6A;color:#fff;font:600 14px/1 system-ui,sans-serif;cursor:pointer">Refresh</button>';
+      b.querySelector("button").addEventListener("click", function () { location.reload(); });
+      document.body.appendChild(b);
+    });
   }
   var deferred = null;
   var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
