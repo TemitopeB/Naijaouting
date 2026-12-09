@@ -1,0 +1,20 @@
+name: Site check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch live pages
+        run: |
+          for p in / /events/ /sw.js /js/pwa.js /robots.txt; do
+            code=$(curl -s -o /tmp/p -w '%{http_code} %{time_total}s %{size_download}B' "https://naijaouting-ng.vercel.app$p")
+            echo "$p -> $code"
+          done
+          curl -s https://naijaouting-ng.vercel.app/events/ -o /tmp/ev.html
+          echo "ftladd: $(grep -c 'id="ftladd"' /tmp/ev.html)  linkl: $(grep -c 'name="linkl"' /tmp/ev.html)"
+          echo "sw: $(curl -s https://naijaouting-ng.vercel.app/sw.js | grep -o 'VERSION = "v[0-9]*"')"
+          curl -sI https://naijaouting-ng.vercel.app/events/ | grep -iE '^(HTTP|cache-control|age|x-vercel-cache|content-security)'
