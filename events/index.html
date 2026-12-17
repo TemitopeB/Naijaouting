@@ -5985,7 +5985,7 @@ const slugify=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-
 function csubPath(){return "/cal/"+(CSUB.city==="All"?"all":slugify(CSUB.city))+"/"+((CSUB.cats.length?CSUB.cats.map(slugify):["all"]).concat(CSUB.free?["free"]:[]).join(","))+".ics"}
 function csubName(){return "NaijaOuting · "+(CSUB.city==="All"?"All Nigeria":CSUB.city)+(CSUB.cats.length?" · "+CSUB.cats.join(", "):"")+(CSUB.free?" · Free":"")}
 function csubCount(){return all().filter(v=>(CSUB.city==="All"||v.city===CSUB.city)&&(!CSUB.cats.length||CSUB.cats.includes(v.cat))&&(!CSUB.free||isFree(v))).length}
-function csubBody(){const P=csubPath(),http=location.origin+P,wc="webcal://"+location.host+P,E=encodeURIComponent,n=csubCount();
+function csubBody(){const P=csubPath(),CH=/\.github\.io$/i.test(location.hostname)?"naijaouting-ng.vercel.app":location.host /* the free GitHub copy has no calendar server: calendar apps fetch the feed from the main site */,http="https://"+CH+P,wc="webcal://"+CH+P,E=encodeURIComponent,n=csubCount();
  const cities=Object.keys(CITY).filter(c=>c!=="Online");
  return '<label class="csl"><span>City</span><select class="sel" data-csub="city" aria-label="City">'+['<option value="All">All Nigeria</option>'].concat(cities.map(c=>'<option'+(CSUB.city===c?" selected":"")+'>'+esc(c)+'</option>')).join("")+'</select></label>'+
   '<div class="csl"><span>Kinds of event <i>(pick any, or none for everything)</i></span><div class="chips csc">'+Object.keys(CAT).map(c=>'<button type="button" class="chip'+(CSUB.cats.includes(c)?" on":"")+'" data-csub="cat" data-v="'+esc(c)+'" aria-pressed="'+CSUB.cats.includes(c)+'">'+esc(c)+'</button>').join("")+'</div></div>'+
