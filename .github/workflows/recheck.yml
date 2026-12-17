@@ -23,6 +23,7 @@ on:
     paths:
       - ".github/workflows/recheck.yml"
       - "scripts/recheck.py"
+      - "scripts/linkcheck.py"
 
 permissions:
   contents: read
@@ -52,3 +53,23 @@ jobs:
           EVENTBRITE_TOKEN: ${{ secrets.EVENTBRITE_TOKEN }}
           RECHECK_AUTO_APPLY: ${{ vars.RECHECK_AUTO_APPLY || '1' }}
         run: python scripts/recheck.py ${{ (github.event_name == 'workflow_dispatch' && inputs.all) && '--all' || '' }}
+
+  # Check that the ticket / official links of the next 14 days' events still open
+  # (scripts/linkcheck.py). Results show on the admin dashboard; nothing on the site changes.
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install headless browser
+        run: |
+          pip install playwright==1.47.0
+          python -m playwright install --with-deps chromium
+      - name: Check ticket links
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python scripts/linkcheck.py

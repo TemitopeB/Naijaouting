@@ -384,6 +384,19 @@ def human_date(d):
         return d
 
 
+def ai_state(err, asked):
+    """One word for the admin dashboard: is Gemini working for the daily check?"""
+    if not err:
+        return "ok" if asked else "idle"
+    if re.search(r"not set", err):
+        return "nokey"
+    if re.search(r"depleted|prepay|billing|credit", err, re.I):
+        return "credits"
+    if re.search(r"quota|429|RESOURCE_EXHAUSTED|rate", err, re.I):
+        return "quota"
+    return "error"
+
+
 def make_item(e, url, r):
     st = r["status"]
     public = ""
@@ -442,6 +455,7 @@ def main():
     log(f"checking {len(todo)} events ({skipped_social} only have Instagram/Facebook links, {no_link} have no official link)")
 
     found, failed, read, ai, blocked = [], [], 0, 0, 0
+    ai_err = ""
     for e, urls in todo:
         res = None
         for u in urls:
@@ -469,6 +483,7 @@ def main():
                         break
             except gemini.GeminiError as ex:
                 log(f"  Gemini unavailable ({ex}); stopping close reading for today")
+                ai_err = ai_err or str(ex)
                 failed.append((e["n"], u, "Gemini unavailable"))
                 res = res or {"status": "unclear", "url": u}
                 break
@@ -492,6 +507,7 @@ def main():
             r = search_check(e)
         except gemini.GeminiError as ex:
             log(f"  Gemini search unavailable ({str(ex)[:120]}); stopping web searches for today")
+            ai_err = ai_err or (str(ex) + " " + " ".join(gemini.QUOTA_LOG[-3:]))
             for q_ in gemini.QUOTA_LOG[-6:]:
                 log("    limit hit: " + q_[:220])
             break
@@ -541,7 +557,8 @@ def main():
     # forget suggestions older than 120 days so the record stays small
     cut = (today - dt.timedelta(days=120)).isoformat()
     seen = {k: v for k, v in seen.items() if v >= cut}
-    db.put(*STATE, {"seen": seen, "last": today.isoformat(), "checked": len(todo), "found": len(found)})
+    db.put(*STATE, {"seen": seen, "last": today.isoformat(), "checked": len(todo), "found": len(found),
+                    "at": dt.datetime.now(dt.timezone.utc).isoformat(), "ai": ai_state(ai_err, ai + searched)})
 
 
 if __name__ == "__main__":

@@ -2620,6 +2620,34 @@ button.dxk{cursor:pointer}
 :root[data-theme="dark"] .dxk.att{background:rgba(232,163,23,.13);border-color:rgba(232,163,23,.38)} :root[data-theme="dark"] .dxk.att .dkl,.dxk.att .dkd{color:#F2C46B} :root[data-theme="dark"] .dxk.att .dkv{color:#FFD98A} :root[data-theme="dark"] .dxk.att .dki{background:rgba(255,255,255,.08);color:#F2C46B} :root[data-theme="dark"] .dpls span{background:rgba(255,255,255,.08);color:#F2C46B} :root[data-theme="dark"] .dspill.o{color:#F2C46B} :root[data-theme="dark"] .dspill.r{color:#FF9C8A} :root[data-theme="dark"] .dspill.g{color:#6FD3A6} :root[data-theme="dark"] .dset{background:rgba(232,163,23,.12)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dxk.att{background:rgba(232,163,23,.13);border-color:rgba(232,163,23,.38)} :root:not([data-theme="light"]) .dxk.att .dkl,.dxk.att .dkd{color:#F2C46B} :root:not([data-theme="light"]) .dxk.att .dkv{color:#FFD98A} :root:not([data-theme="light"]) .dxk.att .dki{background:rgba(255,255,255,.08);color:#F2C46B} :root:not([data-theme="light"]) .dpls span{background:rgba(255,255,255,.08);color:#F2C46B} :root:not([data-theme="light"]) .dspill.o{color:#F2C46B} :root:not([data-theme="light"]) .dspill.r{color:#FF9C8A} :root:not([data-theme="light"]) .dspill.g{color:#6FD3A6} :root:not([data-theme="light"]) .dset{background:rgba(232,163,23,.12)}}
 .dsh .dxk.att .dkd,.dsh .dxk.att .dkl{color:#8A5D00}.dsh .dxk.att .dkv{color:#5C3F00}
+/* calm dashboard: one verdict, then what to do, then how the site is doing */
+.nxver{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;border:1px solid var(--ln);background:var(--pn)}
+.nxver.g{background:var(--dgs);border-color:rgba(30,158,106,.32)}.nxver.o{background:var(--dos);border-color:rgba(232,163,23,.42)}.nxver.r{background:var(--drs);border-color:rgba(212,70,47,.34)}
+.nxvi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--pn)}.nxvi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nxver.g .nxvi{color:var(--dg)}.nxver.o .nxvi{color:var(--do)}.nxver.r .nxvi{color:var(--dr)}
+.nxvt{flex:1;min-width:0}.nxvt b{display:block;font:600 21px/1.25 var(--fd);letter-spacing:-.015em}.nxvt span{display:block;font-size:13.5px;color:var(--mu);margin-top:4px;line-height:1.45}
+.nxver.g .nxvt b{color:#0E6B45}.nxver.o .nxvt b{color:#6E4C00}.nxver.r .nxvt b{color:#8E2614}
+.nxgo{display:inline-flex;align-items:center;gap:8px;flex:none;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:600 13.5px var(--fb);padding:11px 16px;border-radius:12px;cursor:pointer}.nxgo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nxgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.nxd{flex:none;width:76px;text-align:center;font-size:11.5px;font-weight:700;padding:5px 4px;border-radius:99px;background:var(--pn3);color:var(--mu)}
+.nxd.r{background:var(--drs);color:#9B2A17}.nxd.o{background:var(--dos);color:#7A5400}
+.dqi.n{background:var(--pn3);color:var(--mu)}.dspill.n{background:var(--pn3);color:var(--tx)}
+.nxmore{display:block;width:100%;border:0;background:none;text-align:left;font:600 12.5px var(--fb);color:var(--mu);padding:10px 0 0;border-top:1px solid var(--ln);cursor:pointer}
+.nxw{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln)}.nxw:first-child{border-top:0;padding-top:2px}.nxw b{display:block;font-size:14px;font-weight:600}.nxw small{display:block;font-size:12px;color:var(--mu);line-height:1.45;margin-top:2px}
+.nxw .dqi{width:32px;height:32px;border-radius:10px}
+.nxok{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mu);padding-top:12px;margin-top:auto;border-top:1px solid var(--ln)}.nxok span{display:inline-flex;align-items:center;gap:7px}.nxok .dled{box-shadow:none;width:7px;height:7px}.nxv{margin-left:auto}
+.nxbs{display:flex;gap:6px;margin-top:7px}.nxb{border:1px solid var(--ln);background:var(--pn);font:600 12px var(--fb);padding:5px 11px;border-radius:9px;cursor:pointer;color:var(--tx)}.nxb:first-child{border-color:var(--tx)}
+.nxnew{font-size:10.5px;font-weight:700;color:var(--dg);background:var(--dgs);padding:1px 7px;border-radius:99px;margin-left:7px;vertical-align:1px}
+.nxsec{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:18px;border-top:1px solid var(--ln)}.nxsec>span{font:600 16px var(--fd);color:var(--mu);letter-spacing:-.01em}
+.nxins{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:stretch}.nxins .dchart .dcbody{justify-content:flex-end}
+.nxtop{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}.nxtop .dxv:nth-of-type(2){border-top:0}.nxtop .dempty.mid{grid-column:1/-1}.nxq{cursor:default}
+.nxstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nxs{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:13px 15px;min-width:0}.nxs small{display:block;font-size:12px;color:var(--mu)}.nxs b{display:block;font:600 22px/1.2 var(--fn,var(--fd));letter-spacing:-.02em;margin:6px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.nxs span{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nxfix,#nxneed,#nxwarn{scroll-margin-top:84px}
+:root[data-theme="dark"] .nxver.g .nxvt b{color:#7FE0B2} :root[data-theme="dark"] .nxver.o .nxvt b{color:#FFD98A} :root[data-theme="dark"] .nxver.r .nxvt b{color:#FFA796} :root[data-theme="dark"] .nxd.r{color:#FFA796} :root[data-theme="dark"] .nxd.o{color:#F2C46B} :root[data-theme="dark"] .nxvi{background:rgba(255,255,255,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nxver.g .nxvt b{color:#7FE0B2} :root:not([data-theme="light"]) .nxver.o .nxvt b{color:#FFD98A} :root:not([data-theme="light"]) .nxver.r .nxvt b{color:#FFA796} :root:not([data-theme="light"]) .nxd.r{color:#FFA796} :root:not([data-theme="light"]) .nxd.o{color:#F2C46B} :root:not([data-theme="light"]) .nxvi{background:rgba(255,255,255,.07)}}
+@media (max-width:1100px){.nxins{grid-template-columns:minmax(0,1fr)}.nxtop{grid-template-columns:minmax(0,1fr)}.nxtop .dxv:nth-of-type(2){border-top:1px solid var(--ln)}.nxgrid{display:flex;flex-direction:column}.nxgrid .dcol{display:contents}#nxfix{order:1}#nxneed{order:2}#nxwarn{order:3}#nxaway{order:4}.nxins .dchart{order:0}.nxstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.nxver{flex-wrap:wrap;padding:16px;gap:12px}.nxvt{flex-basis:calc(100% - 60px)}.nxvt b{font-size:18px}.nxgo{width:100%;justify-content:center}.nxsec{flex-direction:column;align-items:stretch}.nxd{width:68px;font-size:11px}.nxs b{font-size:19px}}
 #dashbtn .lg{margin-left:6px}
 @media (max-width:900px){#dashbtn .lg{display:none}}
 </style>
@@ -5087,7 +5115,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="moresh"){e.tar
  else if(a==="pick"){const L=all();if(L.length){S.open=rnd(L).id}}
  else if(a==="wkall"){S.view="events";S.when="wk"}
  else if(a==="tkp"){tkGo(-1);return}else if(a==="tkn"){tkGo(1);return}else if(a==="tkpause"){tkPause(!TPAUSE);return}
- else if(a==="review"){$("#rev").hidden=false;renderRev();return}else if(a==="dashr"){S.dr=+v||1;render();return}else if(a==="closer"){$("#rev").hidden=true;REVBACK=false;$("#revpill").hidden=true;return}
+ else if(a==="review"){$("#rev").hidden=false;renderRev();return}else if(a==="dashr"){S.dr=+v||1;render();return}else if(a==="dashgo"){const el=document.getElementById(v);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}else if(a==="dstun"){if(v)setStatusName(v,"ok","");return}else if(a==="closer"){$("#rev").hidden=true;REVBACK=false;$("#revpill").hidden=true;return}
  else if(a==="revedit"){revEdit(id);return}else if(a==="revback"){S.open=null;S.place=null;REVEDIT=null;["#modal","#ff","#imp"].forEach(s=>$(s).hidden=true);render();revBack();return}
  else if(a==="approve"||a==="reject"||a==="dismiss"){moderate(a,id);return}else if(a==="blockorg"){blockOrg(id);return}else if(a==="mdone"){modMsg(id);return}
  else if(a==="submit"){openForm(null);if(S.onl&&S.view==="events"&&fe("online")){fe("online").checked=true;onlForm()}return}
@@ -6138,13 +6166,14 @@ function shQr(){const box=$("#shqr"),v=shCur();if(!box||!v)return;if(box.innerHT
 
 /* ---------- admin dashboard (#v=dash): what needs you, visitors, activity and system health ----------
    Visitor numbers come from supabase/stats.sql (daily totals only); everything else is data the site already has. */
-const DASH={at:0,busy:0,rows:null,err:"",jobs:null,leads:null,feed:null,ver:""};
+const DASH={at:0,busy:0,rows:null,err:"",jobs:null,leads:null,feed:null,ver:"",links:null,sweep:null,prev:null};
 const dashDay=d=>new Date(Date.now()+36e5-d*864e5).toISOString().slice(0,10);
-async function dashLoad(force){if(DASH.busy||(!force&&Date.now()-DASH.at<60e3))return;DASH.busy=1;
+async function dashLoad(force){if(DASH.prev==null){let l=0,p=0;try{l=+localStorage.getItem("ne_dlast")||0;p=+localStorage.getItem("ne_dprev")||0;if(Date.now()-l>30*6e4){p=l;localStorage.setItem("ne_dprev",String(l))}localStorage.setItem("ne_dlast",String(Date.now()))}catch(x){}DASH.prev=p}
+ if(DASH.busy||(!force&&Date.now()-DASH.at<60e3))return;DASH.busy=1;
  const sb=window.NO_SB;
  try{if(sb){const r=await sb.from("daily_stats").select("day,k,n").gte("day",dashDay(61)).limit(20000);
    if(r.error){DASH.rows=null;DASH.err=/does not exist|not find|schema cache|42P01|PGRST205/i.test(r.error.message||"")?"setup":"error"}else{DASH.rows=r.data||[];DASH.err=""}
-   const j=await sb.from("docs").select("col,id,data").in("col",["jobs","leads"]);if(!j.error)(j.data||[]).forEach(x=>{if(x.col==="jobs"&&x.id==="recheck")DASH.jobs=x.data;if(x.col==="leads"&&x.id==="news")DASH.leads=x.data})}}catch(x){DASH.err="error"}
+   const j=await sb.from("docs").select("col,id,data").in("col",["jobs","leads"]);if(!j.error)(j.data||[]).forEach(x=>{if(x.col==="jobs"&&x.id==="recheck")DASH.jobs=x.data;if(x.col==="jobs"&&x.id==="links")DASH.links=x.data;if(x.col==="jobs"&&x.id==="sweep")DASH.sweep=x.data;if(x.col==="leads"&&x.id==="news")DASH.leads=x.data})}}catch(x){DASH.err="error"}
  try{const f=await fetch("/data/feed.json",{cache:"no-cache"});if(f.ok)DASH.feed=(await f.json()).built||""}catch(x){}
  try{const t=await (await fetch("/sw.js",{cache:"no-cache"})).text();DASH.ver=(t.match(/VERSION = "(v\d+)"/)||[])[1]||""}catch(x){}
  DASH.at=Date.now();DASH.busy=0;if(S.view==="dash")render()}
@@ -6168,58 +6197,104 @@ function dashView(){
  dashLoad();
  const R=S.dr||1,to=dashDay(0),from=dashDay(R-1),pfrom=dashDay(2*R-1),pto=dashDay(R),has=!!DASH.rows,n0=v=>has?v.toLocaleString():"—";
  const vis=dashSum(k=>k==="v",from,to),pvis=dashSum(k=>k==="v",pfrom,pto),tk=dashSum(k=>k.startsWith("tk:"),from,to),ptk=dashSum(k=>k.startsWith("tk:"),pfrom,pto);
- const pct=(a,b)=>!has?'<span class="dmu">Starts counting once set up</span>':b?'<span class="'+(a>=b?"dxu":"ddn")+'">'+(a>=b?"▲ ":"▼ ")+Math.abs(Math.round((a-b)/b*100))+'% vs '+(R===1?"yesterday":"previous "+R+" days")+'</span>':'<span class="dmu">'+(R===1?"First day counted":"No earlier figures yet")+'</span>';
+ const cmp=(a,b)=>!has?"Not counting yet":b?(a>=b?"Up ":"Down ")+Math.abs(Math.round((a-b)/b*100))+"% on "+(R===1?"yesterday":"the "+R+" days before"):(R===1?"First day counted":"No earlier figures yet");
  const ev=all().filter(v=>v.e>=TODAY&&!isCx(v)),dow=NOW.getDay(),ws=dow===0?add(TODAY,-1):add(TODAY,6-dow),wk=ev.filter(v=>v.s<=add(ws,1)&&v.e>=ws),free=wk.filter(isFree).length;
  const byCity={};ev.forEach(v=>byCity[v.city]=(byCity[v.city]||0)+1);const cityTop=Object.entries(byCity).sort((a,b)=>b[1]-a[1]);
- const items=[].concat(PEND.map(x=>({x,k:"sub"})),CORR.map(x=>({x,k:x.by==="check"?"chk":"cor"})),MSG.map(x=>({x,k:"msg"}))).map(o=>(o.t=dashTime(o.x),o)),waiting=revN(),old=items.filter(o=>o.t&&Date.now()-o.t>2*864e5).length;
- const kinds={sub:PEND.length,cor:CORR.filter(x=>x.by!=="check").length,chk:CORR.filter(x=>x.by==="check").length,msg:MSG.length};
- const hr=new Date().getHours(),hi=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
- const days=Math.max(14,R),sv=dashSeries("v",days),st=(()=>{const m={};(DASH.rows||[]).forEach(r=>{if(r.k.startsWith("tk:"))m[r.day]=(m[r.day]||0)+ +r.n});return sv.map(p=>[p[0],m[p[0]]||0])})();
- const IC={sub:['<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',"g","From an organiser","Approve"],chk:['<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',"o","Daily check","Confirm"],cor:['<path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/>',"r","A visitor's correction","Check"],msg:['<path d="M4 4h16v12H5.2L4 17.2V4z"/>',"b","Message","Read"]};
  const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
- const need=items.slice().sort((a,b)=>(a.t||9e15)-(b.t||9e15)).slice(0,5).map(o=>{const c=o.k==="sub"&&o.x.src==="sweep"?[IC.sub[0],"g","Weekly sweep","Approve"]:IC[o.k],nm=o.x.name||o.x.title||(o.k==="msg"?(o.x.msg||o.x.text||"Message").slice(0,48):"Untitled");
-  return '<button class="dq" data-a="review"><span class="dqi '+c[1]+'">'+svg(c[0])+'</span><span class="dqt"><b>'+esc(nm)+(o.k==="chk"&&o.x.st&&STX[o.x.st]?' · '+esc(STX[o.x.st][0].toLowerCase()):"")+'</b><small>'+c[2]+(o.t?' · '+dashAgo(o.t):"")+'</small></span><span class="dspill '+c[1]+'">'+c[3]+'</span></button>'}).join("")||'<div class="dempty mid"><b>All clear</b>Nothing waiting for you right now.</div>';
- const acts=[].concat(
-  items.map(o=>({t:o.t,c:o.k==="sub"?"g":o.k==="chk"?"o":o.k==="cor"?"r":"b",h:(o.k==="sub"?(o.x.src==="sweep"?"<b>Weekly sweep</b> found ":o.x.src==="import"||o.x.imp?"<b>Import</b> added ":"<b>Organiser</b> submitted "):o.k==="chk"?"<b>Daily check</b> flagged ":o.k==="cor"?"<b>Visitor</b> suggested a fix for ":"<b>Message</b> about ")+esc(o.x.name||o.x.title||"an event"),s:"waiting in Review"})),
-  Object.entries(STS).filter(([n,x])=>x&&x.at&&x.st&&x.st!=="ok").map(([n,x])=>({t:Date.parse(x.at),c:x.by==="check"?"o":"g",h:(x.by==="check"?"<b>Daily check</b> marked ":"<b>You</b> marked ")+esc(n)+" "+esc((STX[x.st]||[x.st])[0].toLowerCase()),s:x.by==="check"?"from the official page":"status"})),
-  (DASH.jobs&&DASH.jobs.last?[{t:Date.parse(DASH.jobs.last+"T08:13:00+01:00"),c:"p",h:"<b>Daily check</b> read "+(+DASH.jobs.checked||0)+" events",s:(+DASH.jobs.found||0)+" possible changes"}]:[]),
-  (DASH.feed?[{t:Date.parse(DASH.feed.replace(/([+-]\d\d:\d\d)$/,":00$1")),c:"p",h:"<b>Event pages</b> and calendar feeds republished",s:"automatic"}]:[])
- ).filter(a=>a.t&&!isNaN(a.t)).sort((a,b)=>b.t-a.t).slice(0,6).map(a=>'<div class="dact"><i class="dsdot '+a.c+'"></i><div><p>'+a.h+'</p><small>'+dashAgo(a.t)+' · '+a.s+'</small></div></div>').join("")||'<div class="dempty">No activity yet.</div>';
+ const P={tri:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',ok:'<path d="M20 6L9 17l-5-5"/>',lnk:'<path d="M9 15l6-6"/><path d="M11 6l.5-.5a5 5 0 0 1 7 7l-.5.5"/><path d="M13 18l-.5.5a5 5 0 0 1-7-7l.5-.5"/><path d="M3 3l18 18"/>',tkt:'<path d="M2 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/>',pic:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',arr:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+ /* how many days until an event starts (0 = today or already on), and a short label for it */
+ const dIn=v=>{if(!v||!v.s)return null;const n=Math.round((Date.parse(v.s+"T00:00:00")-Date.parse(TODAY+"T00:00:00"))/864e5);return Math.max(0,n)};
+ const dLab=(v,n)=>n==null?["","No date"]:v.s<TODAY?["r","On now"]:n===0?["r","Today"]:n===1?["r","Tomorrow"]:n<7?["o",DOWL[new Date(v.s+"T00:00:00").getDay()].slice(0,3)]:["",new Date(v.s+"T00:00:00").getDate()+" "+MON[new Date(v.s+"T00:00:00").getMonth()]];
+ const byId={},byName={};all().forEach(v=>{byId[v.id]=v;byName[v.name]=v});
+ const evOf=x=>byId[x.eid]||byName[x.name]||(x.s?{s:x.s,e:x.e||x.s,name:x.name}:null);
+ const hs=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+ /* 1. Needs you: everything in Review, the event happening soonest first */
+ const items=[].concat(PEND.map(x=>({x,k:"sub"})),CORR.map(x=>({x,k:x.by==="check"?"chk":"cor"})),MSG.map(x=>({x,k:"msg"}))).map(o=>{o.t=dashTime(o.x);o.v=o.k==="msg"?null:evOf(o.x);o.n=dIn(o.v);return o});
+ items.sort((a,b)=>(a.n==null?1e4:a.n)-(b.n==null?1e4:b.n)||(a.t||9e15)-(b.t||9e15));
+ const SRC=o=>o.k==="sub"?(o.x.src==="sweep"?"Weekly sweep":o.x.src==="import"||o.x.imp?"Import":"From an organiser"):o.k==="chk"?(o.x.applied?"Already updated on the site":"Daily check")+(hs(o.x.url)?" · "+hs(o.x.url):""):o.k==="cor"?"From a visitor":"Message";
+ const ACT={sub:["g","Approve"],chk:["o","Confirm"],cor:["r","Check"],msg:["b","Read"]};
+ const needH=items.slice(0,6).map(o=>{const d=dLab(o.v,o.n),a=ACT[o.k],nm=o.x.name||o.x.title||(o.k==="msg"?(o.x.msg||o.x.text||"Message").slice(0,48):"Untitled");
+  return '<button class="dq" data-a="review"><span class="nxd '+d[0]+'">'+d[1]+'</span><span class="dqt"><b>'+esc(nm)+(o.k==="chk"&&o.x.st&&STX[o.x.st]?' · '+esc(STX[o.x.st][0].toLowerCase()):"")+'</b><small>'+SRC(o)+(o.t?' · '+dashAgo(o.t):"")+'</small></span><span class="dspill '+a[0]+'">'+a[1]+'</span></button>'}).join("")+(items.length>6?'<button class="nxmore" data-a="review">'+(items.length-6)+' more in Review</button>':"")||'<div class="dempty mid"><b>All clear</b>Nothing waiting in Review.</div>';
+ /* 2. Fix before visitors see it: events in the next 7 days */
+ const LB={};((DASH.links&&DASH.links.bad)||[]).forEach(b=>{if(!LB[b.n])LB[b.n]=b});
+ const fixes=[];ev.filter(v=>!v.pend&&v.s<=add(TODAY,7)&&!isOff(v)).forEach(v=>{const n=dIn(v),a=access(v);
+  const nolink=!LB[v.name]&&!(a.l||[]).length&&a.t==="paid",nopic=!safeImg(v.img);
+  if(LB[v.name])fixes.push({v,n,sev:"r",ic:"lnk",t:"Ticket link doesn't open",d:LB[v.name].why+(nopic?" · no picture":""),b:"Fix link"});
+  else if(nolink||nopic)fixes.push({v,n,sev:"n",ic:nolink?"tkt":"pic",t:nolink&&nopic?"No ticket link or picture":nolink?"Paid event with no ticket link":"No picture",d:"",b:nolink?"Add link":"Add photo"})});
+ fixes.sort((a,b)=>(a.sev==="r"?0:1)-(b.sev==="r"?0:1)||a.n-b.n);
+ const fixR=fixes.filter(f=>f.sev==="r"),fixN=fixes.length-fixR.length;
+ const fixH=fixes.slice(0,5).map(f=>{const d=dLab(f.v,f.n);return '<button class="dq" data-a="aedit" data-id="'+f.v.id+'"><span class="dqi '+(f.sev==="r"?"r":"n")+'">'+svg(P[f.ic])+'</span><span class="dqt"><b>'+esc(f.v.name)+'</b><small>'+f.t+' · '+(d[1]==="On now"?"on now":"happens "+d[1])+(f.d?' · '+esc(f.d):"")+'</small></span><span class="dspill '+(f.sev==="r"?"r":"n")+'">'+f.b+'</span></button>'}).join("")+(fixes.length>5?'<div class="nxmore nxq">'+(fixes.length-5)+' more events could use a picture or link. Optional.</div>':"")||
+  '<div class="dempty mid"><b>Nothing to fix</b>Every event in the next 7 days has its link and picture.</div>';
+ /* 3. Quiet warnings: only shown when something actually needs attention */
+ const J=DASH.jobs||{},jt=J.at?Date.parse(J.at):J.last?Date.parse(J.last+"T08:13:00+01:00"):0,ft=DASH.feed?Date.parse(DASH.feed.replace(/([+-]\d\d:\d\d)$/,":00$1")):0,lt=DASH.leads&&DASH.leads.updated?Date.parse(DASH.leads.updated):0,swt=DASH.sweep&&DASH.sweep.at?Date.parse(DASH.sweep.at):0,lkt=DASH.links&&DASH.links.at?Date.parse(DASH.links.at):0;
+ const hrs=t=>(Date.now()-t)/36e5,W=[],OK=[];
+ if(DASH.at){
+  if(!jt)W.push(["o","No daily check recorded yet","It runs at 08:13 and 17:13. GitHub → Actions → Daily event re-check shows why."]);else if(hrs(jt)>30)W.push(["r","Daily check hasn't run since "+dashAgo(jt),"Events aren't being checked for changes. GitHub → Actions → Daily event re-check shows why."]);else OK.push("Daily check");
+  if(J.ai==="credits")W.push(["o","Gemini credit has run out","The daily check can't read pages closely or search the news. Top up in AI Studio → Billing → Buy credits."]);
+  else if(J.ai==="quota")W.push(["o","Gemini hit its usage limit","The last check did less than usual. It tries again at the next run."]);
+  else if(J.ai==="nokey")W.push(["o","Gemini key is missing from GitHub","Add GEMINI_API_KEY in GitHub → Settings → Secrets and variables → Actions."]);
+  else if(J.ai==="error")W.push(["o","Gemini gave an error on the last check","It tries again at the next run. If this stays, the run log on GitHub shows the reason."]);
+  else if(J.ai==="ok")OK.push("Gemini");
+  if(ft&&hrs(ft)>8)W.push(["o","Event pages haven't updated for "+dashAgo(ft).replace(/ ago$/,""),"Publishing normally runs 4 times a day. GitHub → Actions → Publish shows why."]);else if(ft)OK.push("Publishing");
+  if(lt&&hrs(lt)>30)W.push(["o","News leads haven't updated since "+dashAgo(lt),"GitHub → Actions → News shows why."]);else if(lt)OK.push("News leads");
+  if(swt&&hrs(swt)>8*24)W.push(["o","Weekly sweep hasn't run since "+dashAgo(swt),"It runs on Mondays. GitHub → Actions → Weekly sweep shows why."]);else if(swt)OK.push("Weekly sweep");
+  if(lkt&&hrs(lkt)>30)W.push(["o","Ticket-link check hasn't run since "+dashAgo(lkt),"It runs with the daily check."]);else if(lkt)OK.push("Link check");
+  if(DASH.err==="setup")W.push(["o","Visitor counting is off","Run supabase/stats.sql once in Supabase (SQL Editor → New query → paste → Run)."]);else if(DASH.err==="error")W.push(["o","Couldn't load the visitor figures","Check your connection, then reload."]);else if(has)OK.push("Visitor counting");
+  const old3=items.filter(o=>o.t&&Date.now()-o.t>3*864e5).length;if(old3)W.push(["o",old3+" item"+(old3===1?" has":"s have")+" waited over 3 days","Organisers stop sending events when they wait too long."]);
+ }
+ const warnH=(W.length?W.map(w=>'<div class="nxw"><span class="dqi '+(w[0]==="r"?"r":"o")+'">'+svg(w[0]==="r"?P.tri:P.clk)+'</span><div><b>'+esc(w[1])+'</b><small>'+esc(w[2])+'</small></div></div>').join(""):'<div class="dempty mid"><b>No warnings</b>'+(DASH.at?"Everything that runs by itself ran on time.":"Checking…")+'</div>')+
+  (OK.length?'<div class="nxok">'+OK.map(x=>'<span><i class="dled g"></i>'+x+'</span>').join("")+(DASH.ver?'<span class="nxv">'+DASH.ver+'</span>':"")+'</div>':"");
+ /* 4. While you were away: what changed by itself, with Undo */
+ const prev=DASH.prev||0,applied=new Set(),aw=[];
+ CORR.filter(c=>c.by==="check"&&c.applied).forEach(c=>{applied.add(c.name);aw.push({t:dashTime(c),c:"o",h:"<b>Daily check</b> marked "+esc(c.name)+" "+esc((STX[c.st]||[c.st||"changed"])[0].toLowerCase()),s:hs(c.url)?"from "+hs(c.url):"from the official page",u:'<button class="nxb" data-a="stundo" data-id="'+esc(c.sid)+'">Undo</button><button class="nxb" data-a="dismiss" data-id="'+esc(c.sid)+'">Looks right</button>'})});
+ Object.entries(STS).forEach(([n,x])=>{if(!x||!x.at||!x.st||x.st==="ok"||applied.has(n))return;const t=Date.parse(x.at);if(isNaN(t)||Date.now()-t>14*864e5)return;
+  aw.push({t,c:x.by==="check"?"o":"g",h:(x.by==="check"?"<b>Daily check</b> marked ":"<b>You</b> marked ")+esc(n)+" "+esc((STX[x.st]||[x.st])[0].toLowerCase()),s:x.by==="check"?"from the official page":"status",u:x.by==="check"?'<button class="nxb" data-a="dstun" data-v="'+esc(n)+'">Undo</button>':""})});
+ if(jt)aw.push({t:jt,c:"p",h:"<b>Daily check</b> read "+(+J.checked||0)+" events",s:(+J.found||0)+" possible change"+(+J.found===1?"":"s")});
+ if(ft)aw.push({t:ft,c:"p",h:"<b>Event pages</b> and calendar feeds republished",s:"automatic"});
+ if(lkt)aw.push({t:lkt,c:fixR.length?"r":"p",h:"<b>Ticket links</b> checked: "+(+DASH.links.checked||0),s:fixR.length?fixR.length+" broken":"none broken"});
+ if(swt)aw.push({t:swt,c:"g",h:"<b>Weekly sweep</b> found "+(+DASH.sweep.found||0)+" event"+(+DASH.sweep.found===1?"":"s"),s:"waiting in Review"});
+ const fresh=items.filter(o=>o.t&&o.t>prev);if(prev&&fresh.length)aw.push({t:Math.max(...fresh.map(o=>o.t)),c:"g",h:"<b>"+fresh.length+" new</b> in Review",s:"since your last visit"});
+ const awH=aw.filter(a=>a.t&&!isNaN(a.t)).sort((a,b)=>b.t-a.t).slice(0,6).map(a=>'<div class="dact"><i class="dsdot '+a.c+'"></i><div><p>'+a.h+(prev&&a.t>prev?'<span class="nxnew">New</span>':"")+'</p><small>'+dashAgo(a.t)+' · '+a.s+'</small>'+(a.u?'<div class="nxbs">'+a.u+'</div>':"")+'</div></div>').join("")||'<div class="dempty mid"><b>Nothing changed</b>Automatic changes show here, each with Undo.</div>';
+ /* the one-line answer at the top */
+ const urg=items.filter(o=>o.n!=null&&o.n<=1).length+fixR.filter(f=>f.n<=2).length+W.filter(w=>w[0]==="r").length,todo=items.length+fixR.length+W.length;
+ const vs=!DASH.at?"o":todo?(urg?"r":"o"):"g";
+ const vt=!DASH.at?"Checking how things are…":todo?todo+" thing"+(todo===1?" needs":"s need")+" you today."+(urg?" "+urg+(urg===1?" is":" are")+" urgent.":""):"All good. Nothing needs you today.";
+ const vsub=!DASH.at?"":todo?[items.length?items.length+" in Review":"",fixR.length?fixR.length+" broken ticket link"+(fixR.length===1?"":"s"):"",W.length?W.length+" warning"+(W.length===1?"":"s"):""].filter(Boolean).join(" · ")+(OK.length&&!W.some(w=>w[0]==="r")?". Everything else ran on time.":"."):"Every job ran on time and no event in the next 7 days has a problem."+(fixN?" "+fixN+" small fix"+(fixN===1?"":"es")+" below if you have time.":" You're done for today.");
+ const go=fixR.length?"nxfix":items.length?"nxneed":W.length?"nxwarn":"";
+ /* calm numbers, no red or green arrows */
+ const big=["Lagos","Abuja","Port Harcourt","Ibadan","Calabar","Enugu","Benin City","Kano","Uyo"].filter(c=>(byCity[c]||0)>=3),wc={};wk.forEach(v=>wc[v.city]=(wc[v.city]||0)+1);
+ const thin=big.map(c=>[c,wc[c]||0]).sort((a,b)=>a[1]-b[1]),most=big.map(c=>[c,wc[c]||0]).sort((a,b)=>b[1]-a[1]);
+ const S4=(l,v,s)=>'<div class="nxs"><small>'+l+'</small><b>'+v+'</b><span>'+s+'</span></div>';
+ const days=Math.max(14,R),sv=dashSeries("v",days),st=(()=>{const m={};(DASH.rows||[]).forEach(r=>{if(r.k.startsWith("tk:"))m[r.day]=(m[r.day]||0)+ +r.n});return sv.map(p=>[p[0],m[p[0]]||0])})();
  const bySlug={};all().forEach(v=>bySlug[evSlug(v)]=v);
  const top=dashTop("ev:",from,to,5).map(([k,n])=>{const v=bySlug[k];return '<button class="dxv" '+(v?'data-a="open" data-id="'+v.id+'"':"")+'><span class="dvi" style="background:'+(v?cc(v.cat)[0]:"#9DB8AA")+'">'+(v?ico(v.cat,18):"")+'</span><span class="dqt"><b>'+esc(v?v.name:k.replace(/-\d{4}-\d\d-\d\d$/,"").replace(/-/g," "))+'</b><small>'+(v?esc(v.city)+" · "+fd(v.s,v.e):"ended")+'</small></span><span class="dvn">'+n.toLocaleString()+'<small>views</small></span></button>'}).join("")||'<div class="dempty mid"><b>'+(has?"No views yet":"Not counting yet")+'</b>'+(has?"Event opens show here as people browse.":"Shows once visitor counting is set up.")+'</div>';
  const ctot=dashSum(k=>k.startsWith("city:"),from,to),cities=dashTop("city:",from,to,5);
  const cityH=cities.length?cities.map(([k,n],i)=>{const nm=Object.keys(CITY).find(c=>slugify(c)===k)||k;const p=Math.round(n/ctot*100);return '<div class="dcr"><div><b>'+esc(nm)+'</b><span>'+p+'%</span></div><i><u style="width:'+p+'%;opacity:'+(1-i*.15)+'"></u></i></div>'}).join(""):
   '<div class="dsm">Events listed by city</div>'+cityTop.slice(0,5).map(([c,n],i)=>{const p=Math.round(n/ev.length*100);return '<div class="dcr"><div><b>'+esc(c)+'</b><span>'+n+'</span></div><i><u style="width:'+p+'%;opacity:'+(1-i*.15)+'"></u></i></div>'}).join("");
  const ph=dashSum(k=>k==="dev:phone",from,to),rt=dashSum(k=>k==="ret",from,to);
- const okd=d=>d&&(Date.now()-Date.parse(d))<36*36e5;
- const H=(lab,ok,txt,warn)=>'<div class="dhc"><small>'+lab+'</small><b><i class="dled '+(ok?"g":warn?"o":"r")+'"></i>'+txt+'</b></div>';
- const jl=DASH.jobs&&DASH.jobs.last,ll=DASH.leads&&DASH.leads.updated;
+ const hr=new Date().getHours(),hi=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
  return '<div class="dpage"><div class="dsh">'+
- '<div class="dtop"><div><h1 class="h">'+hi+'</h1><p>'+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+' · '+(waiting?waiting+" thing"+(waiting===1?"":"s")+" need"+(waiting===1?"s":"")+" you":"nothing waiting for you")+'</p></div>'+
- '<div class="dtr"><div class="dseg" role="group" aria-label="Period">'+[[1,"Today"],[7,"7 days"],[30,"30 days"]].map(x=>'<button data-a="dashr" data-v="'+x[0]+'" class="'+(R===x[0]?"on":"")+'" aria-pressed="'+(R===x[0])+'">'+x[1]+'</button>').join("")+'</div><button class="dbtn" data-a="review">'+svg('<path d="M9 11l3 3 8-8"/>')+'Open Review</button></div></div>'+
- (DASH.err==="setup"?'<div class="dset"><b>Turn on visitor counting</b><span>Run <code>supabase/stats.sql</code> once in Supabase (SQL Editor → New query → paste → Run). Visitors, ticket clicks, most viewed and cities fill in from then on. Nothing personal is stored.</span></div>':"")+
- '<div class="dkp">'+
-  '<div class="dxk"><div class="dkl"><span class="dki g">'+svg('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>')+'</span>Visitors'+(R===1?" today":"")+'</div><div class="dkv">'+n0(vis)+'</div><div class="dkd">'+pct(vis,pvis)+'</div>'+(has?dashSpark(sv.slice(-14).map(x=>x[1]),"#1E9E6A"):"")+'</div>'+
-  '<div class="dxk"><div class="dkl"><span class="dki b">'+svg('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>')+'</span>Events live</div><div class="dkv">'+ev.length+'</div><div class="dkd"><span class="dmu">'+wk.length+' this weekend · '+free+' free</span></div><div class="dcb">'+cityTop.slice(0,4).map((c,i)=>'<span style="flex:'+c[1]+';opacity:'+(1-i*.22)+'"></span>').join("")+'</div><div class="dsm">'+cityTop.slice(0,3).map(c=>esc(c[0])).join(" · ")+(cityTop.length>3?" · others":"")+'</div></div>'+
-  '<button class="dxk att" data-a="review"><div class="dkl"><span class="dki o">'+svg('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')+'</span>Waiting in Review</div><div class="dkv">'+waiting+'</div><div class="dkd">'+(old?old+" waiting over 2 days":"Nothing old waiting")+'</div><div class="dpls">'+[["sub","organisers"],["cor","visitors"],["chk","checks"],["msg","messages"]].filter(x=>kinds[x[0]]).map(x=>'<span>'+kinds[x[0]]+' '+(kinds[x[0]]===1?x[1].replace(/s$/,""):x[1])+'</span>').join("")+'</div></button>'+
-  '<div class="dxk"><div class="dkl"><span class="dki p">'+svg('<path d="M2 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/>')+'</span>Ticket clicks</div><div class="dkv">'+n0(tk)+'</div><div class="dkd">'+(has?pct(tk,ptk):'<span class="dmu">To official sellers</span>')+'</div>'+(has?dashSpark(st.slice(-14).map(x=>x[1]),"#6A4BD1"):"")+'</div>'+
- '</div>'+
- '<div class="dmain"><div class="dcol dleft">'+
- '<div class="dc dchart"><div class="dhd"><h3>Visitors and ticket clicks</h3><div class="dlg"><span><i style="background:#1E9E6A"></i>Visitors</span><span><i style="background:#E8A317"></i>Ticket clicks</span></div></div><div class="dcbody">'+(has?dashChart(sv,st):'<div class="dempty mid">The chart starts the day visitor counting is switched on.</div>')+'</div>'+(has?'<div class="dsm dfoot">'+(vis?Math.round(ph/Math.max(1,vis)*100)+"% on phones · "+Math.round(rt/Math.max(1,vis)*100)+"% returning":"No visits counted yet for this period")+'</div>':"")+'</div>'+
- '<div class="dpair"><div class="dc dfill"><div class="dhd"><h3>Most viewed</h3><small>'+(R===1?"Today":"Last "+R+" days")+'</small></div><div class="dcbody">'+top+'</div></div>'+
- '<div class="dc dfill"><div class="dhd"><h3>'+(cities.length?"Cities people browse":"Where the events are")+'</h3><small>'+(cities.length?(R===1?"Today":"Last "+R+" days"):"Upcoming")+'</small></div><div class="dcbody">'+cityH+'</div></div></div>'+
- '</div><div class="dcol dright">'+
- '<div class="dc dneed"><div class="dhd"><h3>Needs you</h3><small>Oldest first</small></div><div class="dcbody">'+need+'</div></div>'+
- '<div class="dc dfill dacts"><div class="dhd"><h3>Latest activity</h3><small>Newest first</small></div><div class="dcbody">'+acts+'</div></div>'+
+ '<div class="dtop"><div><h1 class="h">'+hi+'</h1><p>'+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+'</p></div>'+
+ '<div class="dtr"><button class="dbtn" data-a="review">'+svg('<path d="M9 11l3 3 8-8"/>')+'Open Review'+(items.length?' · '+items.length:"")+'</button></div></div>'+
+ '<div class="nxver '+vs+'" role="status"><span class="nxvi">'+svg(vs==="g"?P.ok:vs==="r"?P.tri:P.clk)+'</span><div class="nxvt"><b>'+vt+'</b>'+(vsub?'<span>'+vsub+'</span>':"")+'</div>'+(go?'<button class="nxgo" data-a="dashgo" data-v="'+go+'">Start'+svg(P.arr)+'</button>':"")+'</div>'+
+ '<div class="nxgrid"><div class="dcol">'+
+ '<div class="dc" id="nxfix"><div class="dhd"><h3>Fix before visitors see it</h3><small>Next 7 days</small></div><div class="dcbody">'+fixH+'</div></div>'+
+ '<div class="dc dfill" id="nxneed"><div class="dhd"><h3>Needs you</h3><small>Soonest event first</small></div><div class="dcbody">'+needH+'</div></div>'+
+ '</div><div class="dcol">'+
+ '<div class="dc" id="nxwarn"><div class="dhd"><h3>Warnings</h3><small>'+(W.length?W.length+" to look at":"All quiet")+'</small></div><div class="dcbody">'+warnH+'</div></div>'+
+ '<div class="dc dfill" id="nxaway"><div class="dhd"><h3>While you were away</h3><small>'+(prev?"Last visit "+dashAgo(prev):"Newest first")+'</small></div><div class="dcbody">'+awH+'</div></div>'+
  '</div></div>'+
- '<div class="dhl">'+
-  H("Visitor counting",has,has?"On":DASH.err==="setup"?"Needs setup":DASH.at?"Can't load":"Checking…",DASH.err==="setup")+
-  H("Daily check",okd(jl),jl?(jl===TODAY?"Today":fd(jl,jl).replace(/ \d{4}$/,""))+" · "+(+DASH.jobs.checked||0)+" read":"No run recorded",!!jl)+
-  H("Event pages",okd(DASH.feed),DASH.feed?"Updated "+dashAgo(Date.parse(DASH.feed.replace(/([+-]\d\d:\d\d)$/,":00$1"))):"Checking…",true)+
-  H("News leads",okd(ll),ll?"Updated "+dashAgo(Date.parse(ll)):"No update yet",true)+
-  H("Gemini key",!!gkGet(),gkGet()?"Saved in this browser":"Not saved here",true)+
-  H("App version",!!DASH.ver,DASH.ver||"…",true)+
- '</div></div></div>'}
+ '<div class="nxsec"><span>How the site is doing</span><div class="dseg" role="group" aria-label="Period">'+[[1,"Today"],[7,"7 days"],[30,"30 days"]].map(x=>'<button data-a="dashr" data-v="'+x[0]+'" class="'+(R===x[0]?"on":"")+'" aria-pressed="'+(R===x[0])+'">'+x[1]+'</button>').join("")+'</div></div>'+
+ '<div class="nxstrip">'+
+  S4("Visitors"+(R===1?" today":""),n0(vis),cmp(vis,pvis))+
+  S4("Ticket clicks",n0(tk),has?cmp(tk,ptk):"To official sellers")+
+  S4("This weekend",wk.length+" event"+(wk.length===1?"":"s"),free+" free · "+ev.length+" live in all")+
+  S4("Fewest this weekend",thin.length?esc(thin[0][0])+" · "+thin[0][1]:"—",most.length&&thin.length&&most[0][0]!==thin[0][0]?esc(most[0][0])+" has "+most[0][1]:"Where to look for more")+
+ '</div>'+
+ '<div class="nxins"><div class="dc dchart"><div class="dhd"><h3>Visitors and ticket clicks</h3><div class="dlg"><span><i style="background:#1E9E6A"></i>Visitors</span><span><i style="background:#E8A317"></i>Ticket clicks</span></div></div><div class="dcbody">'+(has?dashChart(sv,st):'<div class="dempty mid">The chart starts the day visitor counting is switched on.</div>')+'</div>'+(has?'<div class="dsm dfoot">'+(vis?Math.round(ph/Math.max(1,vis)*100)+"% on phones · "+Math.round(rt/Math.max(1,vis)*100)+"% returning":"No visits counted yet for this period")+'</div>':"")+'</div>'+
+ '<div class="dc"><div class="dhd"><h3>'+(cities.length?"Cities people browse":"Where the events are")+'</h3><small>'+(cities.length?(R===1?"Today":"Last "+R+" days"):"Upcoming")+'</small></div><div class="dcbody">'+cityH+'</div></div></div>'+
+ '<div class="dc"><div class="dhd"><h3>Most viewed</h3><small>'+(R===1?"Today":"Last "+R+" days")+'</small></div><div class="dcbody nxtop">'+top+'</div></div>'+
+ '</div></div>'}
 
 /* count clicks on an event's official ticket or registration links (dashboard "Ticket clicks") */
 document.addEventListener("click",e=>{try{const a=e.target.closest&&e.target.closest('a[href^="https://"]');if(!a||!window.noHit||!S.open)return;const v=all().find(x=>x.id===S.open);if(!v)return;const L=(access(v).l||[]).map(x=>x[1]),h=a.getAttribute("href");if(L.includes(h)||L.includes(a.href))noHit(["tk:"+evSlug(v)])}catch(x){}},true);

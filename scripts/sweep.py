@@ -419,6 +419,10 @@ def main():
         keep = [w for w in waiting if (w.get("s") or "") >= TODAY.isoformat()]
         db.put("submissions", "sweep", {"items": (keep + items)[-MAX_WAITING:]})
         log("Saved to the Review queue.")
+    try:  # for the admin dashboard: when the sweep last ran and what it found
+        db.put("jobs", "sweep", {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "found": len(items)})
+    except Exception as ex:
+        log(f"Couldn't save the sweep status: {ex}")
 
 
 if __name__ == "__main__":
