@@ -107,3 +107,45 @@
   document.head.appendChild(st);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh); else refresh();
 })();
+
+/*
+ * Visitor counter for the admin dashboard (supabase/stats.sql).
+ * Only adds 1 to daily totals: no names, no IP addresses, no cookies, nothing per person is stored.
+ * The admin's own browser and automated test browsers are not counted.
+ * window.noHit(["ev:<event>"]) lets the events page count event opens and ticket clicks.
+ */
+(function () {
+  "use strict";
+  var C = window.NO_CONFIG || {}, Q = [], T = null;
+  var off = /bot|crawl|spider|headless|lighthouse|playwright|sitecheck/i.test(navigator.userAgent) || navigator.webdriver;
+  function own() { try { return localStorage.getItem("ne_adm") === "1"; } catch (x) { return false; } }
+  function send() {
+    T = null; if (!Q.length) return;
+    var ks = Q.splice(0, 12);
+    try {
+      fetch(C.supabaseUrl + "/rest/v1/rpc/hit", {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: C.supabaseAnonKey, Authorization: "Bearer " + C.supabaseAnonKey },
+        body: JSON.stringify({ ks: ks })
+      }).catch(function () {});
+    } catch (x) {}
+    if (Q.length) T = setTimeout(send, 400);
+  }
+  window.noHit = function (ks) {
+    if (off || own() || !C.supabaseUrl || !C.supabaseAnonKey) return;
+    (ks || []).forEach(function (k) { if (Q.indexOf(k) < 0) Q.push(k); });
+    if (!T) T = setTimeout(send, 1500);
+  };
+  addEventListener("pagehide", function () { if (Q.length) send(); });
+  /* once per browser per day: a visitor, phone or computer, new or returning */
+  try {
+    var day = new Date(Date.now() + 36e5).toISOString().slice(0, 10), last = localStorage.getItem("ne_hd");
+    var ks = ["pv"];
+    if (last !== day) {
+      ks.push("v", matchMedia("(max-width: 760px)").matches ? "dev:phone" : "dev:desktop");
+      if (last) ks.push("ret");
+      localStorage.setItem("ne_hd", day);
+    }
+    window.noHit(ks);
+  } catch (x) {}
+})();

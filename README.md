@@ -168,3 +168,13 @@ Each run's summary (Actions tab → the run) shows how many events each source g
 - `sitemap.xml` for search engines.
 
 Nothing in these files invents a price, venue or date; unknown details are left out.
+
+
+## Admin dashboard
+
+Signed in as the admin, press **Dashboard** at the top of the events page (or open `/events/#v=dash`).
+It shows what's waiting in Review, the latest activity, events live, the daily check and other jobs, and visitor numbers.
+
+**Turn on visitor counting once:** in Supabase open **SQL Editor → New query**, paste everything in `supabase/stats.sql`, and press **Run**.
+It stores only daily totals (visitors, phone or computer, returning, event opens, ticket-link clicks, cities chosen),
+never names, IP addresses or cookies. Your own browser (signed in as admin) and automated test browsers aren't counted.
