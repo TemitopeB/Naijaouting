@@ -151,6 +151,39 @@ def search_models():
     return newest
 
 
+# Gemini "thinks" before it answers, and that thinking is billed like written output. Pulling
+# event details from a page or checking for a cancellation needs little reasoning, so the site
+# asks for the lowest useful setting. GEMINI_THINKING=high (or default) turns it back up.
+THINKING = os.environ.get("GEMINI_THINKING", "low").strip().lower()
+_no_thinking_cfg = set()  # models that refused the setting: asked again without it
+
+
+def _thinking(m):
+    if THINKING in ("", "default") or m in _no_thinking_cfg:
+        return None
+    v = _ver(m)
+    if v >= 3:
+        return {"thinkingLevel": THINKING}
+    if v >= 2.5 and THINKING in ("low", "minimal"):
+        return {"thinkingBudget": 0 if "flash" in m else 128}
+    return None
+
+
+def _gen(m, body):
+    """generateContent with the thinking setting; if a model rejects it, ask again without."""
+    b = json.loads(json.dumps(body))
+    t = _thinking(m)
+    if t:
+        b["generationConfig"]["thinkingConfig"] = t
+    try:
+        return _call("POST", f"/{m}:generateContent", b)
+    except GeminiError as ex:
+        if t and "HTTP 400" in str(ex) and re.search(r"thinking", str(ex), re.I):
+            _no_thinking_cfg.add(m)
+            return _call("POST", f"/{m}:generateContent", body)
+        raise
+
+
 def ask(prompt, search=False, temperature=0.2, models=None):
     """Returns (text, sources). sources = [{'title': domain, 'uri': grounding link}].
     models: try only these (in order), without affecting the shared model choice."""
@@ -162,7 +195,7 @@ def ask(prompt, search=False, temperature=0.2, models=None):
         last = None
         for m in models:
             try:
-                j = _call("POST", f"/{m}:generateContent", body)
+                j = _gen(m, body)
                 break
             except GeminiError as ex:  # quota, slow-down or "not available on this plan": try the next one
                 last = ex
@@ -173,7 +206,7 @@ def ask(prompt, search=False, temperature=0.2, models=None):
       while True:
         m = model()
         try:
-            j = _call("POST", f"/{m}:generateContent", body)
+            j = _gen(m, body)
             break
         except (QuotaError, SlowError) as ex:
             _dead.add(m)

@@ -16,7 +16,8 @@ How it checks:
     "cancelled", "postponed", "new date" or "venue" does Gemini read it closely. Gemini's
     answer is used only when the sentence it quotes is really on the page.
   - Instagram, Facebook and WhatsApp links can't be read automatically. For events in the next
-    10 days that only have those links (or none), Gemini searches the web for news of a change,
+    10 days that only have those links (or none), Gemini searches the web for news of a change
+    (once a day, on the first run),
     and the finding counts only if the quoted sentence is really on the source page.
   - It follows each website's robots.txt (pages a site asks robots not to visit are skipped),
     says who it is, and waits at least 3 seconds between pages on the same website.
@@ -502,6 +503,13 @@ def main():
             log(f"  CHANGE  {e['n']}: {item['note']}  <{res['url']}>  “{item['quote'][:120]}”")
 
     searched = 0
+    # Web searches cost the most, so they run once a day: on the first run of the day only.
+    # (GitHub often starts scheduled runs hours late, so "first run" is safer than "morning run".)
+    if state.get("searched_on") == today.isoformat() and not (a.all or a.only):
+        log(f"web search already done today; skipping {len(searchq)} events until tomorrow")
+        searchq = []
+    else:
+        state["searched_on"] = today.isoformat()
     for e in sorted(searchq, key=lambda x: x["s"])[:int(os.environ.get("RECHECK_SEARCH_MAX", "20"))]:
         try:
             r = search_check(e)
@@ -558,7 +566,8 @@ def main():
     cut = (today - dt.timedelta(days=120)).isoformat()
     seen = {k: v for k, v in seen.items() if v >= cut}
     db.put(*STATE, {"seen": seen, "last": today.isoformat(), "checked": len(todo), "found": len(found),
-                    "at": dt.datetime.now(dt.timezone.utc).isoformat(), "ai": ai_state(ai_err, ai + searched)})
+                    "at": dt.datetime.now(dt.timezone.utc).isoformat(), "ai": ai_state(ai_err, ai + searched),
+                    "searched_on": state.get("searched_on", "")})
 
 
 if __name__ == "__main__":
