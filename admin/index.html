@@ -39,6 +39,7 @@ body.wide{place-items:start center}body.wide .card{max-width:760px}
 .empty{color:var(--mu);font-size:14px;padding:14px 0}
 [hidden]{display:none!important}
 h1,h2{font-family:var(--font-display);letter-spacing:-.02em}.tnum{font-family:var(--font-numbers)}
+.fgl{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;opacity:.85}
 </style>
 </head>
 <body>
@@ -50,6 +51,16 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.02em}.tnum{font-family:va
       <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
       <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
       <button class="btn" type="submit" id="go">Sign in</button>
+    </form>
+    <p class="sm"><button type="button" class="fgl" id="fg">Forgot password?</button></p>
+  </section>
+  <section id="np" hidden>
+    <h1>Set a new password</h1>
+    <p class="sm">Choose a new admin password (at least 10 characters). You'll stay signed in.</p>
+    <form id="nf" autocomplete="off">
+      <label for="p1">New password</label><input id="p1" type="password" autocomplete="new-password" minlength="10" required>
+      <label for="p2">Type it again</label><input id="p2" type="password" autocomplete="new-password" minlength="10" required>
+      <button class="btn" type="submit" id="ngo">Save new password</button>
     </form>
   </section>
   <section id="in" hidden>
@@ -72,6 +83,10 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.02em}.tnum{font-family:va
   var sb=window.NO_SB,$=function(s){return document.querySelector(s)};
   function say(t,ok){var m=$("#msg");m.textContent=t;m.className="msg on "+(ok?"ok":"bad")}
   if(!sb){say("The site isn’t connected to the database yet (js/config.js is empty).",false);$("#go").disabled=true;return}
+  /* password reset: the emailed link brings the admin back here with a recovery session */
+  var RECOV=/type=recovery/.test(location.hash);
+  function newPw(){RECOV=true;$("#out").hidden=true;$("#in").hidden=true;$("#np").hidden=false;say("Your reset link worked. Choose a new password below.",true);try{$("#p1").focus()}catch(x){}}
+  try{sb.auth.onAuthStateChange(function(ev){if(ev==="PASSWORD_RECOVERY")newPw()})}catch(x){}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   function nice(d){if(!d)return"";var x=new Date(d+"T00:00:00");return DOW[x.getDay()]+" "+x.getDate()+" "+MON[x.getMonth()]}
@@ -101,6 +116,7 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.02em}.tnum{font-family:va
     });
   });
   function show(){
+    if(RECOV){newPw();return}
     sb.auth.getSession().then(function(r){
       var s=r.data&&r.data.session;
       if(!s||s.user.is_anonymous){$("#out").hidden=false;$("#in").hidden=true;$("#leads").hidden=true;document.body.classList.remove("wide");return}
@@ -118,6 +134,29 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.02em}.tnum{font-family:va
       $("#go").disabled=false;
       if(r.error){say("That email and password didn’t match. Try again.",false);return}
       $("#pw").value="";show();
+    });
+  });
+  $("#fg").addEventListener("click",function(){
+    var em=$("#em").value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say("Type your admin email in the Email box first, then press “Forgot password?” again.",false);$("#em").focus();return}
+    $("#fg").disabled=true;
+    sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/admin/"}).then(function(r){
+      $("#fg").disabled=false;
+      if(r.error&&/rate|limit|seconds/i.test(r.error.message||""))say("Too many tries. Wait a few minutes, then try again.",false);
+      else say("If that’s the admin email, a reset link is on its way. Check your inbox and spam folder, then open the link on this device.",true);
+    });
+  });
+  $("#nf").addEventListener("submit",function(e){
+    e.preventDefault();var a=$("#p1").value,b=$("#p2").value;
+    if(a.length<10){say("Use at least 10 characters.",false);return}
+    if(a!==b){say("The two passwords don’t match.",false);return}
+    $("#ngo").disabled=true;say("Saving…",true);
+    sb.auth.updateUser({password:a}).then(function(r){
+      $("#ngo").disabled=false;
+      if(r.error){say("Couldn’t save it: the reset link may have expired. Press “Forgot password?” again for a new one.",false);return}
+      $("#p1").value=$("#p2").value="";RECOV=false;$("#np").hidden=true;
+      try{history.replaceState(null,"",location.pathname)}catch(x){}
+      say("New password saved. You’re signed in.",true);show();
     });
   });
   $("#so").addEventListener("click",function(){sb.auth.signOut().then(function(){$("#msg").className="msg";show()})});
