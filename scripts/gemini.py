@@ -8,10 +8,13 @@ Small helper for Google's Gemini API, used by the smart sweep and the news leads
 - search=True lets Gemini run Google searches ("grounding"); the pages it used come back as
   sources, which are resolved to their real web addresses here.
 """
+import atexit
+import datetime as dt
 import json
 import os
 import socket
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -176,12 +179,70 @@ def _gen(m, body):
     if t:
         b["generationConfig"]["thinkingConfig"] = t
     try:
-        return _call("POST", f"/{m}:generateContent", b)
+        j = _call("POST", f"/{m}:generateContent", b)
     except GeminiError as ex:
         if t and "HTTP 400" in str(ex) and re.search(r"thinking", str(ex), re.I):
             _no_thinking_cfg.add(m)
-            return _call("POST", f"/{m}:generateContent", body)
-        raise
+            j = _call("POST", f"/{m}:generateContent", body)
+        else:
+            raise
+    _note(m, j, bool(body.get("tools")))
+    return j
+
+
+# ---------------- usage record for the admin dashboard ("Gemini spend") ----------------
+# Every answer says how many tokens it used. We add them up per model and, when the script
+# ends, save them in docs jobs/gem-<script> (last 45 days). The dashboard turns them into an
+# estimated cost with Google's published prices. Nothing about the events is stored here.
+USAGE = {}
+
+
+def _note(m, j, search):
+    try:
+        u = j.get("usageMetadata") or {}
+        d = USAGE.setdefault(m.split("/")[-1], {"calls": 0, "in": 0, "out": 0, "think": 0, "searches": 0})
+        d["calls"] += 1
+        d["in"] += int(u.get("promptTokenCount") or 0)
+        d["out"] += int(u.get("candidatesTokenCount") or 0)
+        d["think"] += int(u.get("thoughtsTokenCount") or 0)
+        if search:
+            g = ((j.get("candidates") or [{}])[0].get("groundingMetadata") or {})
+            d["searches"] += len(g.get("webSearchQueries") or [])
+    except Exception:
+        pass
+
+
+def save_usage(job=None):
+    url, skey = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not USAGE or not url or not skey or "--dry-run" in sys.argv:
+        return
+    job = job or os.path.basename(sys.argv[0]).rsplit(".", 1)[0] or "script"
+    doc_id = "gem-" + re.sub(r"[^a-z0-9_]", "", job.lower())[:30]
+    h = {"apikey": skey, "Authorization": f"Bearer {skey}", "Content-Type": "application/json"}
+    try:
+        req = urllib.request.Request(f"{url}/rest/v1/docs?select=data&col=eq.jobs&id=eq.{doc_id}", headers=h)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = json.load(r)
+        days = (rows[0]["data"] if rows else {}).get("days", {})
+        today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).date().isoformat()  # Lagos day
+        day = days.setdefault(today, {})
+        for m, d in USAGE.items():
+            t = day.setdefault(m, {"calls": 0, "in": 0, "out": 0, "think": 0, "searches": 0})
+            for k, v in d.items():
+                t[k] = t.get(k, 0) + v
+        days = {k: days[k] for k in sorted(days)[-45:]}
+        body = json.dumps([{"col": "jobs", "id": doc_id, "data": {"days": days, "job": job}}]).encode()
+        req = urllib.request.Request(f"{url}/rest/v1/docs?on_conflict=col,id", data=body, method="POST",
+                                     headers=dict(h, Prefer="resolution=merge-duplicates,return=minimal"))
+        urllib.request.urlopen(req, timeout=30).read()
+        tot = sum(d["calls"] for d in USAGE.values())
+        print(f"Gemini usage saved for the dashboard: {tot} requests, "
+              f"{sum(d['in'] for d in USAGE.values())} in / {sum(d['out'] + d['think'] for d in USAGE.values())} out tokens")
+    except Exception as ex:
+        print(f"Couldn't save Gemini usage: {ex}")
+
+
+atexit.register(save_usage)
 
 
 def ask(prompt, search=False, temperature=0.2, models=None):
