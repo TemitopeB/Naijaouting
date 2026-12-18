@@ -26,16 +26,16 @@ create policy "admins read stats" on public.daily_stats
 create or replace function public.hit(ks text[]) returns void
 language plpgsql security definer set search_path = public as $$
 declare
-  k text;
+  key_ text;   -- not "k": that is also a column name, which made every insert fail ("k is ambiguous")
   d date := (now() at time zone 'Africa/Lagos')::date;
 begin
   if ks is null or coalesce(array_length(ks, 1), 0) = 0 or array_length(ks, 1) > 12 then
     return;
   end if;
-  foreach k in array ks loop
-    if k ~ '^(v|pv|ret|dev:(phone|desktop)|city:[a-z0-9-]{1,40}|ev:[a-z0-9-]{1,100}|tk:[a-z0-9-]{1,100})$' then
-      insert into public.daily_stats (day, k, n) values (d, k, 1)
-      on conflict (day, k) do update set n = public.daily_stats.n + 1;
+  foreach key_ in array ks loop
+    if key_ ~ '^(v|pv|ret|dev:(phone|desktop)|city:[a-z0-9-]{1,40}|ev:[a-z0-9-]{1,100}|tk:[a-z0-9-]{1,100})$' then
+      insert into public.daily_stats as s (day, k, n) values (d, key_, 1)
+      on conflict (day, k) do update set n = s.n + 1;
     end if;
   end loop;
 end $$;
