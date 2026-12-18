@@ -389,6 +389,8 @@ def ai_state(err, asked):
     """One word for the admin dashboard: is Gemini working for the daily check?"""
     if not err:
         return "ok" if asked else "idle"
+    if err.startswith("Paused"):
+        return "paused"
     if re.search(r"not set", err):
         return "nokey"
     if re.search(r"depleted|prepay|billing|credit", err, re.I):

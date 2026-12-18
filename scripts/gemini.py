@@ -172,8 +172,87 @@ def _thinking(m):
     return None
 
 
+# ---------------- dashboard switches and monthly budget ----------------
+# The admin dashboard saves docs jobs/switches: {"pause": bool, "off": {"recheck": bool, ...},
+# "budget": dollars a month (0 = no limit), "resume": "YYYY-MM" (keep going this month anyway)}.
+# Before its first Gemini request, each script reads it once. If Gemini is paused for every job,
+# switched off for this script, or this month's estimated spend has reached the budget, every
+# request raises GeminiError("Paused: ...") at once (no request is sent, nothing is billed), and
+# the scripts stop their Gemini steps as they already do when Gemini is unavailable.
+DEFAULT_BUDGET = 5.0
+JOB = re.sub(r"[^a-z0-9_]", "", os.path.basename(sys.argv[0]).rsplit(".", 1)[0].lower()) or "script"
+_GATE = None
+
+
+def price(m, day):
+    """(input, output) dollars per million tokens, from Google's published prices (estimate)."""
+    mt = re.search(r"gemini-(\d+(?:\.\d+)?)", m or "")
+    v = float(mt.group(1)) if mt else 0
+    if v >= 3.6:
+        return (0.75, 3.75) if day < "2027-01-01" else (1.5, 7.5)
+    if v >= 3.5:
+        return (1.5, 9.0)
+    if v >= 3:
+        return (0.5, 3.0)
+    if v >= 2.5:
+        return (0.3, 2.5)
+    return (1.5, 7.5)
+
+
+def month_spend(rows, month):
+    """Estimated dollars spent this month, from the gem-* usage docs (same sums as the dashboard)."""
+    c, searches = 0.0, 0
+    for r in rows:
+        if not str(r.get("id", "")).startswith("gem-"):
+            continue
+        for day, models in ((r.get("data") or {}).get("days") or {}).items():
+            if not day.startswith(month):
+                continue
+            for m, u in models.items():
+                pi, po = price(m, day)
+                c += (u.get("in", 0) * pi + (u.get("out", 0) + u.get("think", 0)) * po) / 1e6
+                searches += u.get("searches", 0)
+    return c + max(0, searches - 5000) * 0.014
+
+
+def gate():
+    """'' when this script may use Gemini, else the reason it may not (read once per run)."""
+    global _GATE
+    if _GATE is not None:
+        return _GATE
+    _GATE = ""
+    url, skey = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not url or not skey:
+        return _GATE
+    try:
+        q = "select=id,data&col=eq.jobs&or=(id.eq.switches,id.like.gem-*)"
+        req = urllib.request.Request(f"{url}/rest/v1/docs?{q}", headers={"apikey": skey, "Authorization": f"Bearer {skey}"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = json.load(r)
+        sw = next((x.get("data") or {} for x in rows if x.get("id") == "switches"), {})
+        month = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).strftime("%Y-%m")
+        if sw.get("pause"):
+            _GATE = "Paused: Gemini is switched off for every job in the dashboard"
+        elif (sw.get("off") or {}).get(JOB):
+            _GATE = f"Paused: this job ({JOB}) is switched off in the dashboard"
+        else:
+            budget = float(sw.get("budget", DEFAULT_BUDGET) or 0)
+            if budget > 0 and sw.get("resume") != month:
+                spent = month_spend(rows, month)
+                if spent >= budget:
+                    _GATE = f"Paused: this month's Gemini budget (${budget:.2f}) is used up (about ${spent:.2f} so far)"
+    except Exception as ex:  # can't read the switches: carry on (Google's own spending cap still applies)
+        print(f"Couldn't read the dashboard switches ({ex}); carrying on")
+    if _GATE:
+        print(_GATE)
+    return _GATE
+
+
 def _gen(m, body):
     """generateContent with the thinking setting; if a model rejects it, ask again without."""
+    g = gate()
+    if g:
+        raise GeminiError(g)
     b = json.loads(json.dumps(body))
     t = _thinking(m)
     if t:
