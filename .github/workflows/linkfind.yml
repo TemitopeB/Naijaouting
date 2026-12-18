@@ -1,0 +1,37 @@
+# Monday, after the event sweep: look for the missing ticket / registration links of upcoming
+# events (scripts/linkfind.py). Found links wait in Review > Corrections ("Add this link");
+# links for events still waiting from the sweep are filled in on those items. Nothing goes live
+# until the admin approves it.
+name: Find missing ticket links
+
+on:
+  schedule:
+    - cron: "37 7 * * 1"      # Mondays, 08:37 Lagos time (an hour after the sweep)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linkfind
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install headless browser
+        run: |
+          pip install playwright==1.47.0
+          python -m playwright install --with-deps chromium
+      - name: Find missing ticket links
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/linkfind.py

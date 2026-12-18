@@ -130,7 +130,7 @@ def site_events(db):
         ev = pg.evaluate(
             """([R,O])=>{REMOTE=R.filter(v=>!v.hide).map(cleanEv);OVR=O;applyOvr();_AC=null;
             return all().filter(v=>(v.e&&v.e!=='?'?v.e:v.s)>=TODAY&&!v.pend).map(v=>{let l=[];try{l=(access(v).l||[]).map(x=>x[1])}catch(x){}
-              if(v.link)l.push(v.link);return {id:v.id,n:v.name,s:v.s,e:(v.e&&v.e!=='?'?v.e:v.s),ve:v.venue||'',ci:v.city||'',on:!!v.online,u:[...new Set(l.filter(Boolean))]}})}""",
+              if(v.link)l.push(v.link);return {id:v.id,n:v.name,s:v.s,e:(v.e&&v.e!=='?'?v.e:v.s),ve:v.venue||'',ci:v.city||'',on:!!v.online,u:[...new Set(l.filter(Boolean))],t:(()=>{try{return access(v).t}catch(x){return ''}})(),f:v.fee||''}})}""",
             [remote, ovr])
         b.close()
     for e in ev:
