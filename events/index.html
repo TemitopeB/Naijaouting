@@ -3540,7 +3540,7 @@ function nPill(c){return '<span class="cpill" style="background:'+(NC[c]||"#94A3
 
 /* ---------- sidebar ---------- */
 const NAV=[["map","Map",'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'],["near","Near me",'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'],["events","Events",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["cal","Calendar",'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 13h2M12 13h2M16 13h2M8 17h2M12 17h2"/>'],["news","News",'<path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v10a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/>'],["online","Online",'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5v5l4-2.5z"/>'],["saved","Saved",'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],["daily","Everyday",'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],["arrive","Visitor guide",'<path d="M2 16l20-8-8 14-2-6z"/><path d="M12 16l-4 4"/>'],["trip","Trip planner",'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/>'],["tour","Tourism",'<path d="M3 20h18M5 20l3-9 4 4 3-6 4 11"/><circle cx="17" cy="5" r="2"/>'],["explore","Explore",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'],["quiz","Quiz",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>']];
-const NAVG=[["Discover",["events","online","map","near","cal","saved"]],["More",["trip","arrive","tour","news"]]];
+const NAVG=[["Discover",["events","online","map","near","cal","saved"]],["More",["trip","tour","news","arrive"]]];
 function side(){bnav();const _sb=document.querySelector("#side .sbn"),_st=_sb?_sb.scrollTop:0;const nm={};NAV.forEach(n=>nm[n[0]]=n);
  const up=all().filter(v=>v.e>=TODAY).length;
  const nOnl=all().filter(v=>v.online&&v.e>=TODAY).length;
@@ -3554,7 +3554,7 @@ function side(){bnav();const _sb=document.querySelector("#side .sbn"),_st=_sb?_s
 let APP=!!window.NE_APP;if(APP)document.documentElement.classList.add("app");
 function applyLayout(){const l=(typeof SET!=="undefined"&&SET.layout)||"auto",n=!!window.NE_APP||l==="app"||(l==="auto"&&!!window.matchMedia&&matchMedia("(max-width:600px)").matches);
  if(n!==APP){APP=n;document.documentElement.classList.toggle("app",APP);const m=$("#moresh");if(m&&!APP)m.hidden=true;return true}return false}
-const BN=["events","map","near","saved"],MOREV=["online","trip","arrive","tour","news"];
+const BN=["events","map","near","saved"],MOREV=["online","trip","tour","news","arrive"];
 function vseg(o){return '<div class="vseg" role="tablist">'+o.map(x=>'<button role="tab" class="'+(S.view===x[0]?"on":"")+'" aria-selected="'+(S.view===x[0])+'" data-a="go" data-v="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>'}
 const EVSEG=[["events","List"],["cal","Calendar"]],EXSEG=[["explore","States"],["tour","Tourism"]];
 /* phone: when the keyboard opens, keep the top of the app where it is (some phones push the whole page up) */
@@ -4645,6 +4645,14 @@ const AREAS=[["Lagos",[["Ikeja",6.6018,3.3515],["Maryland",6.5720,3.3660],["Gbag
  ["Ibadan",[["Bodija",7.4340,3.9090],["Ring Road",7.3720,3.8800],["UI area",7.4440,3.8990]]],
  ["Enugu",[["Independence Layout",6.4300,7.5150],["GRA",6.4580,7.5100]]],
  ["Other cities",STATES.filter(s=>!["Lagos","FCT","Rivers","Oyo","Enugu"].includes(s[0])).map(s=>[s[1]+" ("+s[0]+")",s[4],s[5]]).sort((a,b)=>a[0]<b[0]?-1:1)]];
+/* extra neighbourhoods for working out where an event is from its venue address (not shown in the area picker).
+   Approximate centres: an event placed this way shows "≈" before its distance. */
+const EXA={"Lagos":[["Oniru",6.4357,3.4560],["Eko Atlantic",6.4090,3.4100],["Obalende",6.4470,3.4060],["Marina",6.4510,3.3930],["Idumota",6.4580,3.3880],["Apapa",6.4480,3.3590],["Ebute[\\s-]*Metta",6.4870,3.3820],["Akoka",6.5200,3.3880],["Bariga",6.5390,3.3870],["S[h]?omolu",6.5400,3.3840],["Palm ?grove",6.5390,3.3670],["Ilupeju",6.5560,3.3580],["Mushin",6.5290,3.3480],["Oshodi",6.5550,3.3440],["Isolo",6.5280,3.3230],["Ikotun",6.5490,3.2640],["Egbeda",6.5880,3.2920],["Agege",6.6180,3.3230],["Ogba",6.6270,3.3410],["Alausa",6.6170,3.3590],["Opebi",6.5960,3.3650],["Allen Avenue|Allen Roundabout",6.6010,3.3560],["Oregun",6.6070,3.3720],["Omole",6.6330,3.3650],["Ojodu",6.6400,3.3720],["Berger",6.6430,3.3770],["Magodo",6.6170,3.3830],["Ogudu",6.5770,3.3930],["Ojota",6.5860,3.3800],["Ketu",6.5990,3.3920],["Anthony Village|Anthony",6.5640,3.3690],["Ikeja GRA",6.5800,3.3550],["Amuwo[\\s-]*Odofin",6.4620,3.2860],["Satellite Town",6.4420,3.2570],["Ojo",6.4680,3.1820],["Badagry",6.4150,2.8820],["Epe",6.5840,3.9830],["Ikate",6.4340,3.4900],["Elegushi",6.4300,3.4900],["Agungi",6.4400,3.5080],["Osapa",6.4410,3.5220],["Chevron",6.4400,3.5310],["Ikota",6.4560,3.5470],["VGC|Victoria Garden City",6.4630,3.5530],["Sangotedo",6.4680,3.6330],["Abraham Adesanya",6.4680,3.5870],["Awoyaya",6.4730,3.6900],["Bode Thomas|Adeniran Ogunsanya",6.4990,3.3560],["Admiralty Way|Admiralty Road",6.4480,3.4700],["Adeola Odeku|Ahmadu Bello Way|Akin Adesola|Ozumba Mbadiwe|Kofo Abayomi",6.4300,3.4200],["Awolowo Road|Bourdillon|Banana Island",6.4490,3.4290],["Herbert Macaulay",6.5050,3.3790],["Ikorodu Road",6.5500,3.3800]],
+ "Abuja":[["Utako",9.0680,7.4420],["Wuye",9.0590,7.4480],["Jahi",9.0890,7.4330],["Mabushi",9.0820,7.4560],["Katampe",9.1100,7.4260],["Life Camp",9.0730,7.4030],["Kado",9.0840,7.4400],["Durumi",9.0180,7.4720],["Apo",8.9930,7.5030],["Gudu",9.0060,7.4790],["Lokogoma",8.9850,7.4580],["Galadimawa",8.9940,7.4290],["Karu",9.0000,7.5650],["Nyanya",9.0080,7.5930],["Kuje",8.8790,7.2270],["Gwagwalada",8.9410,7.0840],["Bwari",9.2830,7.3810],["Dawaki",9.1290,7.4480],["Area 11",9.0390,7.4880],["Wuse",9.0700,7.4700],["Central Business District|CBD",9.0570,7.4900]],
+ "Port Harcourt":[["Woji",4.8290,7.0560],["Rumuokoro",4.8680,6.9990],["Ada George",4.8390,6.9760],["D[\\s-]*Line",4.8130,7.0070],["Elelenwo",4.8330,7.0750],["Eliozu",4.8640,7.0290],["Rumuibekwe",4.8440,7.0410],["Rumuomasi",4.8270,7.0330],["Peter Odili",4.8050,7.0510],["Aba Road",4.8300,7.0200]]};
+const AREAM={};AREAS.forEach(g=>{if(g[0]!=="Other cities")AREAM[g[0]]=g[1].map(a=>[a[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),a[1],a[2]])});
+Object.keys(EXA).forEach(c=>{AREAM[c]=(AREM=>AREM.concat(EXA[c]))(AREAM[c]||[])});
+for(const c in AREAM)AREAM[c]=AREAM[c].sort((a,b)=>b[0].length-a[0].length).map(a=>[new RegExp("\\b(?:"+a[0].replace(/ /g,"[\\s-]*")+")\\b","i"),a[1],a[2]]);
 const FLAT_A=[].concat(...AREAS.map(g=>g[1].map(a=>({name:g[0]==="Other cities"?a[0]:a[0]+", "+g[0],lat:a[1],lon:a[2]}))));
 const QUICK=["Lekki Phase 1, Lagos","Victoria Island, Lagos","Ikeja, Lagos","Yaba, Lagos","Wuse 2, Abuja","Garki, Abuja","GRA, Port Harcourt","Bodija, Ibadan"];
 
@@ -4694,6 +4702,7 @@ try{const r=+localStorage.getItem("ne_nr");if([2,5,10,25,50,150].includes(r))N.r
 function setNear(n){NEAR=n;N.msg="";N.focus="";try{localStorage.setItem("ne_near",JSON.stringify(n))}catch(x){}}
 function evLL(v){if(v.online)return null;if(v._ll!==undefined)return v._ll;const t=v.venue||"";let r=null;
  for(const x of VEN)if(x[0].test(t)){r=[x[1],x[2],"v"];break}
+ if(!r&&AREAM[v.city])for(const x of AREAM[v.city])if(x[0].test(t)){r=[x[1],x[2],"a"];break}
  if(!r)for(const x of AKW)if(x[0].test(t)){r=[x[1],x[2],"a"];break}
  if(!r&&CITY[v.city])r=[CITY[v.city][1],CITY[v.city][0],"c"];
  if(!r){const s=STATES.find(x=>x[1]===v.city)||STATES.find(x=>x[0]===v.state);if(s)r=[s[4],s[5],"c"]}
@@ -4744,8 +4753,8 @@ function travelBlock(v,bare){if(v.online||!NEAR)return "";const l=evLL(v);if(!l)
   rows.push([AIRSVG,"By air","~"+hm(fm)+" flight, "+esc(pa[1])+" ("+pa[0]+") → "+esc(pb[1])+" ("+pb[0]+"). About "+hm(fm+150)+" door to door with airport time and check-in."])}
  return '<div class="trv">'+(bare?"":'<b class="trvh">Getting there from '+esc(NEAR.name||"you")+'</b>')+rows.map(r=>'<div class="trvr"><span class="trvi">'+r[0]+'</span><span><b>'+r[1]+'</b><span>'+r[2]+'</span></span></div>').join("")+'<span class="trvn">Estimates. Check live traffic, train times and flights before you go.</span></div>'}
 /* on cards: rough travel time (people plan by time, not km); the km is kept in the tooltip and on the event page */
-function distTxt(v){const d=evKm(v);if(d==null)return "";const l=evLL(v);return drv(d,[NEAR.lat,NEAR.lon],[l[0],l[1]])}
-function distKm(v){const d=evKm(v);if(d==null)return "";return (evLL(v)[2]==="v"?"":"≈")+fk(d)+" away"}
+function distTxt(v){const d=evKm(v);if(d==null)return "";const l=nearLL(v);if(l[2]==="c")return "";return drv(d,[NEAR.lat,NEAR.lon],[l[0],l[1]])}
+function distKm(v){const d=evKm(v);if(d==null)return "";const l=nearLL(v);if(l[2]==="c")return "Somewhere in "+v.city;return (l[2]==="v"?"":"≈")+fk(d)+" away"}
 function nearestArea(la,lo){return FLAT_A.map(a=>[a.name,km(la,lo,a.lat,a.lon)]).sort((a,b)=>a[1]-b[1])[0]}
 const inNG=(la,lo)=>la>3.8&&la<14.2&&lo>2.5&&lo<14.8;
 function locate(){if(GEO==="blocked"){N.msg=GEO_OFF_MSG;render();return}if(!navigator.geolocation){N.msg="This browser can’t share your location. Search for your area instead.";render();return}
@@ -4759,14 +4768,14 @@ function nWhen(v){const w=N.when;if(w==="up")return true;if(w==="today")return v
  return v.s<=add(TODAY,w==="n7"?6:30)}
 function nearData(){const q=S.q.toLowerCase();
  const ev=all().filter(v=>nWhen(v)&&(S.cat==="All"||v.cat===S.cat)&&(!S.free||isFree(v))&&(!q||(v.name+" "+v.venue+" "+v.city+" "+v.cat).toLowerCase().includes(q))).map(v=>{const ll=nearLL(v);return ll?{v,ll,d:km(NEAR.lat,NEAR.lon,ll[0],ll[1])}:null}).filter(Boolean);
- ev.sort(N.sort==="dist"?(a,b)=>a.d-b.d||(a.v.s<b.v.s?-1:1):(a,b)=>a.v.s<b.v.s?-1:a.v.s>b.v.s?1:a.d-b.d);
+ const cl=x=>x.ll[2]==="c"?1:0;ev.sort(N.sort==="dist"?(a,b)=>cl(a)-cl(b)||a.d-b.d||(a.v.s<b.v.s?-1:1):(a,b)=>a.v.s<b.v.s?-1:a.v.s>b.v.s?1:a.d-b.d);
  const pl=PL.map(p=>({p,d:km(NEAR.lat,NEAR.lon,p.lat,p.lon)})).sort((a,b)=>a.d-b.d);
  return {ev,inR:ev.filter(x=>x.d<=N.r),pl,plR:pl.filter(x=>x.d<=N.r)}}
 function nCount(){if(!NEAR)return "";return all().filter(v=>{const d=evKm(v);return d!=null&&d<=N.r}).length}
 const HOT='<span class="tag on"><i class="lvd" aria-hidden="true"></i>On now</span>';
-function nRow(x){const v=x.v,now=isLive(v),pin=x.ll[2]==="v",area=!pin&&x.d<2;
+function nRow(x){const v=x.v,now=isLive(v),pin=x.ll[2]==="v",cityOnly=x.ll[2]==="c",area=!pin&&!cityOnly&&x.d<2;
  /* when only the area is known (no venue pin), a tiny distance like "50 m · 5 min walk" would mislead, so say "In your area" */
- const dist=area?'<b class="dist">In your area</b>':'<b class="dist tnum">'+(pin?"":"≈")+fk(x.d)+'</b>'+drv(x.d,[NEAR.lat,NEAR.lon],[x.ll[0],x.ll[1]]);
+ const dist=cityOnly?'<b class="dist">Somewhere in '+esc(v.city)+'</b>venue not pinned yet':area?'<b class="dist">In your area</b>':'<b class="dist tnum">'+(pin?"":"≈")+fk(x.d)+'</b>'+drv(x.d,[NEAR.lat,NEAR.lon],[x.ll[0],x.ll[1]]);
  return '<button class="ev nev" data-a="open" data-id="'+v.id+'">'+dtb(v)+'<div class="bd"><span class="nm">'+esc(v.name)+'</span><span class="meta">'+dist+'</span><span class="meta nvn">'+SV.pin+'<span>'+esc(v.venue||"Venue TBC")+", "+esc(v.city)+'</span></span><span class="ntg">'+catTag(v.cat)+(now?HOT:isTd(v)?'<span class="tag td">Today</span>':"")+(isFree(v)?'<span class="tag ok">Free</span>':"")+'<span class="ndt tnum">'+fd(v.s,v.e)+'</span></span></div></button>'}
 function nPlace(x){const p=x.p;return '<button class="ev" data-a="popen" data-id="'+p.id+'"><div class="thumb" style="width:64px;height:64px;background:'+tgrad(p.cat)+'">'+(phOf(p)?'<img class="phth" src="'+esc(phThumb(p))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':"")+tico(p.cat,24)+'</div><div class="bd"><span class="nm">'+esc(p.name)+'</span><span class="meta"><b class="dist">'+fk(x.d)+'</b>'+drv(x.d,[NEAR.lat,NEAR.lon],[p.lat,p.lon])+'</span><span class="meta">'+SV.pin+esc(p.town)+", "+esc(dn(p.state))+'</span><span><span class="tag" style="background:'+tcc(p.cat)[0]+'22;color:'+tcc(p.cat)[0]+'">'+tico(p.cat,11)+esc(p.cat)+'</span>'+tbadges(p)+'</span></div></button>'}
 function nMap(D){const R=N.r,W=R*1.2,c=Math.cos(NEAR.lat*Math.PI/180),xy=(la,lo)=>[(lo-NEAR.lon)*111.32*c,-(la-NEAR.lat)*110.57],s=W*.0075,fs=W*.04;
@@ -4805,7 +4814,7 @@ function nearView(){const nOpen=!NEAR||N.chg;
  const D=nearData(),today=D.inR.filter(x=>x.v.s<=TODAY&&x.v.e>=TODAY),kk=ll=>ll[0].toFixed(4)+","+ll[1].toFixed(4),FO=N.focus?D.inR.filter(x=>kk(x.ll)===N.focus):[];if(N.focus&&!FO.length)N.focus="";
  const RS=[2,5,10,25,50,150],WS=[["today","Today"],["wk","This weekend"],["n7","Next 7 days"],["n30","Next 30 days"],["up","Any date"]];
  const ix=RS.indexOf(N.r),wider=RS[ix+1];
- const top=D.inR.slice(0,6),share="What’s on near "+(NEAR.src==="gps"?(NEAR.near||"me"):NEAR.name)+" (NaijaOuting):\n"+top.map(x=>"• "+x.v.name+" – "+fd(x.v.s,x.v.e)+", "+(x.v.venue||x.v.city)+" ("+fk(x.d)+")").join("\n");
+ const top=D.inR.slice(0,6),share="What’s on near "+(NEAR.src==="gps"?(NEAR.near||"me"):NEAR.name)+" (NaijaOuting):\n"+top.map(x=>"• "+x.v.name+" – "+fd(x.v.s,x.v.e)+", "+(x.v.venue||x.v.city)+(x.ll[2]==="c"?"":" ("+fk(x.d)+")")).join("\n");
  const lim=N.lim||10,todayTop=(today.length&&N.when!=="today")?today.slice(0,3):[],seen=new Set(todayTop.map(x=>x.v.id)),rest=D.inR.filter(x=>!seen.has(x.v.id)),pls=(D.plR.length?D.plR:D.pl).slice(0,8);
  const RL={2:"2 km",5:"5 km",10:"10 km",25:"25 km",50:"50 km",150:"150 km"},WSS={today:"Today",wk:"Weekend",n7:"7 days",n30:"30 days",up:"Any date"};
  /* phones: the three filters fit on one line as menus */
@@ -4826,7 +4835,7 @@ function nearView(){const nOpen=!NEAR||N.chg;
  if(!D.inR.length){L+='<div class="empty" style="margin-bottom:12px">No listed events within '+N.r+' km for these dates.'+(wider?'<div class="act" style="justify-content:center;margin-top:10px"><button class="btn p" data-a="nr" data-v="'+wider+'">Look within '+wider+' km</button>'+(N.when!=="up"?'<button class="btn" data-a="nw" data-v="up">Any date</button>':"")+'</div>':"")+'</div>';
   if(D.ev.length)L+='<div class="nsec"><span>Nearest events anywhere</span></div>'+D.ev.slice().sort((a,b)=>a.d-b.d).slice(0,4).map(nRow).join("")}
  if(pls.length)L+='<div class="nsec"><span>'+(D.plR.length?"Places to visit within "+N.r+" km":"Nearest places to visit")+'</span><button class="lnk" data-a="go" data-v="tour">Tourism →</button></div><div class="nbrow">'+pls.map(x=>{const p=x.p,ph=phOf(p);return nbCard('data-a="popen" data-id="'+p.id+'" aria-label="'+esc(p.name)+', '+esc(p.cat)+', '+fk(x.d).replace("\u00a0"," ")+' away"',ph?(safeImg(ph.th)||ph.img):"",tgrad(p.cat),tico(p.cat,30),p.name,esc(p.cat),"",fk(x.d))}).join("")+'</div>';
- L+='<p class="sm" style="margin-top:16px">Distances are straight-line from '+(NEAR.src==="gps"?"your location":esc(NEAR.name))+'; drive times are rough guides without traffic. ≈ means the venue isn’t pinned yet, so we measured to its area or city centre; “In your area” means it’s in your part of town but its exact spot isn’t known.</p>';
+ L+='<p class="sm" style="margin-top:16px">Distances are straight-line from '+(NEAR.src==="gps"?"your location":esc(NEAR.name))+'; drive times are rough guides without traffic. ≈ means the venue isn’t pinned yet, so we measured to its neighbourhood; “In your area” means it’s in your part of town but its exact spot isn’t known; “Somewhere in” means only the city is known, so no distance is shown.</p>';
  const leg='<div class="legend"><span><i style="background:#2F80ED"></i>You</span><span><i style="background:var(--ac)"></i>Event (colour = category)</span><span><i style="background:var(--gold);border-radius:2px;transform:rotate(45deg)"></i>Place to visit</span><span>Rings: '+fk(N.r)+'</span></div>';
  return '<div class="nphd">'+head+'</div><div class="split nsplit"><div class="lp">'+L+'</div><div class="mapbox">'+nMap(D)+leg+'</div></div>'}
 
