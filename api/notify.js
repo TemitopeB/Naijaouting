@@ -29,7 +29,7 @@ const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } ca
 const skip = () => new Set(String(process.env.NOTIFY_SKIP || "").toLowerCase().split(/[\s,]+/).filter(Boolean));
 
 function same(a, b) {
-  const x = Buffer.from(String(a || "")), y = Buffer.from(String(b || ""));
+  const x = Buffer.from(String(a || "").trim()), y = Buffer.from(String(b || "").trim());
   return x.length > 0 && x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
