@@ -178,3 +178,21 @@ It shows what's waiting in Review, the latest activity, events live, the daily c
 **Turn on visitor counting once:** in Supabase open **SQL Editor → New query**, paste everything in `supabase/stats.sql`, and press **Run**.
 It stores only daily totals (visitors, phone or computer, returning, event opens, ticket-link clicks, cities chosen),
 never names, IP addresses or cookies. Your own browser (signed in as admin) and automated test browsers aren't counted.
+
+## Telegram alerts for the admin
+
+`api/notify.js` sends the admin a Telegram message when something new needs Review: a visitor
+report (venue changed, postponed, cancelled, scam), a change the daily check made or suggests,
+a ticket link found, a new event, a sweep batch or a contact message. Between 22:00 and 07:00
+(Lagos) messages arrive silently. Each has an "Open Review" button (`/events/#rev=1`).
+
+Setup (once):
+1. Telegram → @BotFather → `/newbot` → copy the token. Message your new bot once ("hi").
+2. Vercel → Settings → Environment Variables: `TELEGRAM_BOT_TOKEN` (the token) and
+   `NOTIFY_SECRET` (a long random phrase). Redeploy.
+3. Open `https://naijaouting-ng.vercel.app/api/notify/?setup=<NOTIFY_SECRET>` → copy your chat id →
+   add `TELEGRAM_CHAT_ID` in Vercel → redeploy → open the setup link again for a test message.
+4. Supabase → Database → Webhooks → Create: table `docs`, events Insert + Update, HTTP Request, POST,
+   URL `https://naijaouting-ng.vercel.app/api/notify/` (keep the final slash), header
+   `x-notify-secret: <NOTIFY_SECRET>`.
+Optional `NOTIFY_SKIP` (e.g. `sweep,link`) leaves those alert types out.
