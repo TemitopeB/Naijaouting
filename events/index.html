@@ -6391,6 +6391,8 @@ function deepLink(){let P;try{P=new URLSearchParams(((location.hash||"").replace
  const D1=P.get("d1"),D2=P.get("d2"),RX=/^\d{4}-\d\d-\d\d$/;if(D1&&RX.test(D1)){S.d1=D1;S.d2=D2&&RX.test(D2)&&D2>=D1?D2:"";S.when="date";if(!vw)S.view="events";hit=true}
  const q=P.get("q");if(q){S.q=q.slice(0,80);const qi=document.getElementById("q");if(qi)qi.value=S.q;hit=true}
  const mo=P.get("mo");if(mo&&/^\d{4}-(0[1-9]|1[0-2])$/.test(mo)){S.view="cal";S.calMode="month";S.y=+mo.slice(0,4);S.m=+mo.slice(5)-1;S.cd=mo+"-01">=TODAY?mo+"-01":TODAY;hit=true}
+ /* #rev=1 (the "Open Review" button in Telegram alerts): open Review once the admin sign-in is known */
+ if(P.get("rev")==="1"){let n=0;const t=setInterval(()=>{n++;if(ADMIN||n>60){clearInterval(t);if(ADMIN){$("#rev").hidden=false;renderRev()}else toast("Sign in as the admin to open Review.")}},250);try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}hit=true}
  if(P.has("signin")){let n=0;const t=setInterval(()=>{n++;if((window.ACCT&&ACCT.ready)||n>40){clearInterval(t);if(window.ACCT)try{glAct("acct")}catch(x){}}},250);hit=true}
  if(P.get("add")==="1"){const pf=P.get("pf"),ff=P.get("ff")==="1";setTimeout(()=>{try{openForm(null);$("#modal").hidden=false;if(pf){const o=JSON.parse(pf);if(o&&typeof o==="object")ffApply(o)}
    /* from "Fill from flyer": point at the flyer button straight away */
