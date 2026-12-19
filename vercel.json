@@ -7,7 +7,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://fcdebtyopthaikonnfsd.supabase.co wss://fcdebtyopthaikonnfsd.supabase.co https://generativelanguage.googleapis.com https://tiles.openfreemap.org https://cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'; media-src 'self' https: blob:; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",

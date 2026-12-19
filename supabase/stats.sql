@@ -34,8 +34,13 @@ begin
   end if;
   foreach key_ in array ks loop
     if key_ ~ '^(v|pv|ret|dev:(phone|desktop)|city:[a-z0-9-]{1,40}|ev:[a-z0-9-]{1,100}|tk:[a-z0-9-]{1,100})$' then
-      insert into public.daily_stats as s (day, k, n) values (d, key_, 1)
-      on conflict (day, k) do update set n = s.n + 1;
+      -- a new counter is only started while the day has fewer than 3,000, so a script sending
+      -- made-up event names can't fill the database; existing counters keep counting
+      if exists (select 1 from public.daily_stats where day = d and k = key_)
+         or (select count(*) from public.daily_stats where day = d) < 3000 then
+        insert into public.daily_stats as s (day, k, n) values (d, key_, 1)
+        on conflict (day, k) do update set n = s.n + 1;
+      end if;
     end if;
   end loop;
 end $$;

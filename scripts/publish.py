@@ -458,7 +458,7 @@ def event_page(e, ver):
     if e["f"]:
         facts += f'<li>{ICO["tk"]}<div><b class="num">{esc(e["f"])}</b>' + (f'<span class="num">{esc(e["p"])}</span>' if e["p"] and e["p"] != e["f"] and len(e["p"]) < 120 else "") + "</div></li>"
     btns = ""
-    if e["lk"] and e["st"] != "cancelled":
+    if e["lk"] and re.match(r"https?://", e["lk"]) and e["st"] != "cancelled":
         btns += f'<a class="b p" href="{esc(e["lk"])}" target="_blank" rel="noopener">{esc(ticket_label(e))}</a>'
         for name, url in e.get("lx") or []:  # extra official ticket links
             if re.match(r"https://", url or ""):
