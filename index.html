@@ -554,7 +554,7 @@ body>footer{margin-top:var(--sec)!important}
  .fld{padding:8px 10px!important}.fld+.fld{padding-top:16px!important}
  .chips{gap:12px!important;margin-top:20px!important}
  .chips a{height:48px!important;white-space:nowrap;font-size:14.5px!important;padding:0 8px!important}
- .stack{margin-top:26px!important;height:280px!important}
+ .stack{margin-top:26px!important;height:236px!important}
  .head{margin-bottom:34px!important;gap:12px!important}
  .picks{gap:18px 14px!important}
  .pk{padding:8px!important}
@@ -599,8 +599,6 @@ body>footer{margin-top:var(--sec)!important}
   <div class="chips" id="quick"></div>
  </div>
  <div class="stack" id="stack">
-  <a class="mini" href="/events/#v=map"><img src="/img/ng-map-v2.webp" alt="" width="128" height="128"><span><b id="mapN"></b><i>events on the map</i><small class="mcr">Map © OpenStreetMap</small></span></a>
-  <div class="st2"><s></s>Updated every week</div>
  </div>
  <div class="sld" id="sld"><button type="button" data-i="0" class=on aria-label="Show concerts photo">Concerts</button><button type="button" data-i="1" aria-label="Show owambe photo">Owambe</button><button type="button" data-i="2" aria-label="Show art photo">Art</button><button type="button" data-i="3" aria-label="Show tech photo">Tech</button></div>
 </div></div></div>
@@ -693,7 +691,7 @@ const wkN=up.filter(e=>inWin(e,"wk")).length;
 if(wkN){$("#tagN").textContent=wkN;$("#tagT").textContent=(wkN===1?"event":"events")+(dow===0||dow===6?" on this weekend":" this weekend")}
 else{$("#tagN").textContent=up.length;$("#tagT").textContent="upcoming events"}
 $("#sub").textContent="Concerts, parties, comedy, food and culture across "+plural(cities.length,"city").replace("citys","cities")+", checked and linked to the official ticket seller.";
-$("#mapN").textContent=up.filter(e=>e.ci!=="Online").length;$("#nUp").textContent=up.length;$("#nCi").textContent=cities.filter(([c])=>c!=="Online").length;
+{const m=$("#mapN");if(m)m.textContent=up.filter(e=>e.ci!=="Online").length}$("#nUp").textContent=up.length;$("#nCi").textContent=cities.filter(([c])=>c!=="Online").length;
 /* phone in the app section: the real map, with today's event counts per city and the next events */
 (function(){const box=$("#phDots");if(!box)return;
  const XY={"Lagos":[3.4,6.5],"Abuja":[7.49,9.06],"Port Harcourt":[7.01,4.82],"Calabar":[8.33,4.96],"Enugu":[7.51,6.45],"Ibadan":[3.9,7.38],"Kaduna":[7.44,10.52],"Kano":[8.52,12],"Owerri":[7.03,5.48],"Asaba":[6.73,6.2],"Uyo":[7.93,5.04],"Jos":[8.89,9.9],"Umuahia":[7.49,5.53],"Benin City":[5.63,6.34],"Maiduguri":[13.16,11.85],"Abeokuta":[3.35,7.15],"Lokoja":[6.73,7.8],"Yenagoa":[6.26,4.92],"Keffi":[7.87,8.85],"Warri":[5.78,5.55],"Ilorin":[4.55,8.5],"Akure":[5.2,7.25],"Sokoto":[5.24,13.06],"Makurdi":[8.54,7.73]};
