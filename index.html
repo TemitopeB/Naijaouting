@@ -568,10 +568,26 @@ body>footer{margin-top:var(--sec)!important}
  .cityp,.og1{padding:40px 18px!important}
  h2{line-height:1.15!important}
 }
+
+/* logo back (from the NaijaOuting logo kit) */
+.top .brand{display:flex;align-items:center;flex:none}
+.top .brand img{display:block;height:30px;width:auto}
+footer .fbr{display:inline-flex;margin-bottom:14px}
+footer .fbr img{display:block;height:28px;width:auto}
+@media (max-width:1100px) and (min-width:761px){.top nav a{padding:8px 12px}}
+@media (max-width:760px){
+ .top .w{gap:10px!important}
+ .top .r{display:contents!important}
+ .top .r .ib{order:-1!important;flex:none}
+ .top .brand{order:0;margin-right:auto}
+ .top .brand img{height:26px}
+ .top .r .btn:not(.ln){order:2}
+}
 </style>
 </head>
 <body>
 <header class="top" id="top"><div class="w">
+ <a class="brand" href="/" aria-label="NaijaOuting home"><img src="/brand/logo-horizontal-colour.svg" width="161" height="30" alt="NaijaOuting"></a>
  <nav aria-label="Sections"><a class="on" href="#">Home</a><a href="#week">Top picks</a><a href="#cities">Cities</a><a href="#organisers">For organisers</a><a href="/events/#v=map">Map</a></nav>
  <div class="r"><a class="lsi" href="/events/#v=events&signin=1" data-acct hidden>Sign in</a><a class="btn ln sm" href="/events/#add=1">Add event</a><a class="btn sm" href="/events/#v=events">Browse events</a><button class="ib" type="button" aria-label="Menu" aria-expanded="false" aria-controls="msheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
@@ -647,7 +663,7 @@ body>footer{margin-top:var(--sec)!important}
 
 <footer><div class="w">
  <div class="fg">
-  <div><p class="lead">What’s on across Nigeria, checked and in one place.</p><p>We never sell tickets. Tickets come from the organiser or official seller.</p></div>
+  <div><a class="brand fbr" href="/" aria-label="NaijaOuting home"><img src="/brand/logo-horizontal-on-dark.svg" width="150" height="28" alt="NaijaOuting" loading="lazy"></a><p class="lead">What’s on across Nigeria, checked and in one place.</p><p>We never sell tickets. Tickets come from the organiser or official seller.</p></div>
   <div><h4>Discover</h4><a href="/events/#v=events">Browse events</a><a href="/events/#v=map">Map</a><a href="/events/#v=cal">Calendar</a><a href="/events/#v=near">Near me</a></div>
   <div><h4>Popular cities</h4><span id="fCities"></span></div>
   <div><h4>For organisers</h4><a href="/events/#add=1">Add event</a><a href="/events/#v=organisers">Listing rules</a></div>
