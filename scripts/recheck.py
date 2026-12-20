@@ -249,6 +249,9 @@ Rules:
 - "about_this_event" is false if the page talks about a different event, a past edition, or a different year.
 - "postponed" means a new later date or "postponed / date to be announced". "venue" means it moved to a different place.
 - "cancelled" only if the page clearly says this event is cancelled or will not hold.
+- "soldout" only if the page says the WHOLE event is sold out: every date or show and every ticket type.
+  If only one ticket type (e.g. "Regular: Sold out"), one table or one show is sold out while others are
+  still on sale, answer "ok".
 - If the page only mentions these words in passing (e.g. a refund policy "if an event is cancelled..."), answer "ok".
 - If you are not sure, answer "unclear". Never guess a date or venue.
 
@@ -290,6 +293,7 @@ Has it been postponed, cancelled, moved to another venue, or sold out? Answer ON
   "new_date": "YYYY-MM-DD or empty", "new_venue": "venue name or empty", "confidence": 0.0-1.0}}
 
 Rules: it must be this event and this year's edition. Answer "ok" if you find nothing saying it changed.
+"soldout" only if the whole event is sold out (all dates and ticket types), not just one ticket type or one show.
 If sources disagree or you are not sure, answer "unclear". Never guess a date or venue."""
 
 
@@ -363,6 +367,10 @@ def sure_enough(r):
     the event's own official page, or one from a trusted news outlet, each really on that page, with high confidence."""
     if r.get("how") == "eventbrite":
         return True
+    # "sold out" read from a page or the news waits in Review: one ticket type or one show selling out
+    # looks the same in text, and a wrong "Sold out" label turns buyers away (ITORO!, 20 Dec 2026)
+    if r.get("status") == "soldout":
+        return False
     if r.get("confidence", 0) < 0.85:
         return False
     if r.get("how") == "page":
