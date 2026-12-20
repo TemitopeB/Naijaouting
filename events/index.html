@@ -16,6 +16,7 @@ if(/type=recovery/.test(location.hash))location.replace("/admin/"+location.hash)
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B6B4C">
+<meta name="color-scheme" content="only light" id="mcs">
 <meta name="description" content="Checked events across Nigeria: concerts, festivals, comedy, tech, family days and more, with the official ticket link.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="NaijaOuting">
 <meta property="og:title" content="NaijaOuting"><meta property="og:description" content="Checked events across Nigeria: concerts, festivals, comedy, tech, family days and more, with the official ticket link."><meta property="og:url" content="https://naijaouting-ng.vercel.app/events/">
@@ -48,7 +49,7 @@ if(/type=recovery/.test(location.hash))location.replace("/admin/"+location.hash)
  /* type roles (families and sizes live in /fonts/type-v2.css): display headings, interface text and labels, numbers */
  --fd:var(--font-display);--fb:var(--font-interface);--fm:var(--font-interface);--fn:var(--font-numbers);
  --pb:#141414;--pbt:#FFFFFF;--edge:transparent;--sh0:0 1px 2px rgba(20,20,18,.05),0 8px 24px -6px rgba(20,20,18,.13);--shs:0 2px 6px rgba(20,20,18,.04),0 14px 36px -10px rgba(20,20,18,.16);--raise:linear-gradient(180deg,#FFFFFF,#F4F4F1);--raiseb:0 1px 2px rgba(20,20,18,.07),0 5px 14px -4px rgba(20,20,18,.14),inset 0 0 0 1px rgba(20,20,18,.045);--pbg:linear-gradient(180deg,#2E2E2C,#0E0E0E);--pbsh:0 1px 2px rgba(0,0,0,.25),0 8px 18px -8px rgba(0,0,0,.5),0 10px 22px -12px rgba(240,83,45,.55);
- color-scheme:light;
+ color-scheme:only light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
  --bg:#0C0D0E;--bg2:#08090A;--pn:#17181A;--pn2:#1C1D20;--pn3:#242528;--ln:#26272B;--ln2:#36373C;
@@ -2564,6 +2565,19 @@ html:not(.app) #side .nav.on .cnt{background:var(--ac);color:#fff}
 #form .fvxadd:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #form .fvxadd>span[aria-hidden]{font-size:18px;line-height:1}
 #form .fvxadd[hidden],#form.isonl #fvxadd{display:none!important}
+</style>
+<style id="air-v1">
+/* phones (20 Dec 2026): more breathing room on the events list */
+@media (max-width:600px){
+ .evtop .evpan{padding-top:6px}
+ .evtop .eh{margin-bottom:4px}.evtop .ehl{gap:10px}
+ .evtop .ehl .dz-c{display:none}
+ .evtop .ubar{padding-top:12px;gap:10px}
+ #evgrid{gap:20px!important;padding-top:8px}
+ #evgrid .tc{padding:8px}
+ #evgrid .tcx{padding:16px 12px 12px}
+ #evgrid .tcx>*+*{margin-top:4px}
+}
 </style>
 <style id="dash-v1">
 /* admin dashboard */
@@ -5173,13 +5187,17 @@ function effTheme(){const d=document.documentElement.dataset.theme;return d||(ma
 /* ---------- settings (kept on this device) ---------- */
 const MODES={system:["System","Matches your device",["#EBEBE7","#0C0D0E"],"#0B6B4C","#141414"],light:["Light","Soft grey with white panels",["#EBEBE7"],"#0B6B4C","#141414"],dark:["Dark","Easy on the eyes at night",["#0C0D0E"],"#3DB27D","#F2F2EF"],ankara:["Ankara","Warm marigold and terracotta",["#FBF1DF"],"#B4410F","#2A1608"],lagoon:["Lagoon","Calm Lagos blues",["#EAF2F6"],"#0369A1","#0D2233"],contrast:["High contrast","Easiest to read",["#000000"],"#FFD400","#FFFFFF"]};
 const ACCENTS=[["Naija green",null],["Terracotta",["#B4410F","#8F320B","#F08A5D","#F6A982"]],["Indigo",["#4F46E5","#3730A3","#A5B4FC","#C7D2FE"]],["Berry",["#BE185D","#9D174D","#F472B6","#F9A8D4"]],["Ocean",["#0369A1","#02507B","#38BDF8","#7DD3FC"]]];
-let SET={mode:"system",acc:0,ts:"m",rm:0,ds:0,home:"All"};
-try{const o=JSON.parse(localStorage.getItem("ne_set")||"null");if(o)SET=Object.assign(SET,o);else{const t=localStorage.getItem("ne_theme");if(t==="light"||t==="dark")SET.mode=t}}catch(x){}
+let SET={mode:"light",acc:0,ts:"m",rm:0,ds:0,home:"All"};
+try{const o=JSON.parse(localStorage.getItem("ne_set")||"null");if(o){SET=Object.assign(SET,o);
+ /* 20 Dec 2026: the site is light unless a visitor picks otherwise; "system" saved before then was only the old default */
+ if(!o.lt){if(SET.mode==="system")SET.mode="light";SET.lt=1;try{localStorage.setItem("ne_set",JSON.stringify(SET))}catch(x){}}}
+ else{const t=localStorage.getItem("ne_theme");if(t==="light"||t==="dark")SET.mode=t;SET.lt=1}}catch(x){}
 function saveSet(){try{localStorage.setItem("ne_set",JSON.stringify(SET))}catch(x){}}
 function applySet(){const r=document.documentElement,m=MODES[SET.mode]?SET.mode:"system";delete r.dataset.mode;
  if(m==="system")delete r.dataset.theme;else if(m==="light"||m==="dark")r.dataset.theme=m;else{r.dataset.mode=m;r.dataset.theme=m==="contrast"?"dark":"light"}
  const A=ACCENTS[SET.acc]&&ACCENTS[SET.acc][1];["--ac","--ac2","--acs"].forEach(k=>r.style.removeProperty(k));
  if(A&&m!=="contrast"){const dk=effTheme()==="dark",c=dk?A[2]:A[0];r.style.setProperty("--ac",c);r.style.setProperty("--ac2",dk?A[3]:A[1]);r.style.setProperty("--acs",c+"1F")}
+ try{const mc=document.getElementById("mcs");if(mc)mc.content=effTheme()==="dark"?"dark":"only light"}catch(x){}
  r.style.setProperty("--zt",{s:.92,m:1,l:1.1,xl:1.2}[SET.ts]||1);r.classList.toggle("rm",!!SET.rm);r.classList.toggle("ds",!!SET.ds)}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(SET.mode==="system"){applySet();render()}})}catch(x){}
 let CLR=0;

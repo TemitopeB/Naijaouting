@@ -392,7 +392,7 @@ def make_preview(e, out_path):
 # ---------------------------------------------------------------- event page
 
 PAGE_CSS = """:root{--bg:#FFFFFF;--tint:#F3F7F5;--pn:#fff;--tx:#141614;--mu:#5A605C;--ln:#E4E2DC;--ac:#0B6B4C;--acx:#fff;--warn:#9A5B00;--bad:#B3261E}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1311;--tint:#18201C;--pn:#171C19;--tx:#EEF1EE;--mu:#A6AFA9;--ln:#2A322D;--ac:#3DB27D;--acx:#06140D;--warn:#F2B04A;--bad:#FF8A80}}
+
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 'Plus Jakarta Sans','Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 a{color:inherit}.w{max-width:560px;margin:0 auto;padding:16px 16px 40px}
@@ -469,7 +469,7 @@ def event_page(e, ver):
     title = f"{e['n']} · {short_date(e['s'])} · {e['ci']}"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light">
 <title>{esc(title)} | NaijaOuting</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(url)}">
@@ -501,7 +501,7 @@ def event_page(e, ver):
 
 
 FALLBACK = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light">
 <title>NaijaOuting · Events across Nigeria</title>
 <meta name="description" content="Checked events across Nigeria, with the official ticket link.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="NaijaOuting">
@@ -630,7 +630,7 @@ def weekend_page(w, c, all_cities):
     desc = f"{n} checked events on {w['label']}" + (f" in {c['city']}" if c else " across Nigeria") + ", with official ticket links."
     og = f"{SITE}/e/img/{(c or all_cities[0])['groups'][0]['ev'][0]['k']}.jpg" if (c or all_cities) else f"{SITE}/img/og-default.jpg"
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light">
 <title>{esc(title)} | NaijaOuting</title>
 <meta name="description" content="{esc(desc)}"><link rel="canonical" href="{esc(url)}">
 <meta name="theme-color" content="#0B6B4C">
