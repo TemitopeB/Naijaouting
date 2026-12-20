@@ -5136,7 +5136,9 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="moresh"){e.tar
  else if(a==="pick"){const L=all();if(L.length){S.open=rnd(L).id}}
  else if(a==="wkall"){S.view="events";S.when="wk"}
  else if(a==="tkp"){tkGo(-1);return}else if(a==="tkn"){tkGo(1);return}else if(a==="tkpause"){tkPause(!TPAUSE);return}
- else if(a==="review"){$("#rev").hidden=false;renderRev();return}else if(a==="dashr"){S.dr=+v||1;render();return}else if(a==="gsw"){const n=gemSw();if(v==="all")n.pause=!n.pause;else{if(n.pause){toast("Switch on “Use Gemini” first.");return}n.off[v]=!n.off[v]}gemSwSave(n);return}
+ else if(a==="review"){$("#rev").hidden=false;renderRev();return}else if(a==="dashr"){S.dr=+v||1;render();return}else if(a==="ntsw"){const next={pause:!NTF.pause,at:new Date().toISOString()};NTF=next;render();if(!DB){toast("Sign in again to save this.");return}
+  Promise.resolve(DB.doc("overrides/notify").set(next)).then(()=>toast(next.pause?"Telegram alerts paused. Reports still arrive in Review.":"Telegram alerts are on.")).catch(()=>toast("That didn’t save. Check your connection and try again."));return}
+ else if(a==="gsw"){const n=gemSw();if(v==="all")n.pause=!n.pause;else{if(n.pause){toast("Switch on “Use Gemini” first.");return}n.off[v]=!n.off[v]}gemSwSave(n);return}
  else if(a==="gbud"){const el=$("#nxbud"),x=Math.round((parseFloat(el&&el.value)||0)*100)/100;if(!(x>=0&&x<=100)){toast("Enter a budget between 0 and 100 dollars.");return}const n=gemSw();n.budget=x;gemSwSave(n);return}
  else if(a==="gresume"){const n=gemSw();n.resume=dashDay(0).slice(0,7);gemSwSave(n);return}
  else if(a==="dashgo"){const el=document.getElementById(v);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}else if(a==="dstun"){if(v)setStatusName(v,"ok","");return}else if(a==="closer"){$("#rev").hidden=true;REVBACK=false;$("#revpill").hidden=true;return}
@@ -5557,7 +5559,7 @@ function moderate(a,id){const isC=a==="dismiss",v=(isC?CORR:PEND).find(x=>x.sid=
 (async()=>{try{if(typeof claude==="undefined")return;const r=await Promise.all([claude.use("db"),claude.use("user")]);if(!r[0])return;DB=r[0];
  try{ADMIN=r[1]?await r[1].canEdit():false}catch(x){}try{applyPlaceEdits()}catch(x){}try{UID=r[1]?await r[1].id():null}catch(x){}
  try{ASSETS=await claude.use("assets")}catch(x){ASSETS=null}
- DB.collection("overrides").onSnapshot(sn=>{OVR={};STS={};ND=new Set();const pho={},pdo={};let sc=new Set(),bl=[];sn.docs.forEach(d=>{const x=d.data();if(d.id.slice(0,3)==="ph-"){if(x)pho[d.id.slice(3)]=x;return}if(d.id.slice(0,3)==="pd-"){if(x)pdo[d.id.slice(3)]=x;return}if(d.id==="block"){bl=((x&&x.terms)||[]).filter(i=>typeof i==="string").map(i=>i.toLowerCase());return}if(d.id==="scam"){sc=new Set(((x&&x.ids)||[]).filter(i=>typeof i==="string"));return}if(d.id==="notdup"){ND=new Set((x&&x.pairs)||[]);return}if(x&&x.status&&x.name){STS[x.name]=x.status;return}if(x&&x.name)OVR[x.name]=Object.assign({oid:d.id},x)});SCAMC=sc;BLK=bl;PHO=pho;PDO=pdo;try{applyPlaceEdits()}catch(e){}applyOvr();renderSoon();stAlerts();if(ADMIN&&!$("#rev").hidden)renderRev()},()=>{});
+ DB.collection("overrides").onSnapshot(sn=>{OVR={};STS={};ND=new Set();const pho={},pdo={};let sc=new Set(),bl=[];sn.docs.forEach(d=>{const x=d.data();if(d.id.slice(0,3)==="ph-"){if(x)pho[d.id.slice(3)]=x;return}if(d.id.slice(0,3)==="pd-"){if(x)pdo[d.id.slice(3)]=x;return}if(d.id==="block"){bl=((x&&x.terms)||[]).filter(i=>typeof i==="string").map(i=>i.toLowerCase());return}if(d.id==="scam"){sc=new Set(((x&&x.ids)||[]).filter(i=>typeof i==="string"));return}if(d.id==="notdup"){ND=new Set((x&&x.pairs)||[]);return}if(d.id==="notify"){NTF=x||{};return}if(x&&x.status&&x.name){STS[x.name]=x.status;return}if(x&&x.name)OVR[x.name]=Object.assign({oid:d.id},x)});SCAMC=sc;BLK=bl;PHO=pho;PDO=pdo;try{applyPlaceEdits()}catch(e){}applyOvr();renderSoon();stAlerts();if(ADMIN&&!$("#rev").hidden)renderRev()},()=>{});
  DB.collection("events").onSnapshot(sn=>{const RA=sn.docs.map(d=>cleanEv(Object.assign({},d.data(),{id:"r"+d.id,src:0,pend:0,rev:1})));REMOTE=RA.filter(v=>!v.hide);RHID=RA.filter(v=>v.hide);REMLOADED=true;setTimeout(nwInit,0);if(PENDLINK){const k=PENDLINK,v=evFind(k);if(v){PENDLINK=null;S.open=v.id;S.sel=v.id;render()}else endedLookup(k)}renderSoon();if(ADMIN&&!$("#rev").hidden)renderRev()},()=>{});
  if(ADMIN){const flat=sn=>[].concat(...sn.docs.map(d=>((d.data().items)||[]).slice(0,100).map(it=>cleanEv(Object.assign({},it,{uid:d.id,sid:d.id+"#"+it.iid})))));
   DB.collection("submissions").onSnapshot(sn=>{PEND=flat(sn).filter(x=>!GONE.has(x.sid));revCount();renderRev()},()=>{});
@@ -6245,6 +6247,7 @@ function gemSwSave(next){DASH.sw=Object.assign({},next,{at:new Date().toISOStrin
  Promise.resolve(DB.doc("jobs/switches").set(DASH.sw)).then(()=>toast("Saved. Each job follows this from its next run.")).catch(()=>toast("That didn’t save. Check your connection and try again."))}
 /* the flyer reader asks this before using Gemini: '' = go ahead, else why not */
 let GEMGATE={t:0,why:""};
+let NTF={};  /* overrides/notify: {pause} for the Telegram alerts (api/notify.js reads it too) */
 async function gemGate(){if(Date.now()-GEMGATE.t<120e3)return GEMGATE.why;let why="";
  try{const r=await NO_SB.from("docs").select("id,data").eq("col","jobs").or("id.eq.switches,id.like.gem-%");const gd={};let sw={};(r.data||[]).forEach(x=>{if(x.id==="switches")sw=x.data||{};else gd[x.id]=x.data});
   const mon=dashDay(0).slice(0,7),b=sw.budget==null?5:+sw.budget||0,m=gemSpend(gd,d=>d.slice(0,7)===mon),spent=m.c+Math.max(0,m.sr-5000)*0.014;
@@ -6307,6 +6310,12 @@ function dashView(){
  const hasGem=Object.keys(gd).length>0,SW=gemSw(),BUD=SW.budget,spentM=gM.c+gx,capHit=BUD>0&&spentM>=BUD&&SW.resume!==mon;
  if(hasGem&&gT.c>0.5)W.push(["o","Gemini spent "+usd(gT.c)+" today, more than usual","A normal day is a few cents. GitHub → Actions shows if a job ran many times."]);
  if(gx>0)W.push(["o","Google searches passed this month's free 5,000","Each extra 1,000 searches costs about $14. Cut the daily searches or the Monday sweep."]);
+ if(NTF.pause)W.push(["o","Telegram alerts are paused","New reports still arrive in Review, but your phone isn’t told. Switch them on under Automatic jobs and alerts."]);
+ {/* unusual activity: many reports in a day, or many from one visitor (possible spam) */
+  const ppl=items.filter(o=>o.k!=="chk"&&o.k!=="lnk"&&!(o.x.src==="sweep")&&o.x.uid&&!/^(autocheck|linkfind|sweep|import)$/.test(o.x.uid));
+  const day=ppl.filter(o=>o.t&&Date.now()-o.t<864e5).length,byU={};ppl.forEach(o=>byU[o.x.uid]=(byU[o.x.uid]||0)+1);const top=Object.values(byU).sort((a,b)=>b-a)[0]||0;
+  if(day>=15)W.push(["o",day+" reports and submissions in the last 24 hours","That’s far more than usual. If they look like spam, reject them in Review, and pause Telegram alerts under Automatic jobs and alerts if your phone is flooded."]);
+  if(top>=8)W.push(["o","One visitor has sent "+top+" items","Could be spam, or one keen organiser. Check them in Review before approving anything."])}
  if(SW.pause)W.push(["o","Gemini is paused for every job","New events, ticket links and changes found by Gemini won't be spotted. Switch it on in Gemini and automatic jobs."]);
  else{if(capHit)W.push(["r","This month's Gemini budget is used up","Jobs stop using Gemini until the 1st. Raise the budget or tap Resume this month in Gemini and automatic jobs."]);
   GEMJOBS.forEach(j=>{if(SW.off[j[0]])W.push(["o",j[1]+" is switched off",j[3]])})}
@@ -6357,12 +6366,13 @@ function dashView(){
   const tg=(k,on,dis)=>'<button class="nxt'+(on?" on":"")+(dis?" dim":"")+'" role="switch" aria-checked="'+on+'" data-a="gsw" data-v="'+k+'" aria-label="'+(k==="all"?"Use Gemini":esc((GEMJOBS.find(j=>j[0]===k)||[,k])[1]))+'"><i></i></button>';
   const lastRun=k=>{const ds=Object.entries(gd).filter(([id,d])=>{const jk=d.job||id.replace(/^gem-/,"");return jk===k||(k==="web"&&/^web/.test(jk))||(k==="smart_sweep"&&jk==="sweep")}).flatMap(([,d])=>Object.keys(d.days||{})).sort();return ds&&ds.length?"Last used "+(ds[ds.length-1]===dashDay(0)?"today":ds[ds.length-1]===dashDay(1)?"yesterday":new Date(ds[ds.length-1]+"T00:00:00").getDate()+" "+MON[new Date(ds[ds.length-1]+"T00:00:00").getMonth()]):"Not used yet"};
   const jm=k=>{const x=gemSpend(gd,d=>d.slice(0,7)===mon,k);return x.c?" · "+usd(x.c)+" this month":""};
-  return '<div class="dc" id="nxgem"><div class="dhd"><h3>Gemini and automatic jobs</h3><small>Changes apply from each job’s next run</small></div>'+
+  return '<div class="dc" id="nxgem"><div class="dhd"><h3>Automatic jobs and alerts</h3><small>Changes apply from each job’s next run</small></div>'+
   '<div class="nxgb '+lvl+'"><div class="nxgbt"><b>'+usd(spentM)+'</b><span>'+(BUD>0?"of your $"+BUD.toFixed(2)+" budget this month":"spent this month · no budget set")+' · estimated</span>'+(capHit?'<em>Budget reached: Gemini paused until '+nm.getDate()+" "+MON[nm.getMonth()]+'</em>':SW.resume===mon&&BUD>0&&spentM>=BUD?'<em>Over budget, resumed for this month</em>':"")+'</div>'+
   (BUD>0?'<div class="nxbar"><i style="width:'+pct+'%"></i></div>':"")+
   '<div class="nxgbc"><label for="nxbud">Monthly budget ($)</label><input id="nxbud" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="'+BUD+'"><button class="nxb" data-a="gbud">Save</button>'+(capHit?'<button class="nxb nxbp" data-a="gresume">Resume this month</button>':"")+'<small>0 means no limit. Google’s own cap in AI Studio still applies.</small></div></div>'+
   '<div class="nxsw"><div class="nxr nxrm"><div><b>Use Gemini</b><small>'+(SW.pause?"Paused for every job, including flyer reading.":"Every job below may use Gemini, within the budget.")+'</small></div>'+tg("all",!SW.pause)+'</div>'+
   GEMJOBS.map(j=>'<div class="nxr'+(SW.pause?" off":"")+'"><div><b>'+j[1]+'</b><small>'+j[2]+'</small><small class="nxrl">'+lastRun(j[0])+jm(j[0])+'</small></div>'+tg(j[0],!SW.off[j[0]],SW.pause)+'</div>').join("")+
+  '<div class="nxr"><div><b>Telegram alerts</b><small>A message on your phone when something new waits in Review. Silent from 22:00 to 07:00. Pausing doesn’t stop reports reaching Review.</small><small class="nxrl">'+(NTF.pause?"Paused"+(NTF.at?" since "+dashAgo(Date.parse(NTF.at)):""):"On")+'</small></div><button class="nxt'+(NTF.pause?"":" on")+'" role="switch" aria-checked="'+!NTF.pause+'" data-a="ntsw" aria-label="Telegram alerts"><i></i></button></div>'+
   '<div class="nxr'+(SW.pause?" off":"")+'"><div><b>Flyer reading</b><small>Only runs when you import Instagram posts yourself. Follows the main switch and the budget.</small><small class="nxrl">'+lastRun("web")+jm("web")+'</small></div></div>'+
   '</div></div>'})()+
  '<div class="nxsec"><span>How the site is doing</span><div class="dseg" role="group" aria-label="Period">'+[[1,"Today"],[7,"7 days"],[30,"30 days"]].map(x=>'<button data-a="dashr" data-v="'+x[0]+'" class="'+(R===x[0]?"on":"")+'" aria-pressed="'+(R===x[0])+'">'+x[1]+'</button>').join("")+'</div></div>'+

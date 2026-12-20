@@ -20,6 +20,11 @@ const crypto = require("crypto");
 const SITE = "https://naijaouting-ng.vercel.app";
 const REVIEW = SITE + "/events/#rev=1";
 const COLS = new Set(["corrections", "submissions", "messages"]);
+/* public project address and public (anon) key, the same ones the site itself uses: enough to read
+   the admin's "pause alerts" switch (docs overrides/notify), which anyone may read but only the admin can change */
+const SB_URL = "https://fcdebtyopthaikonnfsd.supabase.co";
+const SB_ANON = process.env.SUPABASE_ANON_KEY || "";
+const SYSTEM_IDS = new Set(["autocheck", "linkfind", "sweep", "import"]);
 const ST = { ok: "still on", cancelled: "cancelled", postponed: "postponed", venue: "venue changed", soldout: "sold out",
   moved: "moved", time: "time changed", date: "date changed", relocated: "moved to a new venue" };
 
@@ -83,6 +88,20 @@ function compose(col, id, items) {
   return out.join("\n\n");
 }
 
+async function paused() {
+  try {
+    let key = SB_ANON;
+    if (!key) {  // fall back to the key published in the site's own config file
+      const t = await fetch(SITE + "/js/config.js").then(r => r.text());
+      const m = t.match(/supabaseAnonKey\s*:\s*"([^"]+)"/); key = m ? m[1] : "";
+    }
+    if (!key) return false;
+    const r = await fetch(SB_URL + "/rest/v1/docs?select=data&col=eq.overrides&id=eq.notify", { headers: { apikey: key, Authorization: "Bearer " + key } });
+    const rows = await r.json();
+    return !!(Array.isArray(rows) && rows[0] && rows[0].data && rows[0].data.pause);
+  } catch (e) { return false; }  // can't tell: alert as normal
+}
+
 async function send(text, opts) {
   return tg("sendMessage", Object.assign({
     chat_id: process.env.TELEGRAM_CHAT_ID, text, parse_mode: "HTML", disable_web_page_preview: true,
@@ -135,9 +154,16 @@ module.exports = async (req, res) => {
   const rec = p.record || {}, col = rec.col, id = rec.id;
   if (!COLS.has(col)) return res.status(200).json({ ok: true, sent: 0, why: "not a review collection" });
   const items = newItems(rec, p.type === "UPDATE" ? p.old_record : null);
-  const text = items.length ? compose(col, id, items) : "";
+  let text = items.length ? compose(col, id, items) : "";
+  /* one visitor sending a lot (spam?): after their 3rd waiting item, only alert at 5, 10, 20 and 30 */
+  const total = (rec.data && Array.isArray(rec.data.items)) ? rec.data.items.length : 0;
+  if (text && !SYSTEM_IDS.has(id) && total > 3) {
+    if (![5, 10, 20, 30].includes(total)) return res.status(200).json({ ok: true, sent: 0, why: "same visitor, held back" });
+    text = "👀 <b>One visitor now has " + total + " items waiting.</b> Could be spam: check them in Review.\n\n" + text;
+  }
   if (!text) return res.status(200).json({ ok: true, sent: 0, why: "nothing new" });
   if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) return res.status(200).json({ ok: false, why: "Telegram not set up" });
+  if (await paused()) return res.status(200).json({ ok: true, sent: 0, why: "alerts paused in the dashboard" });
   const r = await send(text);
   return res.status(200).json({ ok: !!r.ok, sent: r.ok ? 1 : 0, why: r.ok ? "" : r.description || "" });
 };
