@@ -2709,6 +2709,22 @@ html.app #side .sqhero .sbx svg{width:16px;height:16px}
 .sqadm .sqf,.sqadm>a:not(.sqf){min-height:44px;font-size:13px}
 .sqadm>*+*{box-shadow:inset 0 1px 0 color-mix(in srgb,#E9A21B 22%,transparent)}
 .sapp::after{content:"";display:block;flex:none;height:calc(36px + env(safe-area-inset-bottom,0px))}
+/* v4: the side panel stays square; each feature sits in its own rounded card */
+.sqhero{border-radius:16px}
+.sqt{border-radius:14px}
+.sqlist{background:none;gap:6px}
+.sqr{border-radius:12px;background:var(--pn2)}
+.sqr+.sqr,.sqr.on+.sqr{box-shadow:none}
+.sqr.on{box-shadow:inset 0 0 0 1.5px var(--h)}
+.sqcta{border-radius:16px}
+.sqadd{border-radius:12px}
+.sqf{border-radius:12px}
+.sqadm{background:none;box-shadow:none;gap:6px}
+.sqadm>*+*{box-shadow:none}
+.sqadm .sqf,.sqadm>a:not(.sqf){border-radius:12px;background:color-mix(in srgb,#E9A21B 10%,var(--pn));box-shadow:inset 0 0 0 1px color-mix(in srgb,#E9A21B 22%,transparent)}
+html.app #side .sqhero .sbx{border-radius:10px}
+.sqwhere{border-radius:999px}
+.sqt .sqc,.sqr .sqc{border-radius:999px}
 /* search open: give the field and Cancel the whole row */
 html.app.sopen .mnub{display:none}
 </style>
