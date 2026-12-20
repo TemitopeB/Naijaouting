@@ -2739,6 +2739,13 @@ html.app header .hr .sbtn .sbt{display:none!important}
 html.app.sopen header .logo{display:none!important}
 @media (max-width:360px){html.app .mnub{margin-right:6px}html.app header .logo .nvs{width:28px!important;height:21px!important}html.app header .hr .btn.p{padding:0 12px!important}html.app header .hr .curb{margin-right:4px!important}}
 @media (max-width:335px){html.app header .logo .w{display:none!important}}
+/* LOGO-HIDDEN: delete this block to show the logo again */
+.logo,.fbrand .w{display:none!important}:is(html:not(.app),html.app) .sbh{min-height:0;padding-top:0;padding-bottom:0}
+html.app header .hr{flex:1 1 auto!important;margin-left:0!important}
+html.app header .hr .sbtn{flex:1 1 0!important;width:auto!important;max-width:none!important;padding:0 14px!important;justify-content:flex-start!important;margin-right:6px!important}
+html.app header .hr .sbtn .sbt{display:inline!important}
+html.app #side .sqhero .sbx{width:32px;height:32px;margin:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff}
+/* end LOGO-HIDDEN */
 /* search open: give the field and Cancel the whole row */
 html.app.sopen .mnub{display:none}
 </style>
@@ -3760,6 +3767,8 @@ function bnav(){if(!APP)return;const cv={cal:"events"}[S.view]||S.view;const nm=
 function visPill(){let b=$("#vispill");if(ADMREAL&&!ADMIN){if(!b){b=document.createElement("button");b.id="vispill";b.type="button";b.className="vispill";b.dataset.a="asadm";b.innerHTML="Visitor view · <b>Back to admin</b>";document.body.appendChild(b)}}else if(b)b.remove()}
 
 /* phone side menu: its own layout (hero, quick tiles, grouped lists, footer card) */
+/* LOGO-HIDDEN: set to false (and delete the LOGO-HIDDEN style block) to show the logo again */
+const LOGO_OFF=true;
 const SHUE={events:"#14A06A",map:"#2F7BEA",near:"#F0652B",saved:"#E5417A",online:"#7B4BDB",cal:"#0C9E9C",trip:"#5357D6",tour:"#D58A06",news:"#D93A4B",arrive:"#0A86C9"};
 function sideApp(nm,sc,cur,ic){
  const big=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
@@ -3770,10 +3779,10 @@ function sideApp(nm,sc,cur,ic){
  const lk=(a,label,d,extra)=>'<'+(a.href?'a href="'+a.href+'"':'button type="button"')+(a.a?' data-a="'+a.a+'"':'')+(a.v?' data-v="'+a.v+'"':'')+(a.inst?' data-install data-install-always':'')+' class="sqf'+(a.cls?" "+a.cls:"")+'">'+ic(d)+'<span>'+label+'</span>'+(extra||'')+'</'+(a.href?'a':'button')+'>';
  const I={set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',dash:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',rev:'<path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 5h13L21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5z"/>',inst:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/>',chat:'<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>'};
  const adm=ADMIN?lk({a:"go",v:"dash"},"Dashboard",I.dash)+lk({a:"review",cls:"sbrev"},"Review queue",I.rev,'<i class="revn"'+(revN()?"":" hidden")+'>'+(revN()||"")+'</i>')+lk({a:"asvis"},"View as visitor",I.eye):ADMREAL?lk({a:"asadm"},"Back to admin view",I.lock):lk({href:"/admin/"},"Admin sign in",I.lock);
- const lg=(document.querySelector("header .logo")||{}).innerHTML||"";
+ const lg=LOGO_OFF?"":(document.querySelector("header .logo")||{}).innerHTML||"",X='<button type="button" class="sbx" data-a="sideclose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
  return '<div class="sapp">'+
-  '<div class="sqbrand"><a class="logo" href="/" aria-label="NaijaOuting home page">'+lg+'</a><button type="button" class="sbx" data-a="sideclose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
-  '<div class="sqhero"><div class="sqtop"><span class="sqday">'+day+'</span></div>'+
+  (LOGO_OFF?'':'<div class="sqbrand"><a class="logo" href="/" aria-label="NaijaOuting home page">'+lg+'</a>'+X+'</div>')+
+  '<div class="sqhero"><div class="sqtop"><span class="sqday">'+day+'</span>'+(LOGO_OFF?X:'')+'</div>'+
    '<b class="sqnum">'+up+'</b><span class="sqtxt">event'+(up===1?'':'s')+' coming up</span><span class="sqwhere">'+ic('<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>')+where+'</span></div>'+
   '<div class="sqg">'+["events","map","near","saved"].map(tile).join("")+'</div>'+
   '<span class="sqh">Browse</span><div class="sqlist">'+["online","cal"].map(row).join("")+'</div>'+
