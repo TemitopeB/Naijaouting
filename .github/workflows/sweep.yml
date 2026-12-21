@@ -7,8 +7,19 @@ name: Monday event sweep
 
 on:
   schedule:
-    - cron: "37 6 * * 1"      # Mondays, 07:37 Lagos time
-  workflow_dispatch: {}
+    - cron: "37 6 * * 1"      # Mondays, 07:37 Lagos time: the next 4 weeks
+    - cron: "37 6 * * 4"      # Thursdays, 07:37 Lagos time: weeks 5 to 12
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "near = next 4 weeks, far = weeks 5-12, custom = the dates below, auto = by weekday"
+        default: auto
+      start:
+        description: "custom only: first date (YYYY-MM-DD)"
+        default: ""
+      end:
+        description: "custom only: last date (YYYY-MM-DD)"
+        default: ""
   push:
     branches: [main]
     paths:
@@ -68,7 +79,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/smart_sweep.py --probe
       - name: Smart sweep (Gemini web search)
+        if: github.event_name != 'push'
         env:
+          SWEEP_PART: ${{ github.event.inputs.part }}
+          SWEEP_START: ${{ github.event.inputs.start }}
+          SWEEP_END: ${{ github.event.inputs.end }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -31,7 +31,22 @@ from sweep import DB, key, norm, guess_city, log, summary, MAX_WAITING  # noqa: 
 
 LAGOS = dt.timezone(dt.timedelta(hours=1))
 TODAY = dt.datetime.now(LAGOS).date()
-END = TODAY + dt.timedelta(days=56)
+# Which dates to search. Monday ("near") looks at the next 4 weeks, Thursday ("far") at weeks 5 to 12, so busy
+# weeks can't crowd out later ones. "custom" uses --start/--end (e.g. a one-off January to March sweep).
+START, END = TODAY, TODAY + dt.timedelta(days=28)
+PART = "near"
+
+
+def set_window(part, start=None, end=None):
+    global START, END, PART
+    PART = part
+    if part == "far":
+        START, END = TODAY + dt.timedelta(days=29), TODAY + dt.timedelta(days=84)
+    elif part == "custom":
+        START = max(TODAY, dt.date.fromisoformat(start)) if start else TODAY
+        END = dt.date.fromisoformat(end) if end else START + dt.timedelta(days=90)
+    else:
+        START, END = TODAY, TODAY + dt.timedelta(days=28)
 
 CATS = ["Music", "Arts & Culture", "Business", "Tech", "Fashion", "Faith", "Civic", "Sports", "Comedy",
         "Nightlife & Parties", "Food & Drink", "Festivals & Carnivals", "Film & Theatre", "Careers & Education",
@@ -74,7 +89,7 @@ SELLERS = ("tix.africa", "nairabox.com", "dottix.com", "dottix.ng", "cene.ng", "
 SKIP = ("viagogo", "stubhub", "facebook.com", "instagram.com", "tiktok.com", "x.com", "twitter.com", "youtube.com")
 
 PROMPT = """Today is {today} in Lagos, Nigeria.
-Use Google Search to find specific public events taking place in {region}, Nigeria, starting between {today} and {end}.
+Use Google Search to find specific public events taking place in {region}, Nigeria, starting between {start} and {end}.
 Categories to look for: {cats}.
 
 Rules:
@@ -128,8 +143,8 @@ def clean_item(e, srcs, known, now_iso, online=False):
         ed = sd
     if not name:
         return None, "no name"
-    if sd < TODAY or sd > END:
-        return None, "outside the 8-week window"
+    if sd < START or sd > END:
+        return None, "outside the dates searched"
     if risky(name, e.get("about"), e.get("price"), e.get("organiser")):
         return None, "breaks the listing rules"
     if online:
@@ -179,6 +194,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-calls", type=int, default=int(os.environ.get("SMART_MAX_CALLS", "20")))
     ap.add_argument("--probe", action="store_true", help="one tiny request per model, to see which ones have free quota")
+    ap.add_argument("--part", choices=["near", "far", "custom", "auto"], default=os.environ.get("SWEEP_PART") or "auto",
+                    help="near = next 4 weeks, far = weeks 5-12, custom = --start/--end, auto = near on Mondays, far otherwise")
+    ap.add_argument("--start", default=os.environ.get("SWEEP_START") or None)
+    ap.add_argument("--end", default=os.environ.get("SWEEP_END") or None)
     args = ap.parse_args()
 
     if not os.environ.get("GEMINI_API_KEY"):
@@ -225,7 +244,13 @@ def main():
 
     log("Models to try: " + ", ".join(m.split("/")[-1] for m in gemini.candidates()))
     now_iso = dt.datetime.now(dt.timezone.utc).isoformat()
-    jobs = ([("Online", t) for t in WEB_THEMES] + [(r, t) for t in THEMES for r in REGIONS])[:args.max_calls]
+    part = args.part
+    if part == "auto":
+        part = "custom" if (args.start or args.end) else ("near" if TODAY.weekday() == 0 else "far")
+    set_window(part, args.start, args.end)
+    log(f"Dates searched: {START} to {END} ({PART})")
+    # webinars are announced late, so they're only searched on the near-term sweep
+    jobs = (([("Online", t) for t in WEB_THEMES] if PART == "near" else []) + [(r, t) for t in THEMES for r in REGIONS])[:args.max_calls]
     items, reasons, report = [], {}, ["| Region | Themes | Found | Kept |", "|---|---|---|---|"]
     for i, (region, cats) in enumerate(jobs):
         online = region == "Online"
@@ -233,7 +258,7 @@ def main():
             prompt = WEB_PROMPT.format(today=TODAY.isoformat(), end=(TODAY + dt.timedelta(days=28)).isoformat(),
                                        cats=", ".join(cats), plats=", ".join(PLATS), allcats=" | ".join(CATS))
         else:
-            prompt = PROMPT.format(today=TODAY.isoformat(), end=END.isoformat(), region=region,
+            prompt = PROMPT.format(today=TODAY.isoformat(), start=START.isoformat(), end=END.isoformat(), region=region,
                                    cats=", ".join(cats), allcats=" | ".join(CATS))
         try:
             text, srcs = gemini.ask(prompt, search=True)
@@ -274,7 +299,7 @@ def main():
     log(f"\n{len(items)} new events for review. Skipped: " + ", ".join(f"{v} {k}" for k, v in sorted(reasons.items(), key=lambda x: -x[1])))
     for it in items[:60]:
         log(f"  {it['s']}  {it['city']:<14} {it['cat']:<22} {it['name'][:70]}  [{it['about'].split('Source: ')[-1][:40]}]")
-    summary("## Smart sweep (Gemini)\n\n" + "\n".join(report) + f"\n\n**{len(items)} new events** added to the Review queue."
+    summary(f"## Smart sweep (Gemini): {START} to {END}\n\n" + "\n".join(report) + f"\n\n**{len(items)} new events** added to the Review queue."
             + ("\n\nSkipped: " + ", ".join(f"{v} {k}" for k, v in reasons.items()) if reasons else "")
             + ("\n\nQuota notes:\n" + "\n".join("- " + q for q in gemini.QUOTA_LOG) if gemini.QUOTA_LOG else ""))
     if db and items:

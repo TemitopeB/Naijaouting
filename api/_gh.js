@@ -20,7 +20,7 @@ const JOBS = {
   "news.yml":         { name: "News and event leads", at: ["05:23"], data: true },
   "reminders.yml":    { name: "Event reminders", at: ["06:41"] },
   "recheck.yml":      { name: "Daily event re-check", at: ["07:13", "16:13"] },
-  "sweep.yml":        { name: "Monday event sweep", at: ["06:37"], dow: 1 },
+  "sweep.yml":        { name: "Monday event sweep", at: ["06:37"], dow: [1, 4] },
   "linkfind.yml":     { name: "Find missing ticket links", at: ["07:37"], dow: 1 },
   "tidy.yml":         { name: "Monthly tidy-up", at: ["04:17"], dom: 1, data: true }
 };
@@ -72,7 +72,7 @@ function lastSlot(job, now) {
   let best = 0;
   for (let back = 0; back <= 31; back++) {
     const day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - back));
-    if (job.dow !== undefined && day.getUTCDay() !== job.dow) continue;
+    if (job.dow !== undefined && ![].concat(job.dow).includes(day.getUTCDay())) continue;
     if (job.dom !== undefined && day.getUTCDate() !== job.dom) continue;
     for (const hm of job.at) {
       const [h, m] = hm.split(":").map(Number), t = day.getTime() + (h * 60 + m) * 60000;
