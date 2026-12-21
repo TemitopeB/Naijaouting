@@ -179,6 +179,48 @@ It shows what's waiting in Review, the latest activity, events live, the daily c
 It stores only daily totals (visitors, phone or computer, returning, event opens, ticket-link clicks, cities chosen),
 never names, IP addresses or cookies. Your own browser (signed in as admin) and automated test browsers aren't counted.
 
+## Jobs on time, and pages that update by themselves
+
+GitHub's own timer often starts jobs hours late, and some days not at all. Two things fix that; both go
+through `api/notify.js` and `api/_gh.js` on Vercel, which start jobs with GitHub's "run now" button.
+
+- **When an event is added or changed** (a new event, an approval, an edit, a hide, the daily check's change),
+  the Supabase webhook that already sends Telegram alerts also starts *Refresh landing data*, which then
+  runs *Publish event pages*. The landing page, event pages, calendar feeds and weekend picks update in about
+  3 minutes. Several changes close together share one run.
+- **Every 15 minutes** a Supabase timer asks Vercel whether any job missed its time by 20 minutes or more, and
+  starts it. Page jobs start one at a time so they never cancel each other. If GitHub's late timer run turns
+  up afterwards, the Gemini jobs see they already ran and skip, so credit isn't spent twice.
+- The dashboard warnings have **Publish now / Run it now** buttons (admin only).
+
+One-time setup:
+
+1. **GitHub token.** github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+   Generate new token. Name: `naijaouting-jobs`. Expiration: 1 year. Repository access: *Only select
+   repositories* → `Naijaouting`. Permissions → Repository permissions → **Actions: Read and write**
+   (nothing else). Generate, and copy it.
+2. **Vercel.** Project → Settings → Environment Variables → add `GITHUB_DISPATCH_TOKEN` with that token
+   (Production). Then Deployments → ⋯ on the latest → Redeploy.
+3. **Supabase timer.** SQL Editor → New query → paste this, put your `NOTIFY_SECRET` (the same phrase as in
+   the Telegram webhook) where it says, and Run:
+
+```sql
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+select cron.schedule(
+  'naijaouting-jobs-on-time',
+  '*/15 * * * *',
+  $$ select net.http_post(
+       url     := 'https://naijaouting-ng.vercel.app/api/notify/?tick=1',
+       headers := jsonb_build_object('Content-Type', 'application/json',
+                                     'x-notify-secret', 'PASTE-YOUR-NOTIFY_SECRET-HERE'),
+       body    := '{}'::jsonb) $$
+);
+```
+
+To stop the timer later: `select cron.unschedule('naijaouting-jobs-on-time');`
+When the token expires, the dashboard's Publish now button says so; make a new one and replace it in Vercel.
+
 ## Telegram alerts for the admin
 
 `api/notify.js` sends the admin a Telegram message when something new needs Review: a visitor

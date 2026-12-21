@@ -16,6 +16,7 @@
  * Nothing is stored here; the token and secret never leave Vercel.
  */
 const crypto = require("crypto");
+const GH = require("./_gh.js");
 
 const SITE = "https://naijaouting-ng.vercel.app";
 const REVIEW = SITE + "/events/#rev=1";
@@ -102,6 +103,25 @@ async function paused() {
   } catch (e) { return false; }  // can't tell: alert as normal
 }
 
+async function anonKey() {
+  if (SB_ANON) return SB_ANON;
+  try { const t = await fetch(SITE + "/js/config.js").then(r => r.text()); const m = t.match(/supabaseAnonKey\s*:\s*"([^"]+)"/); return m ? m[1] : ""; }
+  catch (e) { return ""; }
+}
+
+/* is the person calling signed in as an admin? (their own Supabase sign-in token, checked against the admins table) */
+async function isAdmin(req) {
+  const jwt = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  if (!jwt) return false;
+  const key = await anonKey(); if (!key) return false;
+  try {
+    const u = await fetch(SB_URL + "/auth/v1/user", { headers: { apikey: key, Authorization: "Bearer " + jwt } }).then(r => r.ok ? r.json() : null);
+    if (!u || !u.id || u.is_anonymous) return false;
+    const rows = await fetch(SB_URL + "/rest/v1/admins?select=user_id&user_id=eq." + encodeURIComponent(u.id), { headers: { apikey: key, Authorization: "Bearer " + jwt } }).then(r => r.ok ? r.json() : []);
+    return Array.isArray(rows) && rows.some(x => x.user_id === u.id);
+  } catch (e) { return false; }
+}
+
 async function send(text, opts) {
   return tg("sendMessage", Object.assign({
     chat_id: process.env.TELEGRAM_CHAT_ID, text, parse_mode: "HTML", disable_web_page_preview: true,
@@ -144,7 +164,24 @@ async function setup(req, res) {
 }
 
 module.exports = async (req, res) => {
-  if (req.method === "GET" && req.query && req.query.setup !== undefined) return setup(req, res);
+  const q = req.query || {};
+  if (req.method === "GET" && q.setup !== undefined) return setup(req, res);
+  res.setHeader("Cache-Control", "no-store");
+  /* dashboard button: "Publish now" and friends. Only for a signed-in admin. */
+  if (q.kick !== undefined) {
+    if (req.method !== "POST") return res.status(405).json({ ok: false, why: "Use POST" });
+    const file = GH.KICK[String(q.kick)];
+    if (!file) return res.status(400).json({ ok: false, why: "unknown job" });
+    if (!(await isAdmin(req))) return res.status(401).json({ ok: false, why: "sign in as admin first" });
+    return res.status(200).json(await GH.kick(file));
+  }
+  /* Supabase timer, every 15 minutes: start any job GitHub's own timer has missed */
+  if (q.tick !== undefined) {
+    if (req.method !== "POST") return res.status(405).json({ ok: false, why: "Use POST" });
+    if (!process.env.NOTIFY_SECRET || !same(req.headers["x-notify-secret"], process.env.NOTIFY_SECRET))
+      return res.status(401).json({ ok: false, why: "wrong or missing secret" });
+    return res.status(200).json(await GH.tick());
+  }
   if (req.method !== "POST") return res.status(405).send("Use POST");
   if (!process.env.NOTIFY_SECRET || !same(req.headers["x-notify-secret"], process.env.NOTIFY_SECRET))
     return res.status(401).json({ ok: false, why: "wrong or missing secret" });
@@ -152,6 +189,11 @@ module.exports = async (req, res) => {
   if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
   if (!p || p.table !== "docs" || !["INSERT", "UPDATE"].includes(p.type)) return res.status(200).json({ ok: true, sent: 0, why: "not a docs change" });
   const rec = p.record || {}, col = rec.col, id = rec.id;
+  /* an event was added or changed on the site: rebuild the landing data and event pages now, not at the next timer */
+  if (col === "events" || (col === "overrides" && id !== "notify")) {
+    const k = GH.token() ? await GH.kick("landing-data.yml").catch(e => ({ ok: false, why: String(e) })) : { ok: false, why: "no GitHub token" };
+    return res.status(200).json({ ok: true, sent: 0, publish: k });
+  }
   if (!COLS.has(col)) return res.status(200).json({ ok: true, sent: 0, why: "not a review collection" });
   const items = newItems(rec, p.type === "UPDATE" ? p.old_record : null);
   let text = items.length ? compose(col, id, items) : "";

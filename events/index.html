@@ -2746,6 +2746,7 @@ html.app header .hr .sbtn{flex:1 1 0!important;width:auto!important;max-width:no
 html.app header .hr .sbtn .sbt{display:inline!important}
 html.app #side .sqhero .sbx{width:32px;height:32px;margin:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff}
 /* end LOGO-HIDDEN */
+.nxkick{display:inline-flex;align-items:center;margin-top:8px;height:34px;padding:0 14px;font-size:13px;border-radius:999px}
 /* search open: give the field and Cancel the whole row */
 html.app.sopen .mnub{display:none}
 </style>
@@ -3764,6 +3765,15 @@ let BNLAST="";
 function bnav(){if(!APP)return;const cv={cal:"events"}[S.view]||S.view;const nm={};NAV.forEach(n=>nm[n[0]]=n);const ic=d=>'<span class="bni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg></span>';
  const act=BN.includes(cv)?cv:"more",pop=BNLAST&&BNLAST!==act?" pop":"";BNLAST=act;const sv=FAV.length;
  $("#bnav").innerHTML=BN.map(k=>'<button class="'+(act===k?"on"+pop:"")+'" data-a="go" data-v="'+k+'"'+(act===k?' aria-current="page"':"")+'>'+ic(nm[k][2])+(k==="saved"&&sv?'<i class="bnb" aria-label="'+sv+' saved">'+(sv>99?"99+":sv)+'</i>':"")+'<span class="bnl">'+nm[k][1]+'</span></button>').join("")+'<button class="'+(act==="more"?"on"+pop:"")+'" data-a="more">'+ic('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>')+'<span class="bnl">More</span></button>'}
+async function kickJob(job,btn){if(!ADMIN)return;const lab=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Starting…"}
+ let m="Couldn't start it. Check your connection and try again.";
+ try{const ss=window.NO_SB?await NO_SB.auth.getSession():null,tk=ss&&ss.data&&ss.data.session&&ss.data.session.access_token;
+  const r=await fetch("/api/notify/?kick="+encodeURIComponent(job),{method:"POST",headers:tk?{Authorization:"Bearer "+tk}:{}}),j=await r.json().catch(()=>({}));
+  if(j.ok&&j.started)m=job==="publish"?"Started. Pages and the landing page update in about 3 minutes.":"Started. It usually takes a few minutes.";
+  else if(j.ok)m=j.why==="already waiting to run"?"It's already about to run.":"Another page job is running. This one starts right after.";
+  else if(/GITHUB_DISPATCH_TOKEN/.test(j.why||""))m="One-time setup needed: add GITHUB_DISPATCH_TOKEN in Vercel (see the README).";
+  else if(j.why)m="Couldn't start it: "+j.why+".";}catch(x){}
+ toast(m);if(btn){btn.textContent=lab;setTimeout(()=>{btn.disabled=false},4000)}}
 function visPill(){let b=$("#vispill");if(ADMREAL&&!ADMIN){if(!b){b=document.createElement("button");b.id="vispill";b.type="button";b.className="vispill";b.dataset.a="asadm";b.innerHTML="Visitor view · <b>Back to admin</b>";document.body.appendChild(b)}}else if(b)b.remove()}
 
 /* phone side menu: its own layout (hero, quick tiles, grouped lists, footer card) */
@@ -5318,6 +5328,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeou
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="moresh"){e.target.hidden=true;return}
  {const inDD=e.target.closest&&e.target.closest(".cdd");document.querySelectorAll(".cdd.open").forEach(d=>{if(d!==inDD){d.classList.remove("open");const b=d.querySelector(".cddb");if(b)b.setAttribute("aria-expanded","false")}})}const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,v=t.dataset.v,id=t.dataset.id;
  if(t.tagName==="A"&&(a==="go"||a==="open"))e.preventDefault();
+ if(a==="kick"){e.preventDefault();kickJob(t.dataset.v,t);return}
  if(a==="asvis"||a==="asadm"){e.preventDefault();try{if(a==="asvis")sessionStorage.setItem("ne_asvis","1");else sessionStorage.removeItem("ne_asvis")}catch(x){}location.reload();return}
  if(a==="sideopen"||a==="sideclose"){sideMenu(a==="sideopen");return}
  if(document.documentElement.classList.contains("sbopen")&&t.closest("#side"))sideMenu(false,1);
@@ -6545,15 +6556,15 @@ function dashView(){
  const J=DASH.jobs||{},jt=J.at?Date.parse(J.at):J.last?Math.min(Date.now(),Date.parse(J.last+"T23:59:00+01:00")):0,ft=DASH.feed?Date.parse(DASH.feed.replace(/([+-]\d\d:\d\d)$/,":00$1")):0,lt=DASH.leads&&DASH.leads.updated?Date.parse(DASH.leads.updated):0,swt=DASH.sweep&&DASH.sweep.at?Date.parse(DASH.sweep.at):0,lkt=DASH.links&&DASH.links.at?Date.parse(DASH.links.at):0;
  const hrs=t=>(Date.now()-t)/36e5,W=[],OK=[];
  if(DASH.at){
-  if(!jt)W.push(["o","No daily check recorded yet","It runs at 08:13 and 17:13. GitHub → Actions → Daily event re-check shows why."]);else if(hrs(jt)>30)W.push(["r","Daily check hasn't run since "+dashAgo(jt),"Events aren't being checked for changes. GitHub → Actions → Daily event re-check shows why."]);else OK.push("Daily check");
+  if(!jt)W.push(["o","No daily check recorded yet","It runs at 08:13 and 17:13. GitHub → Actions → Daily event re-check shows why."]);else if(hrs(jt)>30)W.push(["r","Daily check hasn't run since "+dashAgo(jt),"Events aren't being checked for changes. GitHub's timer sometimes runs late or skips.",'<button type="button" class="btn nxkick" data-a="kick" data-v="recheck">Run it now</button>']);else OK.push("Daily check");
   if(J.ai==="credits")W.push(["o","Gemini credit has run out","The daily check can't read pages closely or search the news. Top up in AI Studio → Billing → Buy credits."]);
   else if(J.ai==="quota")W.push(["o","Gemini hit its usage limit","The last check did less than usual. It tries again at the next run."]);
   else if(J.ai==="nokey")W.push(["o","Gemini key is missing from GitHub","Add GEMINI_API_KEY in GitHub → Settings → Secrets and variables → Actions."]);
   else if(J.ai==="error")W.push(["o","Gemini gave an error on the last check","It tries again at the next run. If this stays, the run log on GitHub shows the reason."]);
   else if(J.ai==="ok")OK.push("Gemini");
-  if(ft&&hrs(ft)>8)W.push(["o","Event pages haven't updated for "+dashAgo(ft).replace(/ ago$/,""),"Publishing normally runs 4 times a day. GitHub → Actions → Publish shows why."]);else if(ft)OK.push("Publishing");
-  if(lt&&hrs(lt)>30)W.push(["o","News leads haven't updated since "+dashAgo(lt),"GitHub → Actions → News shows why."]);else if(lt)OK.push("News leads");
-  if(swt&&hrs(swt)>8*24)W.push(["o","Weekly sweep hasn't run since "+dashAgo(swt),"It runs on Mondays. GitHub → Actions → Weekly sweep shows why."]);else if(swt)OK.push("Weekly sweep");
+  if(ft&&hrs(ft)>8)W.push(["o","Event pages haven't updated for "+dashAgo(ft).replace(/ ago$/,""),"Publishing normally runs 4 times a day. GitHub's timer sometimes runs late or skips.",'<button type="button" class="btn nxkick" data-a="kick" data-v="publish">Publish now</button>']);else if(ft)OK.push("Publishing");
+  if(lt&&hrs(lt)>30)W.push(["o","News leads haven't updated since "+dashAgo(lt),"GitHub's timer sometimes runs late or skips.",'<button type="button" class="btn nxkick" data-a="kick" data-v="news">Run it now</button>']);else if(lt)OK.push("News leads");
+  if(swt&&hrs(swt)>8*24)W.push(["o","Weekly sweep hasn't run since "+dashAgo(swt),"It runs on Mondays.",'<button type="button" class="btn nxkick" data-a="kick" data-v="sweep">Run it now</button>']);else if(swt)OK.push("Weekly sweep");
   if(lkt&&hrs(lkt)>30)W.push(["o","Ticket-link check hasn't run since "+dashAgo(lkt),"It runs with the daily check."]);else if(lkt)OK.push("Link check");
   if(DASH.err==="setup")W.push(["o","Visitor counting is off","Run supabase/stats.sql once in Supabase (SQL Editor → New query → paste → Run)."]);else if(DASH.err==="error")W.push(["o","Couldn't load the visitor figures","Check your connection, then reload."]);else if(has)OK.push("Visitor counting");
   const old3=items.filter(o=>o.t&&Date.now()-o.t>3*864e5).length;if(old3)W.push(["o",old3+" item"+(old3===1?" has":"s have")+" waited over 3 days","Organisers stop sending events when they wait too long."]);
@@ -6574,7 +6585,7 @@ function dashView(){
  else{if(capHit)W.push(["r","This month's Gemini budget is used up","Jobs stop using Gemini until the 1st. Raise the budget or tap Resume this month in Gemini and automatic jobs."]);
   GEMJOBS.forEach(j=>{if(SW.off[j[0]])W.push(["o",j[1]+" is switched off",j[3]])})}
  const spendH='<div class="nxsp"><div class="nxsph"><small>Gemini spend · estimated</small><b>'+(hasGem?usd(gT.c)+" today":"—")+'</b></div>'+(hasGem?'<span>Last 7 days '+usd(g7.c)+' · this month '+usd(gM.c+gx)+'</span><span>'+Object.entries(g7.by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+" "+usd(v)).join(" · ")+(gM.sr?" · "+gM.sr.toLocaleString()+" of 5,000 free searches used this month":"")+'</span>':'<span>Shows after the next job that uses Gemini.</span>')+'</div>';
- const warnH=(W.length?W.map(w=>'<div class="nxw"><span class="dqi '+(w[0]==="r"?"r":"o")+'">'+svg(w[0]==="r"?P.tri:P.clk)+'</span><div><b>'+esc(w[1])+'</b><small>'+esc(w[2])+'</small></div></div>').join(""):'<div class="dempty mid"><b>No warnings</b>'+(DASH.at?"Everything that runs by itself ran on time.":"Checking…")+'</div>')+
+ const warnH=(W.length?W.map(w=>'<div class="nxw"><span class="dqi '+(w[0]==="r"?"r":"o")+'">'+svg(w[0]==="r"?P.tri:P.clk)+'</span><div><b>'+esc(w[1])+'</b><small>'+esc(w[2])+'</small>'+(w[3]||"")+'</div></div>').join(""):'<div class="dempty mid"><b>No warnings</b>'+(DASH.at?"Everything that runs by itself ran on time.":"Checking…")+'</div>')+
   spendH+(OK.length?'<div class="nxok">'+OK.map(x=>'<span><i class="dled g"></i>'+x+'</span>').join("")+(DASH.ver?'<span class="nxv">'+DASH.ver+'</span>':"")+'</div>':"");
  /* 4. While you were away: what changed by itself, with Undo */
  const prev=DASH.prev||0,applied=new Set(),aw=[];
