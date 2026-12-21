@@ -28,6 +28,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import gemini  # noqa: E402
 from sweep import DB, key, norm, guess_city, log, summary, MAX_WAITING  # noqa: E402
+import linkfind as lf  # noqa: E402  (page opener and name/date matching)
+
+MAX_PAGE_CHECKS = 80   # pages opened per run to confirm events Google's source list didn't include
+CHECKED = [0]
 
 LAGOS = dt.timezone(dt.timedelta(hours=1))
 TODAY = dt.datetime.now(LAGOS).date()
@@ -161,9 +165,24 @@ def clean_item(e, srcs, known, now_iso, online=False):
     # source must be one of the pages Google actually returned
     claimed = gemini.domain(str(e.get("source", "")))
     match = next((x for x in srcs if claimed and (x["title"] == claimed or x["title"].endswith("." + claimed) or claimed.endswith(x["title"]))), None)
-    if not match:
-        return None, "source not among the pages Google used"
-    url = gemini.real_url(match["uri"])
+    if match:
+        url = gemini.real_url(match["uri"])
+    else:
+        # Google's list of pages often leaves out the page Gemini quotes. Rather than drop the event, open that
+        # page (respecting robots.txt) and keep the event only if the page itself shows its name and date.
+        url = str(e.get("source", "")).strip()
+        if not url.startswith("http") or any(b in (claimed or "") for b in SKIP):
+            return None, "source not among the pages Google used"
+        if CHECKED[0] >= MAX_PAGE_CHECKS:
+            return None, "source not among the pages Google used (page checks used up)"
+        CHECKED[0] += 1
+        final, text, code = lf.open_page(url)
+        if code != 200:
+            return None, "source page couldn't be opened to confirm it"
+        nm, dm = lf.name_match(name, text), lf.date_match(s, text)
+        if not (dm and nm >= 0.6 or nm == 1.0 and dm):
+            return None, "source page doesn't show this event and date"
+        url = final
     dom = gemini.domain(url) or match["title"]
     if any(b in dom for b in SKIP):
         return None, f"source site not accepted ({dom})"
