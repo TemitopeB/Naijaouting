@@ -12,19 +12,76 @@
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type-v2.css">
 <style>
-:root{--bg:#FFFFFF;--ink:#1F1A16;--mu:#6B625A;--ln:#EADFCF;--g:#0B6B4C;--g2:#095A40;--gs:#E3F1EA;--cor:#E5603F}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font-interface);padding:24px 16px}
-.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--ln);border-radius:24px;padding:32px 28px}
-h1{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}p{margin:0 0 20px;color:var(--mu);font-size:15px}
-label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
-input{width:100%;height:48px;border:1px solid var(--ln);border-radius:12px;padding:0 14px;font:inherit;background:#fff}
-input:focus{outline:2.5px solid var(--g);outline-offset:1px;border-color:transparent}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin-top:20px;border:0;border-radius:999px;background:var(--g);color:#fff;font:600 15.5px/1 var(--font-interface);cursor:pointer;text-decoration:none}
-.btn:hover{background:var(--g2)}.btn.ln{background:#fff;color:var(--ink);border:1px solid var(--ln);margin-top:10px}
+:root{--bg:#F5F3EE;--ink:#17201B;--mu:#5E6660;--mu2:#8A918C;--ln:#E4E1D8;--fld:#F7F6F2;--g:#0B6B4C;--g2:#09583F;--g3:#14A06A;--gs:#E3F1EA;--gold:#E9A21B}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 20px;color:var(--ink);font:400 16px/1.55 var(--font-interface);
+ background:radial-gradient(60% 50% at 8% 0%,rgba(20,160,106,.12),transparent 70%),radial-gradient(50% 45% at 100% 100%,rgba(233,162,27,.13),transparent 70%),var(--bg)}
+.shell{width:100%;max-width:1000px;display:grid;grid-template-columns:1.02fr 1fr;border-radius:28px;overflow:hidden;background:#fff;
+ box-shadow:0 1px 2px rgba(23,32,27,.05),0 30px 80px -30px rgba(11,60,40,.35);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* left: welcome panel */
+.brand{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:44px 42px;color:#fff;
+ background:radial-gradient(80% 60% at 100% 0%,rgba(255,196,64,.38),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(41,200,140,.45),transparent 65%),linear-gradient(150deg,#0C7452,#0A5E43 55%,#073F2D)}
+.brand::before,.brand::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.brand::before{width:420px;height:420px;right:-170px;bottom:-170px;box-shadow:0 0 0 46px rgba(255,255,255,.035),0 0 0 92px rgba(255,255,255,.025)}
+.brand::after{width:150px;height:150px;left:-60px;top:-60px;border-color:rgba(255,255,255,.1)}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border-radius:999px;background:rgba(255,255,255,.14);
+ font:600 12.5px var(--font-interface);letter-spacing:.02em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(233,162,27,.28)}
+.brand h2{margin:28px 0 10px;font:700 40px/1.08 var(--font-display);letter-spacing:-.03em;max-width:12ch}
+.brand>p{margin:0;max-width:34ch;color:rgba(255,255,255,.82);font-size:15.5px}
+.perks{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.perks li{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;color:rgba(255,255,255,.92)}
+.perks b{display:block;color:#fff;font-weight:650}
+.perks span{color:rgba(255,255,255,.72);font-size:13.5px}
+.perks .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.14)}
+.perks .ic svg{width:17px;height:17px}
+.brand .foot{margin-top:auto;padding-top:30px;font-size:13px;color:rgba(255,255,255,.66);position:relative;z-index:1}
+/* right: the form */
+.card{padding:48px 46px;display:flex;flex-direction:column;justify-content:center}
+h1{margin:0 0 6px;font:700 28px/1.15 var(--font-display);letter-spacing:-.025em}
+h1+p,.lead0{margin:0 0 26px;color:var(--mu);font-size:15px}
+h2{font-family:var(--font-display);letter-spacing:-.02em}
+label{display:block;margin:0 0 7px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.fld{position:relative;margin-bottom:18px}
+.fld .lead-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mu2);pointer-events:none}
+input{width:100%;height:52px;border:1px solid var(--ln);border-radius:14px;padding:0 16px 0 44px;font:inherit;font-size:15.5px;color:var(--ink);background:var(--fld);transition:border-color .15s,background .15s,box-shadow .15s}
+input::placeholder{color:var(--mu2)}
+input:hover{border-color:#D5D1C6}
+input:focus{outline:0;background:#fff;border-color:var(--g);box-shadow:0 0 0 4px rgba(11,107,76,.14)}
+.fld.pw input{padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mu);cursor:pointer}
+.eye:hover{background:#EFEDE7;color:var(--ink)}
+.eye:focus-visible{outline:2.5px solid var(--g);outline-offset:1px}
+.eye svg{width:20px;height:20px}
+.eye .off{display:none}.eye[aria-pressed="true"] .on{display:none}.eye[aria-pressed="true"] .off{display:block}
+.caps{display:none;margin:-10px 0 14px;font-size:12.5px;font-weight:600;color:#9A5B0C}
+.caps.on{display:flex;align-items:center;gap:6px}
+.rowx{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 4px}
+.rowx label{margin:0}
+.fgl{border:0;background:none;padding:4px 0;color:var(--g);font:600 13.5px var(--font-interface);cursor:pointer;text-decoration:none}
+.fgl:hover{text-decoration:underline}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;margin-top:22px;border:0;border-radius:14px;
+ background:linear-gradient(135deg,var(--g3),var(--g) 60%);color:#fff;font:650 16px/1 var(--font-interface);cursor:pointer;text-decoration:none;
+ box-shadow:0 12px 24px -12px rgba(11,107,76,.85),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .12s,box-shadow .2s,filter .2s}
+.btn:hover{filter:brightness(1.05);box-shadow:0 16px 28px -12px rgba(11,107,76,.9),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.7;cursor:progress}
+.btn svg{width:18px;height:18px;transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+.btn.ln{background:#fff;color:var(--ink);border:1px solid var(--ln);box-shadow:none;margin-top:10px}
+.btn.ln:hover{background:var(--fld);filter:none}
 .msg{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:14px;display:none}.msg.on{display:block}
 .msg.ok{background:var(--gs);color:var(--g)}.msg.bad{background:#FBE3DB;color:#9A2E14}
-.sm{font-size:13px;color:var(--mu);margin-top:18px}.sm a{color:var(--g)}
-body.wide{place-items:start center}body.wide .card{max-width:760px}
+.sm{font-size:13px;color:var(--mu);margin-top:18px}.sm a{color:var(--g);font-weight:600;text-decoration:none}.sm a:hover{text-decoration:underline}
+.secure{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:22px;font-size:12.5px;color:var(--mu2)}
+.secure svg{width:14px;height:14px}
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:26px;font-size:13.5px;font-weight:600;color:var(--mu);text-decoration:none}
+.back:hover{color:var(--g)}
+/* signed in, with the news leads: one wide card */
+body.wide{place-items:start center}
+body.wide .shell{grid-template-columns:1fr;max-width:820px}
+body.wide .brand{display:none}
 .leads{margin-top:28px;padding-top:24px;border-top:1px solid var(--ln)}
 .leads h2{margin:0 0 4px;font-size:19px}.leads>p{margin:0 0 14px}
 .lead{border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin-top:10px}
@@ -38,28 +95,55 @@ body.wide{place-items:start center}body.wide .card{max-width:760px}
 .lead .row .x{background:#fff;color:var(--mu);border:1px solid var(--ln)}
 .empty{color:var(--mu);font-size:14px;padding:14px 0}
 [hidden]{display:none!important}
-h1,h2{font-family:var(--font-display);letter-spacing:-.02em}.tnum{font-family:var(--font-numbers)}
-.fgl{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;opacity:.85}
+.tnum{font-family:var(--font-numbers)}
+#in .btn:first-of-type{margin-top:8px}
+/* tablets and phones */
+@media (max-width:860px){
+ body{padding:0;place-items:stretch;background:#fff}
+ .shell{grid-template-columns:1fr;max-width:none;min-height:100vh;border-radius:0;box-shadow:none}
+ .brand{padding:28px 24px 30px}
+ .brand h2{margin:18px 0 6px;font-size:28px;max-width:none}
+ .brand>p{font-size:14.5px}
+ .perks,.brand .foot{display:none}
+ .brand::before{width:260px;height:260px;right:-110px;bottom:-150px}
+ .card{justify-content:flex-start;padding:30px 24px 36px;border-radius:24px 24px 0 0;margin-top:-18px;background:#fff;position:relative}
+ h1{font-size:24px}
+ body.wide .card{margin-top:0;border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){.shell{animation:none}.btn svg{transition:none}}
 </style>
 </head>
 <body>
+<div class="shell">
+<aside class="brand" aria-hidden="false">
+  <span class="pill"><i></i>Team only</span>
+  <h2>Welcome back to NaijaOuting</h2>
+  <p>Sign in to keep Nigeria’s event listings accurate and up to date.</p>
+  <ul class="perks">
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Approve new events</b><span>Submissions, sweeps and flyer imports wait for you.</span></div></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><b>Fix listings fast</b><span>Edit details, flyers and ticket links in one place.</span></div></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><div><b>See how the site is doing</b><span>Visitors, ticket clicks and the automatic jobs.</span></div></li>
+  </ul>
+  <p class="foot">Visitors never need an account. This page is only for the NaijaOuting team.</p>
+</aside>
 <main class="card">
   <section id="out">
-    <h1>Admin sign-in</h1>
-    <p>For the NaijaOuting team only. Sign in to review new events, approve submissions and fix listings.</p>
-    <form id="f" autocomplete="on">
-      <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
-      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
-      <button class="btn" type="submit" id="go">Sign in</button>
+    <h1>Sign in</h1>
+    <p class="lead0">Use your admin email and password.</p>
+    <form id="f" autocomplete="on" novalidate>
+      <label for="em">Email</label><div class="fld"><svg class="lead-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><input id="em" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com" required></div>
+      <div class="rowx"><label for="pw">Password</label><button type="button" class="fgl" id="fg">Forgot password?</button></div>
+      <div class="fld pw" style="margin-top:7px"><svg class="lead-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><input id="pw" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="eye" data-eye="pw" aria-controls="pw" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6A17.3 17.3 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button></div><div class="caps" data-caps role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 4 13h5v6h6v-6h5z"/></svg>Caps Lock is on</div>
+      <button class="btn" type="submit" id="go"><span>Sign in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
-    <p class="sm"><button type="button" class="fgl" id="fg">Forgot password?</button></p>
+    <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/></svg>Secure sign-in. Only admin accounts can open the tools.</p>
   </section>
   <section id="np" hidden>
     <h1>Set a new password</h1>
     <p class="sm">Choose a new admin password (at least 10 characters). You'll stay signed in.</p>
     <form id="nf" autocomplete="off">
-      <label for="p1">New password</label><input id="p1" type="password" autocomplete="new-password" minlength="10" required>
-      <label for="p2">Type it again</label><input id="p2" type="password" autocomplete="new-password" minlength="10" required>
+      <label for="p1">New password</label><div class="fld pw"><svg class="lead-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><input id="p1" type="password" autocomplete="new-password" minlength="10" placeholder="At least 10 characters" required><button type="button" class="eye" data-eye="p1" aria-controls="p1" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6A17.3 17.3 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button></div>
+      <label for="p2">Type it again</label><div class="fld pw"><svg class="lead-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><input id="p2" type="password" autocomplete="new-password" minlength="10" placeholder="The same password again" required><button type="button" class="eye" data-eye="p2" aria-controls="p2" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6A17.3 17.3 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button></div><div class="caps" data-caps role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 4 13h5v6h6v-6h5z"/></svg>Caps Lock is on</div>
       <button class="btn" type="submit" id="ngo">Save new password</button>
     </form>
   </section>
@@ -77,8 +161,9 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.02em}.tnum{font-family:va
     </div>
   </section>
   <div class="msg" id="msg" role="status"></div>
-  <p class="sm"><a href="/">← Back to NaijaOuting</a></p>
+  <a class="back" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to NaijaOuting</a>
 </main>
+</div>
 <script>
 (function(){
   var sb=window.NO_SB,$=function(s){return document.querySelector(s)};
@@ -162,6 +247,20 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.02em}.tnum{font-family:va
   });
   $("#so").addEventListener("click",function(){sb.auth.signOut().then(function(){$("#msg").className="msg";show()})});
   show();
+})();
+</script>
+<script>
+(function(){
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-eye]");if(!b)return;
+    var i=document.getElementById(b.getAttribute("data-eye"));if(!i)return;var show=i.type==="password";
+    i.type=show?"text":"password";b.setAttribute("aria-pressed",show?"true":"false");
+    b.setAttribute("aria-label",show?"Hide password":"Show password");b.title=show?"Hide password":"Show password";
+    try{i.focus({preventScroll:true});var n=i.value.length;i.setSelectionRange(n,n)}catch(x){}});
+  function caps(e){if(!e.getModifierState)return;var f=e.target.closest&&e.target.closest("form");if(!f||e.target.type==="email")return;
+    var c=f.querySelector("[data-caps]");if(c)c.classList.toggle("on",e.getModifierState("CapsLock"))}
+  document.addEventListener("keydown",caps);document.addEventListener("keyup",caps);
+  /* passwords go back to hidden whenever a form is sent */
+  document.addEventListener("submit",function(e){e.target.querySelectorAll("[data-eye]").forEach(function(b){var i=document.getElementById(b.getAttribute("data-eye"));if(i)i.type="password";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Show password")})},true);
 })();
 </script>
 </body>

@@ -2789,6 +2789,24 @@ html:not(.app) #side .nav:focus-visible,html:not(.app) #side .dutl>*:focus-visib
  html:not(.app) #side .nav{height:36px}html:not(.app) #side .nav svg{width:28px;height:28px;padding:6px}
  html:not(.app) #side .dsf{gap:8px;padding-top:10px}html:not(.app) #side .dsf .sbsub{height:38px}html:not(.app) #side .dadm{padding:4px}html:not(.app) #side .dadh{padding:2px 8px}
  html:not(.app) #side .dadm>a{height:30px}html:not(.app) #side .dutl>*{height:32px}}
+/* phone top bar for the admin: Account, Dashboard and Review live in the ☰ menu (its badge shows the Review count) */
+html.app header #acctbtn,html.app header #dashbtn,html.app header #revbtn{display:none!important}
+html.app .mnub{position:relative}
+.mnub .mnb{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#E5484D;color:#fff;font:700 10.5px/18px var(--font-numbers,var(--fb));font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg,#fff)}
+.chkmore{margin-top:6px}
+.chkmore>summary{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:12px;background:var(--pn2);color:var(--tx);font:600 14px var(--fb);cursor:pointer;list-style:none}
+.chkmore>summary::-webkit-details-marker{display:none}
+.chkmore>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.chkmore[open]>summary{margin-bottom:8px}.chkmore[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.fpv{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln)}
+.fpv[hidden]{display:none}
+.fpv img{flex:none;width:56px;height:70px;object-fit:cover;border-radius:10px;background:var(--pn);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.fpvt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fpvt b{font:600 14px var(--fb);color:var(--tx)}
+.fpvt span{font-size:12.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fpvx{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:999px;background:var(--pn);color:#C0362C;box-shadow:inset 0 0 0 1px var(--ln);cursor:pointer}
+.fpvx:hover{background:#FDECEA}
+.fpvx:focus-visible{outline:2px solid #C0362C;outline-offset:2px}
 /* search open: give the field and Cancel the whole row */
 html.app.sopen .mnub{display:none}
 </style>
@@ -2896,7 +2914,7 @@ button.dxk{cursor:pointer}
 :root[data-theme="dark"] .nxver.g .nxvt b{color:#7FE0B2} :root[data-theme="dark"] .nxver.o .nxvt b{color:#FFD98A} :root[data-theme="dark"] .nxver.r .nxvt b{color:#FFA796} :root[data-theme="dark"] .nxd.r{color:#FFA796} :root[data-theme="dark"] .nxd.o{color:#F2C46B} :root[data-theme="dark"] .nxvi{background:rgba(255,255,255,.07)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nxver.g .nxvt b{color:#7FE0B2} :root:not([data-theme="light"]) .nxver.o .nxvt b{color:#FFD98A} :root:not([data-theme="light"]) .nxver.r .nxvt b{color:#FFA796} :root:not([data-theme="light"]) .nxd.r{color:#FFA796} :root:not([data-theme="light"]) .nxd.o{color:#F2C46B} :root:not([data-theme="light"]) .nxvi{background:rgba(255,255,255,.07)}}
 @container dsh (max-width:860px){.nxins{grid-template-columns:minmax(0,1fr)}.nxtop{grid-template-columns:minmax(0,1fr)}.nxtop .dxv:nth-of-type(2){border-top:1px solid var(--ln)}.nxgrid{display:flex;flex-direction:column}.nxgrid .dcol{display:contents}#nxfix{order:1}#nxneed{order:2}#nxwarn{order:3}#nxaway{order:4}.nxins .dchart{order:0}.nxstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container dsh (max-width:560px){.nxver{flex-wrap:wrap;padding:16px;gap:12px}.nxvt{flex-basis:calc(100% - 60px)}.nxvt b{font-size:18px}.nxgo{width:100%;justify-content:center}.nxsec{flex-direction:column;align-items:stretch}.nxd{width:68px;font-size:11px}.nxs b{font-size:19px}}
+@container dsh (max-width:560px){.nxver{flex-wrap:wrap;align-items:flex-start;padding:16px;gap:12px}.nxver .nxvi{width:40px;height:40px;flex:none}.nxvt{flex-basis:calc(100% - 60px)}.nxvt b{font-size:18px}.nxgo{width:100%;justify-content:center}.nxsec{flex-direction:column;align-items:stretch}.nxd{width:68px;font-size:11px}.nxs b{font-size:19px}}
 /* light mode: soft canvas so white cards stand out (app layout uses a white page) */
 :root[data-theme="light"]:not([data-mode]) .dpage{background:#F1F2EE}:root[data-theme="light"]:not([data-mode]) .dsh .dc,:root[data-theme="light"]:not([data-mode]) .dsh .nxs,:root[data-theme="light"]:not([data-mode]) .dsh .dxk,:root[data-theme="light"]:not([data-mode]) .dsh .dhc{background:#FFFFFF;border-color:#D9DCD5;box-shadow:0 0 0 1px rgba(22,30,26,.03),0 1px 3px rgba(22,30,26,.08),0 10px 26px -10px rgba(22,30,26,.20)}:root[data-theme="light"]:not([data-mode]) .dsh .nxver{box-shadow:0 1px 3px rgba(22,30,26,.07),0 10px 26px -12px rgba(22,30,26,.18)}:root[data-theme="light"]:not([data-mode]) .dsh .dseg{background:#FFFFFF;border-color:#E1E3DD}:root[data-theme="light"]:not([data-mode]) .dsh .dq,:root[data-theme="light"]:not([data-mode]) .dsh .dxv,:root[data-theme="light"]:not([data-mode]) .dsh .nxw,:root[data-theme="light"]:not([data-mode]) .dsh .nxok,:root[data-theme="light"]:not([data-mode]) .dsh .nxmore{border-top-color:#ECEDE9}:root[data-theme="light"]:not([data-mode]) .nxsec{border-top-color:#E1E3DD}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-mode]) .dpage{background:#F1F2EE}:root:not([data-theme="dark"]):not([data-mode]) .dsh .dc,:root:not([data-theme="dark"]):not([data-mode]) .dsh .nxs,:root:not([data-theme="dark"]):not([data-mode]) .dsh .dxk,:root:not([data-theme="dark"]):not([data-mode]) .dsh .dhc{background:#FFFFFF;border-color:#D9DCD5;box-shadow:0 0 0 1px rgba(22,30,26,.03),0 1px 3px rgba(22,30,26,.08),0 10px 26px -10px rgba(22,30,26,.20)}:root:not([data-theme="dark"]):not([data-mode]) .dsh .nxver{box-shadow:0 1px 3px rgba(22,30,26,.07),0 10px 26px -12px rgba(22,30,26,.18)}:root:not([data-theme="dark"]):not([data-mode]) .dsh .dseg{background:#FFFFFF;border-color:#E1E3DD}:root:not([data-theme="dark"]):not([data-mode]) .dsh .dq,:root:not([data-theme="dark"]):not([data-mode]) .dsh .dxv,:root:not([data-theme="dark"]):not([data-mode]) .dsh .nxw,:root:not([data-theme="dark"]):not([data-mode]) .dsh .nxok,:root:not([data-theme="dark"]):not([data-mode]) .dsh .nxmore{border-top-color:#ECEDE9}:root:not([data-theme="dark"]):not([data-mode]) .nxsec{border-top-color:#E1E3DD}}
@@ -2956,6 +2974,7 @@ button.dxk{cursor:pointer}
  <label>Instagram post link (optional)<input name="ig" type="url" placeholder="https://www.instagram.com/p/…"></label>
  <label class="fup" hidden>Upload flyer<input name="flyer" id="fflyer" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"><span class="fuph" id="fuph">JPG, PNG or WebP, up to 5 MB.</span></label>
  <label>Flyer image link (optional)<input name="img" type="text" inputmode="url" placeholder="https://… link to a .jpg or .png of the flyer"></label>
+ <div class="fpv" id="fpv" hidden><img id="fpvimg" alt="Flyer preview"><div class="fpvt"><b id="fpvt">Current flyer</b><span id="fpvs"></span></div><button type="button" class="fpvx" data-a="flyrm" aria-label="Remove flyer" title="Remove flyer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><input type="hidden" name="noimg">
  <input type="hidden" name="eid">
  <p class="sm fnote" style="margin:0">Submissions go to the NaijaOuting review queue and appear on the map once approved. If the queue can't be reached, your event is saved on this device as Pending review.</p>
  <div class="act" style="margin:0"><button class="btn p" type="submit" id="fbtn">Send for review</button><button class="btn" type="button" data-a="closem">Cancel</button></div>
@@ -5370,6 +5389,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeou
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="moresh"){e.target.hidden=true;return}
  {const inDD=e.target.closest&&e.target.closest(".cdd");document.querySelectorAll(".cdd.open").forEach(d=>{if(d!==inDD){d.classList.remove("open");const b=d.querySelector(".cddb");if(b)b.setAttribute("aria-expanded","false")}})}const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,v=t.dataset.v,id=t.dataset.id;
  if(t.tagName==="A"&&(a==="go"||a==="open"))e.preventDefault();
+ if(a==="flyrm"){e.preventDefault();flyRemove();return}
  if(a==="kick"){e.preventDefault();kickJob(t.dataset.v,t);return}
  if(a==="asvis"||a==="asadm"){e.preventDefault();try{if(a==="asvis")sessionStorage.setItem("ne_asvis","1");else sessionStorage.removeItem("ne_asvis")}catch(x){}location.reload();return}
  if(a==="sideopen"||a==="sideclose"){sideMenu(a==="sideopen");return}
@@ -5532,8 +5552,9 @@ async function sendItem(col,d){if(!(DB&&UID))return false;d=cleanEv(d);for(const
   if(recent>=lim[0]||old.length>=lim[1]){toast(old.length>=lim[1]?"You have a lot waiting for review already. Please wait until we’ve checked them.":"You’ve sent a few in a short time. Please try again in an hour.");return null}d.iid=Date.now()+"-"+Math.random().toString(36).slice(2,7);await ref.set({items:old.concat([d])});if(col==="submissions"&&window.ACCT)try{ACCT.logSub(d)}catch(x){}return true}catch(x){const m=String(x&&x.message||"");if(/wait a few seconds|Too much at once|lot of messages|Invalid (data|report)/.test(m)){toast(m);return null}return false}}
 $("#form").addEventListener("input",e=>{if(e.target.name==="s"){const en=$("#form [name=e]");en.min=e.target.value;if(en.value&&en.value<e.target.value)en.value=e.target.value}});
 $("#form").addEventListener("submit",async e=>{e.preventDefault();const F=e.target,f=new FormData(F),eid=f.get("eid")||"",btn=$("#fbtn");if(f.get("hp_check")){F.reset();$("#modal").hidden=true;toast("Sent for review.");return}
- const onl=!!f.get("online");const d={name:(f.get("name")||"").trim(),cat:f.get("cat"),s:f.get("s"),e:f.get("e")||f.get("s"),venue:onl?"":(f.get("venue")||"").trim(),city:onl?"Online":f.get("city"),state:"",fee:(f.get("fee")||"").trim()||SEE,about:(f.get("about")||"").trim()||(eid||ADMIN?"":"Submitted by the organiser."),link:/^https:\/\//i.test(f.get("link")||"")?f.get("link"):"",img:safeImg((f.get("img")||"").trim()),time:(f.get("time")||"").trim()};
+ const onl=!!f.get("online");const noimg=f.get("noimg")==="1";const d={name:(f.get("name")||"").trim(),cat:f.get("cat"),s:f.get("s"),e:f.get("e")||f.get("s"),venue:onl?"":(f.get("venue")||"").trim(),city:onl?"Online":f.get("city"),state:"",fee:(f.get("fee")||"").trim()||SEE,about:(f.get("about")||"").trim()||(eid||ADMIN?"":"Submitted by the organiser."),link:/^https:\/\//i.test(f.get("link")||"")?f.get("link"):"",img:safeImg((f.get("img")||"").trim()),time:(f.get("time")||"").trim()};
  if(onl){d.online=1;d.plat=PLATS.includes(f.get("plat"))?f.get("plat"):"Online"}
+ if(noimg&&eid&&!d.img)d.noimg=1;
  {const vx=onl?[]:vxRead();if(vx.length||eid)d.vx=vx}
  {const bad=[...document.querySelectorAll("#ftl .tlu")].find(i=>i.value.trim()&&!(/^https:\/\//i.test(i.value.trim())&&safeUrl(i.value.trim())));if(bad){toast("Check the extra ticket link. It should start with https://");bad.focus();return}
   const tl=tlRead(f.get("link"),f.get("linkl"));if(tl.length){d.link=tl[0][1]}if(tl.length>1||(tl.length&&(f.get("linkl")||"").trim()))d.tl=tl;else if(eid)d.tl=[]}
@@ -5567,7 +5588,8 @@ $("#cform").addEventListener("submit",async e=>{e.preventDefault();const f=new F
  if(ok===null)return;toast(ok?"Thanks. Your correction was sent for review.":"We couldn’t reach the review queue from here. Please tell the organiser directly.");e.target.reset();$("#cm").hidden=true});
 function revN(){try{return PEND.length+CORR.length+MSG.length+(ADMIN?siteDupGroups().length:0)}catch(x){return 0}}
 function revCount(){const b=$("#revbtn"),n=revN();revCount._n=n;try{if(ADMIN){localStorage.setItem("ne_adm","1");const db=$("#dashbtn");if(db)db.hidden=false;if(S.view==="dash"&&!render._dq){render._dq=1;setTimeout(()=>{render._dq=0;if(S.view==="dash")render()},300)}}}catch(x){}document.querySelectorAll(".revn").forEach(x=>{x.textContent=n?(n>99?"99+":n):"";x.hidden=!n});b.hidden=false;b.setAttribute("aria-label","Review queue"+(n?", "+n+" waiting":""));b.title="Review queue";
- b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 5h13L21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5z"/></svg><span class="rl">Review</span>'+(n?'<i class="rb">'+(n>99?"99+":n)+'</i>':"")}
+ b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 5h13L21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5z"/></svg><span class="rl">Review</span>'+(n?'<i class="rb">'+(n>99?"99+":n)+'</i>':"");
+ {const mb=document.querySelector(".mnub");if(mb){let d=mb.querySelector(".mnb");if(ADMIN&&n){if(!d){d=document.createElement("i");d.className="mnb";mb.appendChild(d)}d.textContent=n>99?"99+":n;mb.setAttribute("aria-label","Open menu, "+n+" waiting in Review")}else{if(d)d.remove();mb.setAttribute("aria-label","Open menu")}}}}
 /* Review queue stays your home base: anything opened from it brings you back to it */
 let REVBACK=false,REVEDIT=null;
 function revLeave(){if(!$("#rev").hidden){REVBACK=true;const p=$("#revpill");if(p)p.hidden=false}$("#rev").hidden=true}
@@ -5585,7 +5607,7 @@ function renderRev(){const hid=Object.values(OVR).filter(o=>o.hide);$("#revlist"
    '<div class="rv rvchk"><b>'+esc(c.name)+'</b><span class="sm"><span class="rvtag">Ticket link found'+(c.found?" · "+esc(c.found):"")+'</span> '+esc(c.label||"Tickets")+' page on '+esc(hostOf(c.url))+(c.opened===false?" · this site blocks automated visits, so open it and check before adding":"")+'</span>'+(c.quote?'<blockquote class="rvq">'+esc(c.quote)+'</blockquote>':"")+(safeUrl(c.url)?'<a class="sm rvsrc" href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener">Open the link · '+esc(hostOf(c.url))+'</a>':"")+'<div class="act" style="margin:6px 0 0"><button class="btn p" data-a="lkapply" data-id="'+esc(c.sid)+'">Add this link</button><button class="btn" data-a="dismiss" data-id="'+esc(c.sid)+'">Not right</button></div></div>':
    '<div class="rv'+(c.by==="check"?" rvchk":"")+'"><b>'+esc(c.name)+'</b>'+(c.by==="check"?
    /* found by the daily re-check (scripts/recheck.py): show where and what it read */
-   '<span class="sm"><span class="rvtag">'+(c.applied?'Updated on the site by the daily check':'Found by the daily check')+(c.found?" · "+esc(c.found):"")+'</span> '+esc(c.note.replace(/^Daily check: /,""))+'</span>'+(c.quote?'<blockquote class="rvq">“'+esc(c.quote)+'”</blockquote>':"")+(safeUrl(c.url)?'<a class="sm rvsrc" href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener">Open the page it read · '+esc(hostOf(c.url))+'</a>':""):
+   '<span class="sm"><span class="rvtag">'+(c.applied?'Updated on the site by the daily check':'Found by the daily check')+(c.found?" · "+esc(c.found):"")+'</span> '+esc(String(c.note||"").replace(/^Daily check: /,""))+'</span>'+(c.quote?'<blockquote class="rvq">“'+esc(c.quote)+'”</blockquote>':"")+(safeUrl(c.url)?'<a class="sm rvsrc" href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener">Open the page it read · '+esc(hostOf(c.url))+'</a>':""):
    '<span class="sm">'+esc(c.note)+(c.kind==="status"?" · reported by a visitor, check before applying":"")+'</span><span class="sm">'+esc(c.contact||"No contact given")+'</span>')+'<div class="act" style="margin:6px 0 0">'+(c.applied?'<button class="btn p" data-a="dismiss" data-id="'+esc(c.sid)+'">Looks right</button><button class="btn" data-a="stundo" data-id="'+esc(c.sid)+'">Undo, it’s still on</button>':(c.kind==="status"&&STX[c.st]?'<button class="btn p" data-a="stapply" data-id="'+esc(c.sid)+'">Mark as '+STX[c.st][0].toLowerCase()+'</button>':"")+'<button class="btn" data-a="dismiss" data-id="'+esc(c.sid)+'">'+(c.by==="check"?"Dismiss":"Mark done")+'</button>')+'</div></div>').join(""):'<p class="sm">None waiting.</p>')}
 /* venues found on the web (data/venue-suggestions.json): pre-filled in "Venues to confirm" for an admin to check and save */
 let VSUG=null,VSUGP=null;
@@ -5605,8 +5627,8 @@ const _rrChk=renderRev;renderRev=function(){_rrChk();const lim=add(TODAY,14),old
   '<div class="act" style="margin:6px 0 0"><button class="btn p" data-a="mchk" data-id="'+v.id+'">✓ Mark checked</button><button class="btn" data-a="vopen" data-id="'+v.id+'">Open</button>'+(v.link?'<a class="lnk" target="_blank" rel="noopener" href="'+esc(safeUrl(v.link))+'">Event link ↗</a>':"")+(igOf(v)&&igOf(v)[1]?'<a class="lnk" target="_blank" rel="noopener" href="'+esc(safeUrl(igOf(v)[1]))+'">Instagram ↗</a>':"")+'</div></div>'};
  CHKL=L.map(o=>({id:o.v.id,rep:!!(o.r&&o.r.n)}));const nRep=CHKL.filter(o=>o.rep).length,nAll=CHKL.length;
  const bulk=!nAll?"":CHKB?'<div class="chkall busy"><span class="sm">'+esc(CHKB)+'</span></div>':CHKC?'<div class="chkall ask"><p class="sm" style="margin:0"><b>Mark '+nAll+' event'+(nAll===1?"":"s")+' as checked?</b> '+(nRep?nRep+' of them '+(nRep===1?"has":"have")+' visitor reports, which would be cleared too.':'Everyone will see them as checked today.')+'</p><div class="act" style="margin:8px 0 0"><button class="btn p" data-a="mchkall" data-v="all">Yes, mark all '+nAll+'</button>'+(nRep&&nRep<nAll?'<button class="btn" data-a="mchkall" data-v="clean">Only the '+(nAll-nRep)+' without reports</button>':'')+'<button class="btn g" data-a="mchkno">Cancel</button></div></div>':'<div class="chkall"><button class="btn" data-a="mchkask">✓ Mark all '+nAll+' as checked</button></div>';
- const html='<div class="chkw"><div class="h3" style="margin:12px 0 0">Needs a check'+(L.length?" ("+L.length+")":"")+'</div>'+(L.length?'<p class="sm" style="margin:0 0 8px">Events in the next 14 days that haven’t been checked for two weeks, plus anything visitors reported. Reported events come first; “✓ Mark checked” confirms it for everyone and clears its reports.</p>'+bulk+L.slice(0,40).map(row).join("")+(L.length>40?'<p class="sm">Showing the first 40.</p>':""):'<p class="sm">All caught up. Everything in the next two weeks was checked recently.</p>')+'</div>';
- const ot=$("#revlist .otools");if(ot)ot.insertAdjacentHTML("afterend",html)};
+ const html='<div class="chkw"><div class="h3" style="margin:12px 0 0">Needs a check'+(L.length?" ("+L.length+")":"")+'</div>'+(L.length?'<p class="sm" style="margin:0 0 8px">Events in the next 14 days that haven’t been checked for two weeks, plus anything visitors reported. Reported events come first; “✓ Mark checked” confirms it for everyone and clears its reports.</p>'+bulk+L.slice(0,5).map(row).join("")+(L.length>5?'<details class="chkmore"><summary>Show '+(Math.min(L.length,40)-5)+' more to check</summary>'+L.slice(5,40).map(row).join("")+(L.length>40?'<p class="sm">Showing the first 40.</p>':"")+'</details>':""):'<p class="sm">All caught up. Everything in the next two weeks was checked recently.</p>')+'</div>';
+ /* routine checks come after what is waiting for a decision (submissions, corrections) */$("#revlist").insertAdjacentHTML("beforeend",html)};
 
 /* ---------- usage counter: which sections people open (owner's visits are not counted) ---------- */
 const STV=["events","map","near","cal","saved","trip","tour","explore","news","daily","quiz","about","help","contact","organisers","privacy"];
@@ -5882,7 +5904,7 @@ function openForm(id){const F=$("#form");F.reset();REVEDIT=null;const v=id?all()
  if(v){fe("name").value=v.name;fe("cat").value=v.cat;if(CITY[v.city])fe("city").value=v.city;fe("venue").value=v.venue||"";fe("s").value=v.s;fe("e").value=v.e&&v.e!==v.s?v.e:"";fe("time").value=v.time||"";fe("fee").value=v.fee&&v.fee!==SEE?v.fee:"";fe("about").value=v.about||"";{const T=Array.isArray(v.tl)&&v.tl.length?v.tl:(TICKETS[v.name]&&Array.isArray(TICKETS[v.name].l)&&TICKETS[v.name].l.length?TICKETS[v.name].l:null);fe("link").value=T?T[0][1]:(v.link||"");fe("linkl").value=T?T[0][0]:"";}fe("img").value=v.img||"";fe("ig").value=v.ig&&v.ig[1]||"";fe("online").checked=!!v.online;if(v.online)fe("plat").value=v.plat||"Online"}
  vxFill(v?vxOf(v):[]);tlFill(v?((Array.isArray(v.tl)&&v.tl.length?v.tl:(TICKETS[v.name]&&TICKETS[v.name].l)||[]).slice(1)):[]);onlForm();
  $("#form h2").textContent=v?"Edit event":ADMIN?"Add an event":"Add event";$("#fbtn").textContent=v?"Save changes":ADMIN&&DB?"Publish now":"Send for review";
- $("#form .fnote").hidden=!!(ADMIN&&DB);$("#ffw").hidden=!!v;$("#ffst").textContent=FFDEF;$("#ffthumb").hidden=true;F.querySelectorAll(".af").forEach(x=>x.classList.remove("af"));$("#form .fup").hidden=!ASSETS;revLeave();$("#modal").hidden=false}
+ $("#form .fnote").hidden=!!(ADMIN&&DB);$("#ffw").hidden=!!v;$("#ffst").textContent=FFDEF;$("#ffthumb").hidden=true;F.querySelectorAll(".af").forEach(x=>x.classList.remove("af"));$("#form .fup").hidden=!ASSETS;fe("noimg").value="";fe("img").dataset.orig=v?(v.img||""):"";fpvUpdate();revLeave();$("#modal").hidden=false}
 
 /* ---------- flyer auto-fill: read the flyer with Claude and fill the form ---------- */
 const FFDEF="Upload it and we’ll fill in the details for you. Check them before sending.";
@@ -5955,8 +5977,19 @@ async function spamLeft(col){if(ADMIN||!(DB&&UID))return true;try{const sn=await
 async function blobDel(img){const m=/^\/_blob\/([0-9a-zA-Z_-]+)$/.exec(img||"");if(!m||!ASSETS||typeof ASSETS.delete!=="function")return;try{await ASSETS.delete(m[1])}catch(x){}}
 document.addEventListener("change",async e=>{if(!e.target||e.target.id!=="fflyer")return;const f=e.target.files&&e.target.files[0];if(!f){fuphSet("");return}
  const bad=await flyCheck(f);if(bad){e.target.value="";fuphSet(bad,true);toast(bad)}else fuphSet("Looks good: "+(f.size/1048576).toFixed(1)+" MB.")});
+/* flyer preview in the event form, with a remove button */
+let FPVURL="";
+function fpvUpdate(){const box=$("#fpv");if(!box)return;const fi=$("#fflyer"),file=fi&&fi.files&&fi.files[0],link=safeImg((fe("img").value||"").trim()),img=$("#fpvimg");
+ if(FPVURL){try{URL.revokeObjectURL(FPVURL)}catch(x){}FPVURL=""}
+ if(file){try{FPVURL=URL.createObjectURL(file)}catch(x){}img.src=FPVURL;$("#fpvt").textContent="New flyer";$("#fpvs").textContent=(file.name||"Picture")+" · "+(file.size/1048576).toFixed(1)+" MB";box.hidden=!FPVURL;return}
+ if(link){img.src=link;{const cur=fe("eid").value&&(fe("img").dataset.orig||"")===(fe("img").value||"").trim();$("#fpvt").textContent=cur?"Current flyer":"Flyer from the link";$("#fpvs").textContent=cur?"Shown on the event page":"Shows once you save";}box.hidden=false;return}
+ img.removeAttribute("src");box.hidden=true}
+function flyRemove(){const fi=$("#fflyer");if(fi&&fi.files&&fi.files[0]){fi.value="";fuphSet("");fpvUpdate();return}
+ fe("img").value="";if(fe("eid").value){fe("noimg").value="1";toast("Flyer removed. Press Save changes to apply.")}fpvUpdate()}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="fflyer")setTimeout(fpvUpdate,0)});
+document.addEventListener("input",e=>{if(e.target&&e.target.name==="img"&&e.target.form&&e.target.form.id==="form"){if(e.target.value.trim())fe("noimg").value="";fpvUpdate()}});
 function origName(id){const b=BASE.find(x=>x.id===id);return b?b.name:""}
-async function saveEdit(id,d){const v=all().find(x=>x.id===id);if(!v||!DB)throw new Error("none");if(!d.img&&v.img)d.img=v.img;if(!d.ig&&v.ig)d.ig=v.ig;
+async function saveEdit(id,d){const v=all().find(x=>x.id===id);if(!v||!DB)throw new Error("none");const rmImg=!!d.noimg;delete d.noimg;if(!d.img&&v.img&&!rmImg)d.img=v.img;if(!d.ig&&v.ig)d.ig=v.ig;
  if(id[0]==="r")await DB.doc("events/"+id.slice(1)).update(d);
  else{const n=origName(id);await DB.doc("overrides/o"+hsh(n)).set({name:n,patch:d})}}
 async function saveVenue(id,venue){const v=all().find(x=>x.id===id);venue=String(venue||"").trim();if(!v||!DB)return false;if(!venue){toast("Type the venue first.");return false}
@@ -6835,6 +6868,21 @@ deepLink();render();bkInit();tkPause(!!SET.rm);tkShow(true);tkArm();
  document.addEventListener("touchend",()=>{if(y0===null)return;if(d>TH&&ind){ind.classList.remove("go");ind.classList.add("spin");ind.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>';location.reload()}else hide()},{passive:true});
 })();
 
+
+/* Review order: what needs a decision first (submissions, corrections, messages), then scam reports with
+   anything in them, then tidy-up lists (venues to confirm, routine checks), then empty-state notes and stats. */
+const _rrOrder=renderRev;renderRev=function(){_rrOrder();try{
+ const L=$("#revlist");if(!L)return;const kids=[...L.children],ot=L.querySelector(".otools");
+ const hTxt=e=>e&&e.classList&&e.classList.contains("h3")?e.textContent.trim():"";
+ const iS=kids.findIndex(e=>/^Event submissions/.test(hTxt(e)));if(iS<0||!ot)return;
+ let iE=kids.findIndex((e,i)=>i>iS&&(e.classList.contains("chkw")||/^What people use|^Removed events|^Venues to confirm/.test(hTxt(e))));if(iE<0)iE=kids.length;
+ const block=kids.slice(iS,iE),frag=document.createDocumentFragment();block.forEach(e=>frag.appendChild(e));ot.after(frag);
+ const sw=L.querySelector(".scamwrap"),dw=L.querySelector(".dupw"),chk=L.querySelector(".chkw"),stats=kids.find(e=>/^What people use/.test(hTxt(e)));
+ const anchor=chk||stats||null;
+ if(sw&&!sw.querySelector(".scamrow"))L.insertBefore(sw,anchor?anchor.nextSibling&&anchor===chk?chk.nextSibling:anchor:null);
+ else if(sw)block[block.length-1].after(sw);
+ if(dw&&!dw.querySelector(".rv,.dupg,button"))L.insertBefore(dw,stats||null);
+}catch(x){}};
 </script>
 <script src="/js/account.js"></script>
 </body>
