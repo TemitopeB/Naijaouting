@@ -2807,6 +2807,56 @@ html.app .mnub{position:relative}
 .fpvx{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:999px;background:var(--pn);color:#C0362C;box-shadow:inset 0 0 0 1px var(--ln);cursor:pointer}
 .fpvx:hover{background:#FDECEA}
 .fpvx:focus-visible{outline:2px solid #C0362C;outline-offset:2px}
+/* ===== phone type scale v1: calmer text sizes. Reading text 14px, secondary 13px, small 12px; titles step down
+   in proportion. Form fields stay at 16px so iPhones don't zoom in when you tap them. ===== */
+html.app header .sbtn .sbt{font-size:13.5px!important}
+html.app header .curb b{font-size:14px!important}
+html.app .ehl h1,html.app .ehl h1 *,html.app .ehl .hc{font-size:15px!important}
+html.app .ufb .ufl{font-size:12.5px!important}
+html.app .uch .chip{font-size:12px!important}
+/* event cards */
+html.app #evgrid .tcx a.nm{font-size:15px!important;line-height:1.28!important;letter-spacing:-.01em!important}
+html.app #evgrid .tdl,html.app #evgrid .tdl .tnum,html.app #evgrid .tdl b,html.app #evgrid .tdl i{font-size:12.5px!important}
+html.app #evgrid .vn,html.app #evgrid .vn span{font-size:12px!important}
+html.app #evgrid .tec{font-size:11px!important}
+html.app #evgrid .tfd b{font-size:12px!important}
+/* event details */
+html.app .dxh h2{font-size:19px!important;line-height:1.22!important}
+html.app .stamp2 b,html.app .stamp2 em{font-size:22px!important}
+html.app .dxs b,html.app .dxs b.tnum{font-size:13.5px!important}
+html.app .dxs span{font-size:12.5px!important}
+html.app .dxab{font-size:13.5px!important;line-height:1.6!important}
+html.app .dxnote{font-size:12.5px!important;line-height:1.5!important}
+html.app .scamw b{font-size:13.5px!important}
+html.app .dbar .btn{font-size:14px!important}
+html.app .btot b{font-size:15px!important}
+html.app .nbt b,html.app .kv span,html.app .chk span{font-size:12.5px!important}
+html.app .stqh b{font-size:13.5px!important}
+html.app .sells .sell{font-size:12.5px!important}
+html.app .eb .btn,html.app .dxr .dxl,html.app .dxsub .dxp{font-size:13px!important}
+html.app .entry p,html.app .entry .sm{font-size:12.5px!important}
+html.app .cdown{font-size:12.5px!important}
+/* dashboard */
+html.app .dpage h1.h{font-size:19px!important}
+html.app .dpage .nxvt b{font-size:16px!important;line-height:1.3!important}
+html.app .dpage .dhd h3,html.app .dpage .nxsec span,html.app .dpage .nxsph b{font-size:15px!important}
+html.app .dpage .nxs b{font-size:17px!important}
+html.app .dpage .nxgbt b{font-size:20px!important}
+html.app .dpage .dvn{font-size:15px!important}
+html.app .dpage .dqt b{font-size:13.5px!important}
+html.app .dpage p{font-size:13.5px!important}
+/* keep form fields at 16px (stops iPhone zooming in) */
+html.app input:not([type=checkbox]):not([type=radio]):not([type=range]),html.app select,html.app textarea{font-size:16px!important}
+/* phone type scale v1, other pages */
+html.app #view h1,html.app #view .ph h1,html.app #view h1.hdf{font-size:19px!important;line-height:1.2!important}
+html.app #view .dt b{font-size:14.5px!important}
+html.app .fart .h{font-size:17px!important;line-height:1.3!important}
+html.app .arrs h2{font-size:16px!important}
+html.app .card>b.tnum{font-size:17px!important}
+html.app .bd span.nm,html.app .card>span.h{font-size:13.5px!important}
+html.app .arrfoot,html.app .empty p{font-size:14px!important}
+html.app .arrfoot b,html.app .stoph b,html.app .empty b{font-size:14.5px!important}
+html.app summary{font-size:13.5px!important}
 /* search open: give the field and Cancel the whole row */
 html.app.sopen .mnub{display:none}
 </style>
