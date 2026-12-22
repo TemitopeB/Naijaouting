@@ -2857,6 +2857,18 @@ html.app .bd span.nm,html.app .card>span.h{font-size:13.5px!important}
 html.app .arrfoot,html.app .empty p{font-size:14px!important}
 html.app .arrfoot b,html.app .stoph b,html.app .empty b{font-size:14.5px!important}
 html.app summary{font-size:13.5px!important}
+/* ===== containers v1: every card-like box gets the same soft lift in Light mode, and long lists sit in a card ===== */
+html:not([data-theme="dark"]) :is(.arrs,.arrfoot,.cal,.alert,.empty,.stopc,.tz-tfl,.faq,.card){box-shadow:var(--sh0);border-color:rgba(24,28,26,.07)}
+html:not([data-theme="dark"]) :is(a.card,a.alert,.alert[data-a],.arrs[data-a]):hover{box-shadow:var(--shs)}
+:is(a.card,a.alert,.alert[data-a]){transition:box-shadow .2s,transform .2s}
+/* Help: the questions sit in one card instead of a full-width list */
+.faq{border-top:0!important;background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:4px 22px;max-width:860px!important;box-sizing:border-box}
+.faq details:last-child{border-bottom:0}
+.faq summary{padding:16px 2px}
+.faq details[open] summary{color:var(--ac)}
+/* Trip planner: same reading width as the other pages on a computer */
+html:not(.app) .page .stopc,html:not(.app) .page .stopc~.empty{max-width:880px}
+@media (max-width:600px){.faq{padding:2px 16px;border-radius:18px}.faq summary{padding:14px 0}}
 /* search open: give the field and Cancel the whole row */
 html.app.sopen .mnub{display:none}
 </style>
