@@ -48,7 +48,12 @@ AHEAD_DAYS = 60
 TICKET_HOSTS = re.compile(
     r"(^|\.)(tix\.africa|tixafrica\.com|eventbrite\.[a-z.]+|nairabox\.com|afrotix\.com|ticketmaster\.[a-z.]+|"
     r"paystack\.(com|shop)|flutterwave\.com|selar\.(co|com)|lu\.ma|luma\.com|tickettailor\.com|"
-    r"universe\.com|dice\.fm|ra\.co|fixr\.co|konfhub\.com|zoom\.us|airmeet\.com|forms\.gle)$", re.I)
+    r"universe\.com|dice\.fm|ra\.co|fixr\.co|konfhub\.com|zoom\.us|airmeet\.com|forms\.gle|"
+    # Nigerian ticket sellers seen on events already on the site
+    r"shows\.ng|dot360\.co|igbadun\.com\.ng|egotickets\.com|apitix\.com|anniesticketplug\.com|eventsbag\.com|"
+    r"jetronticket\.com|cene\.xyz|cene\.ng|terrakulture\.com|deeboapp\.com|bookwaje\.com|nestuge\.com|gohello\.city|"
+    r"thisisvenuo\.com|spektrum\.live|tellerafricatickets\.com|tikkets\.io|mymetickets\.com|eventhive\.ng|"
+    r"ticketmaster\.ng|quickteller\.com|flutterwave\.store|paystack\.shop)$", re.I)
 # Never official for our purposes: news, blogs, listing/aggregator sites, search and social pages.
 NOT_OFFICIAL = re.compile(
     r"(^|\.)(allevents\.in|10times\.com|eventbrite\.com/d/|happeningnext\.com|evvnt\.com|everfest\.com|"
@@ -134,7 +139,11 @@ def open_page(u):
         return u, "", ""
 
 
-def ask_link(e):
+SELLER_NAMES = ("tix.africa, Eventbrite, Nairabox, Afrotix, Shows.ng, Cene, Dot360 tix, Igbadun, EgoTickets, Apitix, "
+                "Terra Kulture tickets, Teller Africa, Tikkets, MyMe Tickets, Selar, Paystack or Flutterwave store pages, Luma")
+
+
+def ask_link(e, style="plain"):
     where = ", ".join(x for x in [e.get("ve"), e.get("ci")] if x) or ("online" if e.get("on") else "Nigeria")
     prompt = (
         "Find the official web page where people can buy tickets for, or register for, this event in Nigeria.\n"
@@ -147,6 +156,13 @@ def ask_link(e):
           "actually found. If you aren't sure it is this exact event (same name, same date), answer found false.\n"
           'Answer ONLY with JSON: {"found": true|false, "url": "", "kind": "tickets|register|event page", '
           '"seller": "site or organiser name", "why": "one short sentence: where it is and how you know it is this event"}')
+    if style == "sellers":
+        prompt += ("\nSearch the Nigerian ticket sites one by one for this event name (" + SELLER_NAMES + "), "
+                   "and also search the event name together with words like tickets, RSVP and register.")
+    elif style == "organiser":
+        prompt += ("\nFirst work out who organises or hosts this event (the promoter, brand or venue), then look on THEIR "
+                   "own website, and for the ticket link they themselves give (for example on their site's events page). "
+                   "Follow it to the actual ticket or registration page for this event.")
     text, sources = gemini.ask(prompt, search=True, temperature=0.1)
     m = re.search(r"\{.*\}", text or "", re.S)
     if not m:
@@ -176,11 +192,39 @@ def verify(e, url):
     return False, final, "page couldn't be opened", False
 
 
+def find_link(e, deep):
+    """Try up to three searches (deep mode) and Google's own source pages; return (hit, notes).
+    hit = (final_url, label, opened, quote) or None."""
+    notes, seen = [], set()
+    for style in (("plain", "sellers", "organiser") if deep else ("plain",)):
+        r, sources = ask_link(e, style)
+        cands = []
+        if r and r.get("found") and str(r.get("url", "")).startswith("http"):
+            cands.append((resolve(str(r["url"]).strip().split()[0].rstrip(").,;")), r))
+        if deep:  # the pages Google itself used for the answer, if any is an official seller or organiser page
+            for x in (sources or [])[:6]:
+                u = resolve(x.get("uri", ""))
+                if u.startswith("https://") and official(u):
+                    cands.append((u, r or {}))
+        for u, rr in cands[:4]:
+            if u in seen:
+                continue
+            seen.add(u)
+            ok, final, why, opened = verify(e, u)
+            if ok:
+                label = "Register" if (rr.get("kind") or "").startswith("reg") else "Tickets" if official(final) == "seller" else "Event page"
+                return (final, label, opened, str(rr.get("why") or "")[:240]), notes
+            notes.append(f"{host(u)} ({why})")
+    return None, notes
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=int(os.environ.get("LINKFIND_MAX", "40")))
     ap.add_argument("--only")
+    ap.add_argument("--deep", action="store_true", default=os.environ.get("LINKFIND_DEEP") == "1",
+                    help="retry every event (ignore the 14-day memory), look 4 months ahead, and try three kinds of search")
     a = ap.parse_args()
     url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_KEY")
     if not url or not key or not os.environ.get("GEMINI_API_KEY"):
@@ -188,8 +232,10 @@ def main():
     db = DB(url, key)
     state = db.get(*STATE) or {}
     tried = {k: v for k, v in (state.get("tried") or {}).items() if v >= (TODAY - dt.timedelta(days=RETRY_DAYS)).isoformat()}
+    memory = {} if a.deep else tried
     waiting_link = {i.get("name") for i in ((db.get("corrections", CORR_DOC) or {}).get("items") or [])}
-    soon = (TODAY + dt.timedelta(days=AHEAD_DAYS)).isoformat()
+    ahead = 120 if a.deep else AHEAD_DAYS
+    soon = (TODAY + dt.timedelta(days=ahead)).isoformat()
 
     # 1. events on the site with no ticket / official link (only social links, or none)
     todo = []
@@ -201,7 +247,7 @@ def main():
         if e.get("t") in ("free", "invite") and not re.search(r"regist|rsvp", e.get("f") or "", re.I):
             continue  # free walk-in or invitation only: there is no ticket page to find
         k = "s:" + hashlib.md5((e["n"] + e["s"]).encode()).hexdigest()[:10]
-        if k in tried or e["n"] in waiting_link:
+        if k in memory or e["n"] in waiting_link:
             continue
         if a.only and a.only.lower() not in e["n"].lower():
             continue
@@ -214,31 +260,27 @@ def main():
         e = {"n": it.get("name", ""), "s": it.get("s", ""), "e": it.get("e") or it.get("s", ""), "ve": it.get("venue", ""),
              "ci": it.get("city", ""), "on": bool(it.get("online")), "f": it.get("fee", "")}
         k = "w:" + hashlib.md5((e["n"] + e["s"]).encode()).hexdigest()[:10]
-        if not e["n"] or k in tried or (a.only and a.only.lower() not in e["n"].lower()):
+        if not e["n"] or k in memory or (a.only and a.only.lower() not in e["n"].lower()):
             continue
         todo.append(("sweep", e, k))
     todo.sort(key=lambda x: x[1]["s"])
     todo = todo[:a.limit]
-    log(f"looking for ticket links for {len(todo)} events (next {AHEAD_DAYS} days)")
+    log(f"looking for ticket links for {len(todo)} events (next {ahead} days{', deep search' if a.deep else ''})")
 
     found, sweep_found, notes = [], {}, []
     for where, e, k in todo:
         tried[k] = TODAY.isoformat()
         try:
-            r, _ = ask_link(e)
+            hit, why_not = find_link(e, a.deep)
         except gemini.GeminiError as ex:
             log(f"  Gemini unavailable ({str(ex)[:120]}); stopping")
             break
-        if not r or not r.get("found") or not str(r.get("url", "")).startswith("http"):
-            log(f"  -      {e['n']}: none found")
+        if not hit:
+            log(f"  -      {e['n']}: none found" + (f" (rejected: {'; '.join(why_not)[:200]})" if why_not else ""))
+            notes += [f"{e['n']}: rejected {w}" for w in why_not]
             continue
-        u = resolve(str(r["url"]).strip().split()[0].rstrip(").,;"))
-        ok, final, why, opened = verify(e, u)
-        if not ok:
-            log(f"  x      {e['n']}: {u} ({why})")
-            notes.append(f"{e['n']}: rejected {host(u)} ({why})")
-            continue
-        label = "Register" if (r.get("kind") or "").startswith("reg") else "Tickets" if official(final) == "seller" else "Event page"
+        final, label, opened, quote = hit
+        r = {"why": quote}
         log(f"  FOUND  {e['n']}: {final}" + ("" if opened else " (site blocks automated visits: admin should open it)"))
         if where == "sweep":
             sweep_found[(e["n"], e["s"])] = (final, label, opened)
