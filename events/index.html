@@ -2793,20 +2793,26 @@ html:not(.app) #side .nav:focus-visible,html:not(.app) #side .dutl>*:focus-visib
 /* menu icons v1: one green for every icon, soft chip normally, solid chip for the page you're on */
 .sqt .sqi,.sqr.on .sqi{color:var(--aci)}
 .sqt{background:color-mix(in srgb,var(--h) 6%,var(--pn))}
-.sqt .sqi{width:36px;height:36px;border-radius:11px}.sqt .sqi svg{width:22px;height:22px}
-.sqr .sqi{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--h) 12%,var(--pn))}.sqr .sqi svg{width:21px;height:21px}
-.sqf svg,.sqadm .sqf svg,.sqadm>a:not(.sqf) svg{width:20px;height:20px;color:var(--ac)}
+.sqt .sqi{width:30px;height:30px;border-radius:9px}.sqt .sqi svg{width:18px;height:18px}
+.sqlist{gap:8px}.sqr{gap:14px;padding:0 12px}
+.sqr .sqi{width:27px;height:27px;border-radius:8px;background:color-mix(in srgb,var(--h) 12%,var(--pn))}.sqr .sqi svg{width:17px;height:17px}
+.sqf{gap:10px;padding:0 12px}
+.sqf svg,.sqadm .sqf svg,.sqadm>a:not(.sqf) svg{width:17px;height:17px;color:var(--ac)}
 .sqadm .sqf,.sqadm>a:not(.sqf){background:var(--pn2);box-shadow:none}
 .sqadm .sqf:active{background:var(--pn3,var(--ln))}
-html:not(.app) #side .nav svg{width:32px;height:32px;padding:6px;border-radius:10px}
+/* spacing v2: small icon boxes with clear air between the rows and before the words */
+html:not(.app) #side .sbn{gap:6px}
+html:not(.app) #side .nav{height:38px;gap:14px;padding:0 10px 0 8px}
+html:not(.app) #side .nav.on{margin:0;padding:0 10px 0 8px}
+html:not(.app) #side .nav svg{width:25px;height:25px;padding:4.5px;border-radius:8px}
 html:not(.app) #side .nav.on svg,html[data-theme="dark"]:not(.app) #side .nav.on svg{color:var(--aci)}
 html:not(.app) #side .nav.on .cnt{color:var(--aci)}
-html:not(.app) #side .dutl>* svg,html:not(.app) #side .dadm>a svg,html[data-theme="dark"]:not(.app) #side .dadm>a svg{width:18px;height:18px;color:var(--ac)}
+html:not(.app) #side .dutl>* svg,html:not(.app) #side .dadm>a svg,html[data-theme="dark"]:not(.app) #side .dadm>a svg{width:16px;height:16px;color:var(--ac)}
 html:not(.app) #side .dutl>*{gap:6px;padding:0 7px}
 html:not(.app) #side .dsign svg{width:17px;height:17px;color:var(--ac)}
 html:not(.app) #side .dadm{background:var(--pn2);box-shadow:none}
 html:not(.app) #side .dadm>a:hover{background:color-mix(in srgb,var(--ac) 9%,var(--pn2))}
-@media (max-height:820px){html:not(.app) #side .nav svg{width:28px;height:28px;padding:5px}}
+@media (max-height:820px){html:not(.app) #side .sbn{gap:3px}html:not(.app) #side .grp.gmore{margin-top:10px}html:not(.app) #side .nav{height:34px}html:not(.app) #side .nav svg{width:24px;height:24px;padding:4px}}
 /* phone top bar for the admin: Account, Dashboard and Review live in the ☰ menu (its badge shows the Review count) */
 html.app header #acctbtn,html.app header #dashbtn,html.app header #revbtn{display:none!important}
 html.app .mnub{position:relative}
