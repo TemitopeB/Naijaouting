@@ -62,6 +62,8 @@ NOT_OFFICIAL = re.compile(
     r"wikipedia\.org|medium\.com|blogspot\.com|wordpress\.com|tripadvisor\.[a-z.]+|nairaland\.com|"
     r"vertexaisearch\.cloud\.google\.com|google\.[a-z.]+|bing\.com|yahoo\.com|linkedin\.com|threads\.net)$", re.I)
 GENERIC_PATH = re.compile(r"^/?(|index\.html?|home|events/?|search.*|discover.*|d/.*|explore.*|category/.*)$", re.I)
+# listing, search and category pages on ticket sites list many events: never "the" ticket page
+LISTING_PATH = re.compile(r"^/(d|search|discover|explore|category|categories|browse|cities|city|tag|tags|o|organizer|organiser)(/|$)", re.I)
 STOP = set("the a an of and in at on for with to by live concert show party festival edition night lagos abuja "
            "nigeria 2026 2027 experience presents tour".split())
 
@@ -173,23 +175,78 @@ def ask_link(e, style="plain"):
         return None, sources
 
 
+_BROWSER = []
+
+
+def _close_browser():
+    try:
+        if _BROWSER:
+            _BROWSER[1].close()
+            _BROWSER[0].stop()
+    except Exception:
+        pass
+
+
+import atexit  # noqa: E402
+atexit.register(_close_browser)
+
+
+def render_text(u):
+    """Some ticket pages (Cene, Eventbrite and others) build their text with scripts after loading.
+    Open those in a headless browser and read what a person would see. Only for pages robots.txt allows."""
+    try:
+        if not allowed(u):
+            return ""
+        from playwright.sync_api import sync_playwright
+        if not _BROWSER:
+            pw = sync_playwright().start()
+            _BROWSER.extend([pw, pw.chromium.launch()])
+        pg = _BROWSER[1].new_page(user_agent=UA)
+        try:
+            pg.goto(u, timeout=30000, wait_until="domcontentloaded")
+            pg.wait_for_timeout(3500)
+            return (pg.evaluate("()=>document.body?document.body.innerText:''") or "")[:60000]
+        finally:
+            pg.close()
+    except Exception:
+        return ""
+
+
+def slug_words(u):
+    p = urllib.parse.urlparse(u).path
+    return re.sub(r"[-_/]+", " ", re.sub(r"\b(tickets?|e|event|events|\d{6,})\b", " ", p, flags=re.I))
+
+
 def verify(e, url):
     """Return (ok, final_url, why_not, opened)."""
     kind = official(url)
     if not kind:
         return False, url, "not an official seller or organiser site", False
+    if kind == "seller" and LISTING_PATH.search(urllib.parse.urlparse(url).path):
+        return False, url, "a listing or search page, not this event's own page", False
     final, text, code = open_page(url)
     if final != url and not official(final):
         return False, final, "redirects to a page that isn't official", False
     path = urllib.parse.urlparse(final).path
+    if kind == "seller" and (LISTING_PATH.search(path) or GENERIC_PATH.match(path)):
+        return False, final, "a listing or search page, not this event's own page", False
+    ok = lambda nm, dm: nm >= 0.75 and (dm or nm == 1.0) or nm >= 0.6 and dm
     if code == 200:
         nm, dm = name_match(e["n"], text), date_match(e["s"], text)
-        if nm >= 0.75 and (dm or nm == 1.0) or nm >= 0.6 and dm:
+        if ok(nm, dm):
             return True, final, "", True
+        rt = render_text(final)  # the page may fill in its text with scripts
+        if rt:
+            nm2, dm2 = name_match(e["n"], rt), date_match(e["s"], rt)
+            if ok(nm2, dm2):
+                return True, final, "", True
+            nm, dm = max(nm, nm2), dm or dm2
         return False, final, f"page doesn't clearly show this event (name {int(nm * 100)}%, date {'yes' if dm else 'no'})", True
-    if code == "blocked" and kind == "seller" and not GENERIC_PATH.match(path) and len(path) > 3:
+    # a ticket seller that won't let us read the page: accept only an event-specific address whose own
+    # wording names this event (e.g. eventbrite.com/e/abe-all-black-everything-...-tickets-123)
+    if kind == "seller" and not GENERIC_PATH.match(path) and len(path) > 3 and name_match(e["n"], slug_words(final)) >= 0.6:
         return True, final, "", False
-    return False, final, "page couldn't be opened", False
+    return False, final, "page couldn't be opened" if code != "blocked" else "site doesn't allow automated visits", False
 
 
 def find_link(e, deep):
