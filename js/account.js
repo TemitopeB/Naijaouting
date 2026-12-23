@@ -199,7 +199,7 @@
   }
   A.sideLink = function () {
     if (!live() && !A.user) return "";
-    return '<a href="#" data-a="acct">' + ic(I.user) + (A.user ? "Your account" : "Sign in") + '</a>';
+    return '<a href="#" data-a="acct">' + ic(typeof MI !== "undefined" ? MI.user : I.user) + (A.user ? "Your account" : "Sign in") + '</a>';
   };
   A.moreTile = function () {
     if (!live() && !A.user) return "";
