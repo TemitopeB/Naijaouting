@@ -7,20 +7,22 @@
  * - The database (Supabase) and other websites are never cached here.
  * Change VERSION to make every phone refresh its saved copy.
  */
-const VERSION = "v154";
+const VERSION = "v155";
 // Pictures keep the same saved copy across updates (their file names change when the picture changes),
 // so a new version of the site doesn't make every phone download all the pictures again.
 const SHELL = `shell-${VERSION}`, MEDIA = "media-keep-1";
 const COVERS = ["agriculture","arts-culture","books-literature","business","careers-education","charity-volunteering","civic","comedy",
   "expos-trade-fairs","faith","fashion","festivals-carnivals","film-theatre","food-drink","gaming-esports","health-fitness","kids-family",
   "markets-pop-ups","music","nightlife-parties","sports","tech","workshops-classes"].map(n => `/covers/${n}.webp?v=3`);
-const START = ["/", "/events/", "/js/supabase.js", "/js/config.js", "/js/shim.js", "/js/account.js", "/js/pwa.js",
+const START = ["/", "/events/", "/js/supabase.js", "/js/config.js", "/js/shim.js", "/js/account.js", "/js/pwa.js", "/js/places.js", "/js/quiz.js",
   "/data/landing.json", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(START)).catch(() => {}).then(() => self.skipWaiting()));
   // save the category pictures in the background so cards never show blank on a weak connection
-  caches.open(MEDIA).then(c => Promise.all(COVERS.map(u => c.match(u).then(hit => hit || c.add(u).catch(() => {}))))).catch(() => {});
+  // (one at a time, so they don't slow down the page itself; not at all when the phone is saving data)
+  if (!(self.navigator.connection && self.navigator.connection.saveData))
+    caches.open(MEDIA).then(c => COVERS.reduce((p, u) => p.then(() => c.match(u)).then(hit => hit || c.add(u).catch(() => {})), Promise.resolve())).catch(() => {});
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => ![SHELL, MEDIA, "no-data"].includes(k)).map(k => caches.delete(k))))

@@ -1,0 +1,24 @@
+{
+ "checked_by": "Claude",
+ "checked_on": "2026-12-23",
+ "events": {
+  "ylkhzyanjx06r57fez9o": {
+   "set": {
+    "hide": 1
+   },
+   "why": "hidden: same party as All White Rave Experience: White Santa (24 Dec, The Sterling Residence, same organiser), which has the time and price"
+  },
+  "zsuprh8ve1zav0dpeofy": {
+   "set": {
+    "state": "Cross River"
+   },
+   "why": "state added"
+  }
+ },
+ "builtin": {
+  "Calabar Street Party and Colour Run": {
+   "hide": true,
+   "why": "same event as Calabar Carnival: Street Party and Colour Runs (30 Dec), which has the venues"
+  }
+ }
+}

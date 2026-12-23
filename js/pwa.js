@@ -9,14 +9,15 @@
   "use strict";
   if ("serviceWorker" in navigator) {
     var hadController = !!navigator.serviceWorker.controller;
-    addEventListener("load", function () {
+    /* first visit: wait a few seconds, so saving files for later doesn't compete with loading the events */
+    addEventListener("load", function () { setTimeout(function () {
       navigator.serviceWorker.register("/sw.js").then(function (reg) {
         /* look for a new version when the tab comes back into view, and every 30 minutes */
         function check() { try { reg.update(); } catch (x) {} }
         document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
         setInterval(check, 30 * 60 * 1000);
       }).catch(function () {});
-    });
+    }, hadController ? 0 : 6000); });
     /* a new version has taken over (or the page opened from a saved copy that has since changed):
        offer a refresh, or refresh quietly if the tab is in the background */
     navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.t === "page-updated") updated(); });
