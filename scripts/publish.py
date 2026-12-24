@@ -729,7 +729,7 @@ def main():
     print(f"weekend {w['label']}: {len(w['cities'])} cities, {sum(c['n'] for c in w['cities'])} events")
 
     # 4. sitemap
-    urls = [f"{SITE}/", f"{SITE}/events/", f"{SITE}/weekend/"] + [f"{SITE}/weekend/{c['slug']}/" for c in w["cities"]] + \
+    urls = [f"{SITE}/", f"{SITE}/events/", f"{SITE}/weekend/", f"{SITE}/privacy/"] + [f"{SITE}/weekend/{c['slug']}/" for c in w["cities"]] + \
            [f"{SITE}/e/{e['k']}/" for e in events if e["e"] >= today.isoformat()]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
