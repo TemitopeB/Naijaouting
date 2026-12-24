@@ -30,7 +30,14 @@
   };
   var lastV = 0, pushT = null, applying = false;
   // accounts are shown to everyone once NO_CONFIG.accounts is true; before that, only to admins (for testing)
-  function live() { return C.accounts === true || (typeof ADMIN !== "undefined" && ADMIN); }
+  // a private window can also test it with /events/?tryaccount=1 (until the tab is closed)
+  try { if (/[?&]tryaccount=1/.test(location.search)) { sessionStorage.setItem("ne_tryacct", "1"); } } catch (x) {}
+  function trying() { try { return sessionStorage.getItem("ne_tryacct") === "1"; } catch (x) { return false; } }
+  function live() { return C.accounts === true || trying() || (typeof ADMIN !== "undefined" && ADMIN); }
+  // email codes and reminder emails need an email service (README, "Visitor accounts"); Google sign-in doesn't
+  var EM = C.emailCodes === true;
+  // Google refuses to sign people in inside the browsers built into Instagram, Facebook and similar apps
+  var INAPP = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|; wv\)/i.test(navigator.userAgent || "");
 
   /* ---------- small helpers ---------- */
   function ls(k, v) {
@@ -91,7 +98,8 @@
     "#acnudge .grow{flex:1;font-size:14px;line-height:1.35}#acnudge .btn{flex:none}",
     "#acnudge .x{background:transparent;border:0;color:inherit;opacity:.7;font-size:18px;cursor:pointer;padding:4px 6px}",
     "html.app #acnudge{bottom:calc(76px + env(safe-area-inset-bottom))}",
-    "#acm .box{max-width:440px}"
+    "#acm .box{max-width:440px}",
+    ".actabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);width:max-content;max-width:100%;margin:0!important}.actabs button{height:38px;padding:0 18px;border:0;border-radius:10px;background:none;color:var(--mu);font:600 14px var(--fb,inherit);cursor:pointer}.actabs button.on{background:var(--pn);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}"
   ].join("\n");
   document.head.appendChild(css);
 
@@ -99,7 +107,7 @@
   function loadProviders() {
     return fetch(C.supabaseUrl + "/auth/v1/settings", { headers: { apikey: C.supabaseAnonKey } })
       .then(function (r) { return r.json(); })
-      .then(function (j) { var x = (j && j.external) || {}; A.prov = { google: !!x.google, email: !!x.email }; })
+      .then(function (j) { var x = (j && j.external) || {}; A.prov = { google: !!x.google, email: EM && !!x.email }; })
       .catch(function () { A.prov = { google: false, email: false }; });
   }
 
@@ -108,7 +116,7 @@
     if (!A.prov) return '<p class="sm">Loading…</p>';
     if (!A.prov.google && !A.prov.email) {
       return '<p class="sm">Sign-in is almost ready. Please check back soon.</p>' +
-        (ADMIN ? '<p class="acerr">Admin note: switch on Google or Email sign-in in Supabase (see README, “Visitor accounts”).</p>' : "");
+        (ADMIN ? '<p class="acerr">Admin note: switch on Google sign-in in Supabase (see README, “Visitor accounts”).</p>' : "");
     }
     var h = "";
     if (A.step === "code") {
@@ -116,21 +124,22 @@
         '<form class="acf" data-acform="code"><input class="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" aria-label="6-digit code" required><button class="btn p"' + (A.busy ? " disabled" : "") + '>' + (A.busy ? "Checking…" : "Sign in") + '</button></form>' +
         '<p class="sm" style="margin:10px 0 0"><a href="#" data-a="acctagain">Use a different email</a> · <a href="#" data-a="acctresend">Send a new code</a></p>';
     } else {
-      if (A.prov.google) h += '<button class="acgo" type="button" data-a="acctgoogle"' + (A.busy ? " disabled" : "") + '>' + GLOGO + 'Continue with Google</button>';
+      if (A.prov.google && INAPP) h += '<p class="acerr" style="margin:0 0 10px;color:var(--tx)">Google sign-in doesn’t work inside this app. Open NaijaOuting in Chrome or Safari, then sign in there.</p><button class="btn" type="button" data-a="acctcopy">Copy the link</button>';
+      else if (A.prov.google) h += '<button class="acgo" type="button" data-a="acctgoogle"' + (A.busy ? " disabled" : "") + '>' + GLOGO + 'Continue with Google</button>';
       if (A.prov.google && A.prov.email) h += '<div class="acor">or</div>';
       if (A.prov.email) h += '<form class="acf" data-acform="email"><input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email" value="' + e(A.email) + '" required><button class="btn p"' + (A.busy ? " disabled" : "") + '>' + (A.busy ? "Sending…" : "Email me a code") + '</button></form>';
     }
     var rem = ls("ne_acct_rem");
-    h += '<label class="acck"><input type="checkbox" data-acrem' + (rem === false ? "" : " checked") + '><span>Email me a reminder the day before events I save</span></label>';
+    if (EM) h += '<label class="acck"><input type="checkbox" data-acrem' + (rem === false ? "" : " checked") + '><span>Email me a reminder the day before events I save</span></label>';
     if (A.err) h += '<p class="acerr" role="alert">' + e(A.err) + '</p>';
-    h += '<p class="acfine">No password needed. We use your email only to sign you in and for the reminders you choose. See <a href="#" data-a="go" data-v="privacy">Privacy and terms</a>.</p>';
+    h += '<p class="acfine">No password needed. We use your email only to sign you in' + (EM ? " and for the reminders you choose" : "") + '. See <a href="#" data-a="go" data-v="privacy">Privacy and terms</a>.</p>';
     return h;
   }
   function benefits() {
     return '<ul class="acben">' +
       '<li>' + ic(I.heart) + '<span>Your saved events, tourism list and trip on every phone and computer</span></li>' +
-      '<li>' + ic(I.bell) + '<span>A reminder email the day before an event you saved</span></li>' +
-      '<li>' + ic(I.send) + '<span>See whether events you send in were approved</span></li></ul>';
+      (EM ? '<li>' + ic(I.bell) + '<span>A reminder email the day before an event you saved</span></li>' : "") +
+      '<li>' + ic(I.send) + '<span>Organisers: see views and ticket clicks for your events, and ask for changes</span></li></ul>';
   }
 
   /* ---------- sign-in sheet ---------- */
@@ -162,7 +171,7 @@
     if (!A.ready) return '<div class="page acw"><p class="sm">Loading…</p></div>';
     if (!A.user && !live()) return '<div class="page acw"><div class="ph"><div><h1>Sign in</h1><p>Accounts are coming soon.</p></div></div></div>';
     if (!A.user) {
-      return '<div class="page acw">' + (C.accounts !== true ? '<p class="acerr">Admin preview: visitors can’t see Sign in yet. Set accounts: true in js/config.js when setup is done.</p>' : "") + '<div class="ph"><div><h1>Sign in</h1><p>Keep everything you save, on every device.</p></div></div>' +
+      return '<div class="page acw">' + (C.accounts !== true ? '<p class="acerr">Test view: visitors can’t see Sign in yet.</p>' : "") + '<div class="ph"><div><h1>Sign in</h1><p>For visitors and organisers. You can use NaijaOuting without an account too.</p></div></div>' +
         '<div class="accard">' + benefits() + '<div id="acpform">' + signinForm("page") + '</div></div></div>';
     }
     var u = A.user, name = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || "", prov = (u.app_metadata && u.app_metadata.provider) || "email";
@@ -170,16 +179,21 @@
     var subs = A.subs;
     var subsH = subs === null ? '<p class="sm">Loading…</p>' : !subs.length ? '<p class="sm">Nothing yet. Events you send in with <b>Add event</b> show up here with their status.</p>' :
       subs.map(function (x) { return '<div class="acsub"><div class="grow"><b>' + e(x.n || "Event") + '</b><span class="sm">' + (x.s ? e(fmtD(x.s)) + " · " : "") + 'sent ' + e(fmtD((x.at || "").slice(0, 10))) + '</span></div>' + statusChip(x.st) + '</div>'; }).join("");
-    return '<div class="page acw"><div class="ph"><div><h1>Your account</h1><p>' + (name ? e(name) + " · " : "") + e(u.email || "") + ' · signed in with ' + (prov === "google" ? "Google" : "an email code") + '</p></div></div>' +
-      '<div class="accard"><div class="acrow"><span style="color:var(--ac)">' + ic(I.bell, 20) + '</span><div class="grow"><b>Event reminders</b><p class="sm">An email to ' + e(u.email || "you") + ' the day before an event you saved.</p></div>' +
-      '<button class="acsw" type="button" role="switch" aria-checked="' + remindOn() + '" aria-label="Event reminders" data-a="acctrem"></button></div>' +
+    var tabs = '<div class="actabs" role="group" aria-label="Your account">' + [["me", "My account"], ["org", "My events"]].map(function (t) { var on = (A.tab || "me") === t[0]; return '<button type="button" data-a="accttab" data-v="' + t[0] + '" aria-pressed="' + on + '"' + (on ? ' class="on"' : "") + '>' + t[1] + '</button>'; }).join("") + '</div>';
+    if (A.tab === "org") {
+      return '<div class="page acw"><div class="ph"><div><h1>My events</h1><p>For organisers. See how your events are doing and keep them up to date.</p></div></div>' + tabs +
+        (A.org ? A.org.view() : orgFail ? '<div class="accard"><p class="sm">This page didn’t load. Check your connection. <button class="lnk" type="button" data-a="accttab" data-v="org">Try again</button></p></div>' : '<div class="accard"><p class="sm" role="status">Loading…</p></div>') + '</div>';
+    }
+    return '<div class="page acw"><div class="ph"><div><h1>Your account</h1><p>' + (name ? e(name) + " · " : "") + e(u.email || "") + ' · signed in with ' + (prov === "google" ? "Google" : prov === "email" && !EM ? "a password" : "an email code") + '</p></div></div>' + tabs +
+      '<div class="accard">' + (!EM ? "" : '<div class="acrow"><span style="color:var(--ac)">' + ic(I.bell, 20) + '</span><div class="grow"><b>Event reminders</b><p class="sm">An email to ' + e(u.email || "you") + ' the day before an event you saved.</p></div>' +
+      '<button class="acsw" type="button" role="switch" aria-checked="' + remindOn() + '" aria-label="Event reminders" data-a="acctrem"></button></div>') +
       '<div class="acrow"><span style="color:var(--ac)">' + ic(I.heart, 20) + '</span><div class="grow"><b>' + nfav + ' saved event' + (nfav === 1 ? "" : "s") + (nbl ? " · " + nbl + " tourism place" + (nbl === 1 ? "" : "s") : "") + '</b><p class="sm">Kept in sync on every device where you sign in.</p></div>' +
       '<button class="btn" type="button" data-a="go" data-v="saved">View</button></div></div>' +
       '<div class="accard"><h2>My submissions</h2><p class="sm">Events you sent in for review.</p>' + subsH + '</div>' +
       '<div class="acact"><button class="btn" type="button" data-a="acctout">' + ic(I.out, 16) + ' Sign out</button>' +
       (A.delAsk ? '<button class="btn" type="button" data-a="acctdel" style="color:var(--hot);border-color:var(--hot)">Yes, delete my account and data</button><button class="btn g" type="button" data-a="acctdelno">Keep it</button>'
         : '<button class="btn g" type="button" data-a="acctdel" style="color:var(--hot)">Delete account</button>') + '</div>' +
-      (A.delAsk ? '<p class="acerr">This removes your account, saved list, reminders and any events still waiting for review. It can’t be undone.</p>' : "") +
+      (A.delAsk ? '<p class="acerr">This removes your account, saved list, organiser details and any events still waiting for review. It can’t be undone.</p>' : "") +
       '</div>';
   };
   function fmtD(d) {
@@ -187,6 +201,23 @@
     var x = new Date(d + "T12:00:00");
     return x.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: x.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
   }
+  /* the organiser page is a separate file, loaded only when it's needed */
+  var orgP = null, orgFail = false;
+  function orgLoad() {
+    if (A.org) return Promise.resolve(A.org);
+    if (!orgP) orgP = new Promise(function (ok, no) { lateJs("/js/organiser.js", function () { orgFail = false; ok(A.org); }, function () { orgP = null; orgFail = true; no(); }); });
+    return orgP;
+  }
+  function goOrg() { A.tab = "org"; goAccount(); orgLoad().then(function (o) { o.load(); render(); }, function () { render(); }); }
+  A.ic = ic;
+  A.save = function () { push(true); };
+  A.live = live;
+  /* on an event: "This is my event", or "Request a change" once an admin has confirmed it's theirs */
+  A.evLink = function (v) {
+    if (!live() || (typeof ADMIN !== "undefined" && ADMIN && !A.user) || v.pend || (v.e || v.s) < TODAY) return "";
+    return '<button class="dxcr" data-a="acctclaim" data-id="' + e(v.id) + '">' + (A.org && A.org.owns(v.id) ? "Request a change to my event" : "This is my event") + '</button>';
+  };
+  A.orgName = function () { return (A.user && A.doc && A.doc.org && A.doc.org.n) || ""; };
   function goAccount() { M.hidden = true; S.view = "account"; S.sel = null; S.open = null; render(); var v = document.getElementById("view"); if (v) v.scrollTop = 0; scrollTo(0, 0); if (A.user) loadSubs(); }
 
   /* ---------- links in the header, sidebar, More sheet and Saved page ---------- */
@@ -207,7 +238,7 @@
   };
   A.savedBanner = function () {
     if (!A.ready || A.user || !FAV.length || !live()) return "";
-    return '<div class="acban"><span style="color:var(--ac)">' + ic(I.bell, 20) + '</span><span class="grow"><b>Saved on this device only.</b> Sign in to keep them on all your devices and get a reminder the day before.</span><button class="btn p" type="button" data-a="acct">Sign in</button></div>';
+    return '<div class="acban"><span style="color:var(--ac)">' + ic(I.bell, 20) + '</span><span class="grow"><b>Saved on this device only.</b> Sign in to keep them on all your devices' + (EM ? " and get a reminder the day before" : "") + '.</span><button class="btn p" type="button" data-a="acct">Sign in</button></div>';
   };
 
   /* ---------- nudge after the first save (once per device) ---------- */
@@ -216,7 +247,7 @@
     if (!A.prov || (!A.prov.google && !A.prov.email)) return;
     ls("ne_acct_nudge", Date.now());
     var n = document.createElement("div"); n.id = "acnudge"; n.setAttribute("role", "status");
-    n.innerHTML = '<span class="grow"><b>Saved on this device.</b> Sign in to keep it on all your devices and get a reminder the day before.</span><button class="btn p" type="button" data-a="acct">Sign in</button><button class="x" type="button" data-a="acctnudgex" aria-label="Not now">✕</button>';
+    n.innerHTML = '<span class="grow"><b>Saved on this device.</b> Sign in to keep it on all your devices' + (EM ? " and get a reminder the day before" : "") + '.</span><button class="btn p" type="button" data-a="acct">Sign in</button><button class="x" type="button" data-a="acctnudgex" aria-label="Not now">✕</button>';
     document.body.appendChild(n);
     setTimeout(function () { var x = document.getElementById("acnudge"); if (x) x.remove(); }, 12000);
   }
@@ -274,8 +305,13 @@
   }
   A.act = function (a, v, t, ev) {
     if (ev && t && t.tagName === "A") ev.preventDefault();
-    if (a === "acct") { var n = document.getElementById("acnudge"); if (n) n.remove(); if (A.user) goAccount(); else openSheet(); }
-    else if (a === "acctclose") { M.hidden = true; A.step = A.step === "code" ? "code" : "start"; }
+    if (/^acctog/.test(a)) { orgLoad().then(function (o) { o.act(a, v, t); }, function () {}); }
+    else if (a === "accttab") { if (v === "org") goOrg(); else { A.tab = "me"; render(); loadSubs(); } }
+    else if (a === "acctorg") { if (A.user) goOrg(); else { ls("ne_acct_next", "org"); openSheet(); } }
+    else if (a === "acctclaim") { var cid = t && t.dataset ? t.dataset.id : ""; if (A.user) orgLoad().then(function (o) { return o.load().then(function () { o.claim(cid); }); }, function () { toast("That didn’t load. Check your connection and try again."); }); else { ls("ne_acct_next", cid); openSheet(); } }
+    else if (a === "acctcopy") { navigator.clipboard.writeText(home()).then(function () { toast("Link copied. Paste it in Chrome or Safari."); }, function () { toast(home()); }); }
+    else if (a === "acct") { var n = document.getElementById("acnudge"); if (n) n.remove(); if (A.user) goAccount(); else openSheet(); }
+    else if (a === "acctclose") { M.hidden = true; ls("ne_acct_next", null); A.step = A.step === "code" ? "code" : "start"; }
     else if (a === "acctgoogle") google();
     else if (a === "acctagain") { A.step = "start"; A.err = ""; refreshForms(); }
     else if (a === "acctresend") { if (A.email) sendCode(A.email); }
@@ -309,7 +345,7 @@
   function body() {
     var d = A.doc || {};
     return { fav: FAV.slice(), bl: Object.assign({}, BL), trip: TRIP.slice(), ev: snap(), subs: (d.subs || []).slice(-60),
-      remind: d.remind !== false, v: lastV = Date.now(), tz: "Africa/Lagos" };
+      remind: d.remind !== false, org: d.org || null, v: lastV = Date.now(), tz: "Africa/Lagos" };
   }
   function push(now) {
     if (!A.user || !DB || applying) return;
@@ -340,7 +376,7 @@
       } else {
         // first sign-in on this device: combine what's here with what's in the account
         var cur = d || {}, rem = ls("ne_acct_rem");
-        A.doc = { remind: cur.remind != null ? cur.remind : rem !== false, subs: uniq((cur.subs || []).concat(ls("ne_mysub") || [])), ev: cur.ev || {} };
+        A.doc = { remind: cur.remind != null ? cur.remind : rem !== false, subs: uniq((cur.subs || []).concat(ls("ne_mysub") || [])), ev: cur.ev || {}, org: cur.org || null };
         applyDoc({ fav: uniq((cur.fav || []).concat(FAV)), bl: Object.assign({}, cur.bl || {}, BL), trip: uniq((cur.trip || []).concat(TRIP)) });
         ls("ne_acct_uid", uid); ls("ne_mysub", null);
         push(true);
@@ -367,14 +403,14 @@
     Promise.all([DB.doc("submissions/" + uid).get().catch(function () { return null; }), DB.doc("outcomes/" + uid).get().catch(function () { return null; })]).then(function (r) {
       var pend = {}, out = {};
       if (r[0] && r[0].exists) (r[0].data().items || []).forEach(function (x) { pend[x.iid] = x; });
-      if (r[1] && r[1].exists) (r[1].data().items || []).forEach(function (x) { out[x.iid] = x; });
+      if (r[1] && r[1].exists) (r[1].data().items || []).forEach(function (x) { if (!x.k) out[x.iid] = x; }); /* k: organiser requests, shown under My events */
       var seen = {}, list = [];
       ((A.doc && A.doc.subs) || []).forEach(function (x) {
         if (seen[x.iid]) return; seen[x.iid] = 1;
         list.push({ n: x.n, s: x.s, at: x.at, st: pend[x.iid] ? "pending" : out[x.iid] ? out[x.iid].st : "checked" });
       });
       Object.keys(pend).forEach(function (k) { if (!seen[k]) { seen[k] = 1; var x = pend[k]; list.push({ n: x.name, s: x.s, at: new Date(+String(k).split("-")[0] || Date.now()).toISOString(), st: "pending" }); } });
-      Object.keys(out).forEach(function (k) { if (!seen[k]) { seen[k] = 1; var x = out[k]; list.push({ n: x.n, s: "", at: x.at, st: x.st }); } });
+      Object.keys(out).forEach(function (k) { if (!seen[k]) { seen[k] = 1; var x = out[k]; list.push({ n: x.n, s: x.s || "", at: x.at, st: x.st }); } });
       list.sort(function (a, b) { return (b.at || "") < (a.at || "") ? -1 : 1; });
       A.subs = list;
       if (S.view === "account") render();
@@ -386,13 +422,13 @@
   /* ---------- start ---------- */
   var q = new URLSearchParams(location.search), back = q.get("acct") === "1", deleted = q.get("deleted") === "1",
     wantPage = /^#(signin|account)$/.test(location.hash);
-  if (back || deleted || q.get("code")) history.replaceState(null, "", location.pathname + location.hash);
-  if (wantPage) history.replaceState(null, "", location.pathname);
+  if (q.get("error") || q.get("error_description")) setTimeout(function () { toast("Sign-in didn’t finish. Please try again."); }, 600);
   loadProviders().then(refreshForms);
   sb.auth.getSession().then(function (r) {
     var s = r && r.data && r.data.session, u = s && s.user;
     A.user = u && !u.is_anonymous ? u : null;
     A.ready = true;
+    if (back || deleted || q.get("code") || q.get("error") || q.get("tryaccount") || wantPage) history.replaceState(null, "", location.pathname + (wantPage ? "" : location.hash));
     paintHeader();
     if (!A.user) { render(); if (deleted) toast("Your account and its data have been deleted."); if (wantPage) goAccount(); return; }
     var h = ls("ne_handoff"), claim = h && h.a && h.a !== A.user.id && Date.now() - (h.at || 0) < 2 * 864e5
@@ -401,7 +437,10 @@
       ls("ne_handoff", null);
       var wait = function (n) { if (DB || n > 40) { if (DB) startSync(); return; } setTimeout(function () { wait(n + 1); }, 150); };
       wait(0);
-      if (back || wantPage) { goAccount(); if (back) toast("Signed in as " + (A.user.email || "you") + "."); }
+      var next = back && ls("ne_acct_next"); if (back) ls("ne_acct_next", null);
+      if (next === "org") { goOrg(); toast("Signed in as " + (A.user.email || "you") + "."); }
+      else if (next) { toast("Signed in as " + (A.user.email || "you") + "."); var nt = 0, ni = setInterval(function () { if (all().some(function (y) { return y.id === next; }) && A.doc) { clearInterval(ni); S.open = next; render(); orgLoad().then(function (o) { return o.load().then(function () { o.claim(next); }); }, function () {}); } else if (++nt > 40) clearInterval(ni); }, 200); }
+      else if (back || wantPage) { goAccount(); if (back) toast("Signed in as " + (A.user.email || "you") + "."); }
       else render();
     });
   });

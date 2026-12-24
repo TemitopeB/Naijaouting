@@ -65,6 +65,9 @@ function describe(col, id, x) {
         : "🔎 Daily check thinks " + nm + " is <b>" + esc(st) + "</b>. Please confirm." + (host(x.url) ? " (" + esc(host(x.url)) + ")" : "")];
     }
     if (x.kind === "link" || x.by === "links") return ["link", "🔗 Ticket link found for " + nm + " on " + esc(host(x.url) || "a ticket site") + "."];
+    if (x.kind === "claim") return ["report", "🙋 " + esc(cut(x.org || "Someone", 60)) + " says " + nm + " is their event. Please confirm."];
+    if (x.kind === "orgver") return ["report", "🏅 " + esc(cut(x.org || "An organiser", 60)) + " asks for the Verified organiser badge."];
+    if (x.kind === "orgedit") return ["report", "✏️ " + esc(cut(x.org || "An organiser", 60)) + " asks to change " + nm + ": " + esc(cut(String(x.note || "").replace(/^Organiser change\.\s*/, ""), 180))];
     if (x.kind === "scam") return ["report", "🚩 Scam report on " + nm + ": " + esc(cut(x.note, 180))];
     if (x.kind === "status") return ["report", "⚠️ A visitor says " + nm + ": <b>" + esc(cut(String(x.note || "").replace(/^Status report:\s*/i, ""), 60)) + "</b>"];
     return ["report", "✏️ Correction for " + nm + ": " + esc(cut(x.note, 180))];

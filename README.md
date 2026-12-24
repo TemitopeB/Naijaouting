@@ -74,22 +74,26 @@ Then **Actions** tab → enable workflows if asked. Test each with **Run workflo
 
 Nothing from the sweep or from visitors goes live until an admin approves it.
 
-## Visitor accounts (sign in with Google or an email code)
-Optional for visitors. Signing in gives them saved events, tourism list and trip on every device, an email reminder the day before a saved event, and **Your account → My submissions** (waiting / approved / not approved). Anything saved or sent in as a guest moves into the account. Code: `js/account.js`, rules: `supabase/accounts.sql`, reminders: `scripts/reminders.py`.
+## Visitor and organiser accounts (Google sign-in)
+Optional for everyone: nobody needs an account to browse, save or send in an event. Signing in gives saved events, tourism list and trip on every device, **My submissions**, and for organisers **My events** (`js/organiser.js`):
 
-Until it's switched on, only admins see **Sign in** (so you can test with your own email). Setup, once:
+- views and ticket clicks for their own events
+- **This is my event** on any listing (you confirm it in Review)
+- **Request a change** (date, venue, price, ticket link, flyer, cancelled…): you see before and after in Review, and nothing changes until you press Apply
+- **Verified organiser** badge: only given by you in Review; remove it at the bottom of Review
 
-1. **Database rules.** Supabase → SQL Editor → New query → paste [`supabase/accounts.sql`](supabase/accounts.sql) → Run.
-2. **Website address.** Supabase → Authentication → URL Configuration: Site URL `https://naijaouting-ng.vercel.app`; add Redirect URL `https://naijaouting-ng.vercel.app/**`.
-3. **Email service (needed for codes and reminders).** Supabase's built-in email only sends to your own team. Create a free account with an email service such as Brevo (300 emails a day free), verify the sender address, and copy its SMTP details.
-   - Supabase → Authentication → Emails → SMTP Settings → turn on custom SMTP and paste them.
-   - Supabase → Authentication → Emails → Templates: in **Magic Link** and **Confirm signup**, add the code line `Your NaijaOuting code is {{ .Token }}` so visitors get a 6-digit code.
-   - GitHub → Settings → Secrets → Actions: add `SMTP_HOST`, `SMTP_PORT` (usually 587), `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` (e.g. `NaijaOuting <you@yourmail.com>`) for the reminder emails.
-4. **Google sign-in (optional but recommended).** Google Cloud Console → APIs & Services → OAuth consent screen (External, app name NaijaOuting) → Credentials → Create OAuth client ID (Web application) with Authorized redirect URI `https://fcdebtyopthaikonnfsd.supabase.co/auth/v1/callback`. Paste the Client ID and secret into Supabase → Authentication → Sign In / Providers → Google → Enable.
-5. **Test** on the site as admin: Sign in (top right) with another email, save an event, check Your account.
+Until it's switched on, only admins see **Sign in**. Setup, once:
+
+1. **Database rules.** Supabase → SQL Editor → New query → paste [`supabase/accounts.sql`](supabase/accounts.sql) → Run (safe to run again).
+2. **Google.** Google Cloud Console → Google Auth Platform: Audience External and **Published** (not Testing), then Clients → Web application with Authorized redirect URI `https://fcdebtyopthaikonnfsd.supabase.co/auth/v1/callback`.
+3. **Supabase → Authentication → Sign In / Providers → Google**: turn on, paste the client ID and secret (never anywhere else), Save.
+4. **Supabase → Authentication → URL Configuration**: Site URL `https://naijaouting-ng.vercel.app/events/`, Redirect URLs `https://naijaouting-ng.vercel.app/**`.
+5. **Test** in a private window: `https://naijaouting-ng.vercel.app/events/?tryaccount=1` shows Sign in for that tab only.
 6. **Switch on for everyone:** in [`js/config.js`](js/config.js) set `accounts: true`.
 
-The sign-in window only shows the methods that are switched on in Supabase. Reminder emails run every morning at 07:41 Lagos (**Event reminders** in the Actions tab); without the email secrets the job only counts.
+**Later, email codes and reminder emails** (needs your own domain, because email services replace free addresses such as Gmail): connect an email service in Supabase → Authentication → Emails → SMTP Settings, put `{{ .Token }}` in the Magic Link template, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` as GitHub Actions secrets, then set `emailCodes: true` in `js/config.js`. Reminders run every morning (**Event reminders** in the Actions tab).
+
+`supabase/security.sql` stops new accounts at 3,000 as a spam guard; raise that number when you get close.
 
 ## Online events and webinars
 Online events sit inside Events with an **Online** badge (sidebar → **Online**, or the **Online and webinars** filter). They show the platform and Lagos time, a **Register** button to the official page and a safety note, and are left out of Map and Near me. In **Add event**, tick "Online event or webinar" and pick the platform. The smart sweep also searches for webinars by Nigerian organisers (next 4 weeks).

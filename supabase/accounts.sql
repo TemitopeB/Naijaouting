@@ -44,7 +44,7 @@ begin
     if o is not null then
       select data into cur from docs where col = c and id = me;
       insert into docs (col, id, data)
-        values (c, me, jsonb_build_object('items', coalesce(cur->'items', '[]'::jsonb) || coalesce(o->'items', '[]'::jsonb)))
+        values (c, me, coalesce(cur, '{}'::jsonb) || jsonb_build_object('items', coalesce(cur->'items', '[]'::jsonb) || coalesce(o->'items', '[]'::jsonb)))
         on conflict (col, id) do update set data = excluded.data;
       delete from docs where col = c and id = old_id;
       n := n + 1;
@@ -68,3 +68,33 @@ begin
 end $$;
 revoke all on function public.delete_me() from public, anon;
 grant execute on function public.delete_me() to authenticated;
+
+-- 5. Organisers: views and ticket clicks for their own events only.
+--    "Their own" means events an admin approved or confirmed for them (docs "outcomes/<their id>",
+--    which only admins can write). Totals only; nobody can see who visited.
+--    "sl" is the event's address on the site; "osl" holds older addresses after a date change.
+create or replace function public.my_event_stats() returns table(ev text, views bigint, clicks bigint)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if auth.uid() is null then return; end if;
+  return query
+  with mine as (
+    select distinct coalesce(nullif(x->>'ev', ''), x->>'sl') as evid, x
+    from docs d, jsonb_array_elements(case when jsonb_typeof(d.data->'items') = 'array' then d.data->'items' else '[]'::jsonb end) x
+    where d.col = 'outcomes' and d.id = auth.uid()::text
+      and x->>'st' = 'approved' and coalesce(x->>'k', '') in ('', 'claim')
+  ), slugs as (
+    select m.evid, m.x->>'sl' as sl from mine m where m.x->>'sl' <> ''
+    union
+    select m.evid, o.v from mine m, jsonb_array_elements_text(case when jsonb_typeof(m.x->'osl') = 'array' then m.x->'osl' else '[]'::jsonb end) o(v)
+  )
+  select s.evid,
+    coalesce(sum(t.n) filter (where t.k = 'ev:' || s.sl), 0)::bigint,
+    coalesce(sum(t.n) filter (where t.k = 'tk:' || s.sl), 0)::bigint
+  from slugs s
+  left join daily_stats t on t.k in ('ev:' || s.sl, 'tk:' || s.sl)
+  where s.evid is not null
+  group by s.evid;
+end $$;
+revoke all on function public.my_event_stats() from public, anon;
+grant execute on function public.my_event_stats() to authenticated;
