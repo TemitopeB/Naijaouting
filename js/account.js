@@ -132,7 +132,7 @@
     var rem = ls("ne_acct_rem");
     if (EM) h += '<label class="acck"><input type="checkbox" data-acrem' + (rem === false ? "" : " checked") + '><span>Email me a reminder the day before events I save</span></label>';
     if (A.err) h += '<p class="acerr" role="alert">' + e(A.err) + '</p>';
-    h += '<p class="acfine">No password needed. We use your email only to sign you in' + (EM ? " and for the reminders you choose" : "") + '. See <a href="#" data-a="go" data-v="privacy">Privacy and terms</a>.</p>';
+    h += '<p class="acfine">No password needed. We use your email only to sign you in' + (EM ? " and for the reminders you choose" : "") + '.' + (A.prov.google ? " Google’s screen will show a supabase.co address: that’s the service that runs our sign-in." : "") + ' See <a href="#" data-a="go" data-v="privacy">Privacy and terms</a>.</p>';
     return h;
   }
   function benefits() {
@@ -231,6 +231,13 @@
   A.sideLink = function () {
     if (!live() && !A.user) return "";
     return '<a href="#" data-a="acct">' + ic(typeof MI !== "undefined" ? MI.user : I.user) + (A.user ? "Your account" : "Sign in") + '</a>';
+  };
+  /* phone menu: right under the green card, so it's always easy to see whether you're signed in */
+  A.menuCard = function () {
+    if (!live() && !A.user) return "";
+    var u = A.user, m = (u && u.user_metadata) || {}, n = u ? m.full_name || m.name || u.email || "Your account" : "";
+    return '<button type="button" class="sqac" data-a="acct"><span class="av" aria-hidden="true">' + (u ? e(initial()) : ic(typeof MI !== "undefined" ? MI.user : I.user, 21)) + '</span><span class="t"><b>' + (u ? e(n) : "Sign in") + '</b><small>' +
+      (u ? "Signed in" + (n !== u.email && u.email ? " · " + e(u.email) : "") : "For visitors and organisers") + '</small></span><svg class="ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
   };
   A.moreTile = function () {
     if (!live() && !A.user) return "";
@@ -418,6 +425,7 @@
   }
 
   var _r = render; render = function () { _r.apply(this, arguments); paintHeader(); };
+  function redrawMenu() { try { side(); } catch (x) {} }
 
   /* ---------- start ---------- */
   var q = new URLSearchParams(location.search), back = q.get("acct") === "1", deleted = q.get("deleted") === "1",
@@ -429,7 +437,7 @@
     A.user = u && !u.is_anonymous ? u : null;
     A.ready = true;
     if (back || deleted || q.get("code") || q.get("error") || q.get("tryaccount") || wantPage) history.replaceState(null, "", location.pathname + (wantPage ? "" : location.hash));
-    paintHeader();
+    paintHeader(); redrawMenu();
     if (!A.user) { render(); if (deleted) toast("Your account and its data have been deleted."); if (wantPage) goAccount(); return; }
     var h = ls("ne_handoff"), claim = h && h.a && h.a !== A.user.id && Date.now() - (h.at || 0) < 2 * 864e5
       ? sb.rpc("claim_guest", { old_id: h.a, tok: h.t }).then(function () {}, function () {}) : Promise.resolve();

@@ -2353,6 +2353,8 @@ html.app .tz-tfl:not(.fo){display:none}
 .rv.rvchk{border-left:3px solid var(--gold,#C27A0A)}
 .vorg{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13.5px;color:var(--ac)}.vorg svg{flex:none}.vorg span{color:var(--mu);min-width:0;overflow-wrap:anywhere}.vorg b{color:var(--ac)}
 .orgc{display:block;font-size:13.5px;overflow-wrap:anywhere}.orgc s{color:var(--mu2)}.stqf{display:flex;flex-wrap:wrap;gap:4px 18px}
+.sqac{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:10px 0 0;padding:8px 12px;border:0;border-radius:14px;background:var(--pn2);color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.sqac:active{background:var(--pn3,var(--ln))}.sqac:focus-visible{outline:2.5px solid var(--ac);outline-offset:2px}
+.sqac .av{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ac);color:var(--aci);font:700 15px var(--fb)}.sqac .av svg{width:21px;height:21px}.sqac .t{flex:1;min-width:0}.sqac b,.sqac small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sqac b{font:650 14px/1.3 var(--fb)}.sqac small{font:400 12.5px/1.35 var(--fb);color:var(--mu)}.sqac .ch{flex:none;color:var(--mu2)}
 .rvtag{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold,#C27A0A) 16%,var(--pn));color:var(--tx);font-weight:600;font-size:11.5px}
 .rvq{margin:6px 0 2px;padding:6px 10px;border-left:2px solid var(--ln);color:var(--tx);font-size:13px;font-style:italic;background:var(--pn2);border-radius:0 8px 8px 0}
 .rvsrc{display:inline-block;margin-top:2px;color:var(--ac);text-decoration:underline}
@@ -3966,11 +3968,12 @@ function sideApp(nm,sc,cur,ic){
   (LOGO_OFF?'':'<div class="sqbrand"><a class="logo" href="/" aria-label="NaijaOuting home page">'+lg+'</a>'+X+'</div>')+
   '<div class="sqhero"><div class="sqtop"><span class="sqday">'+day+'</span>'+(LOGO_OFF?X:'')+'</div>'+
    '<b class="sqnum">'+up+'</b><span class="sqtxt">event'+(up===1?'':'s')+' coming up</span><span class="sqwhere">'+ic('<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>')+where+'</span></div>'+
+  (window.ACCT&&ACCT.menuCard?ACCT.menuCard():"")+
   '<div class="sqg">'+["events","map","near","saved"].map(tile).join("")+'</div>'+
   '<span class="sqh">Browse</span><div class="sqlist">'+["online","cal"].map(row).join("")+'</div>'+
   '<span class="sqh">Plan and explore</span><div class="sqlist">'+["trip","tour","news","arrive"].map(row).join("")+'</div>'+
   '<div class="sqcta"><div><b>Know an event?</b><span>Listing it is free. We check it before it goes live.</span></div><button type="button" class="sqadd" data-a="submit">'+ic('<path d="M12 5v14M5 12h14"/>')+'Add event</button></div>'+
-  '<div class="sqfoot">'+lk({a:"settings"},"Settings",I.set)+lk({inst:1,href:"#"},"Install app",I.inst)+lk({a:"go",v:"contact",href:"#"},"Contact us",I.chat)+lk({a:"go",v:"help",href:"#"},"Help",I.help)+'</div>'+'<div class="sqadm">'+(window.ACCT?ACCT.sideLink():"")+adm+'</div>'+
+  '<div class="sqfoot">'+lk({a:"settings"},"Settings",I.set)+lk({inst:1,href:"#"},"Install app",I.inst)+lk({a:"go",v:"contact",href:"#"},"Contact us",I.chat)+lk({a:"go",v:"help",href:"#"},"Help",I.help)+'</div>'+'<div class="sqadm">'+adm+'</div>'+
  '</div>'}
 function sideMenu(on,keepFocus){const h=document.documentElement,sc=$("#sbscrim"),b=document.querySelector(".mnub");if(!APP)on=false;
  if(on===h.classList.contains("sbopen"))return;h.classList.toggle("sbopen",on);if(b)b.setAttribute("aria-expanded",on?"true":"false");
