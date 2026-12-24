@@ -1,68 +1,264 @@
 {
-"updated": "23 Dec 2026, 1:28 pm WAT",
+"updated": "24 Dec 2026, 7:00 am WAT",
 "items": [
 {
-"c": "Lifestyle",
-"t": "Detty December: FAAN unveils 250-space car park, new roads at Lagos airport",
+"c": "Business",
+"t": "ICYMI: 300-level UNIPORT student wins N50m FG grant",
 "s": "Punch",
-"d": "2026-12-23",
-"u": "https://punchng.com/detty-december-faan-unveils-250-space-car-park-new-roads-at-lagos-airport/?utm_source=rss.punchng.com&utm_medium=web"
+"d": "2026-12-24",
+"u": "https://punchng.com/300-level-uniport-student-wins-n50m-fg-grant/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Politics",
+"t": "OpenAI CEO proposes limits on AI intelligence to ensure human control",
+"s": "Punch",
+"d": "2026-12-24",
+"u": "https://punchng.com/openai-ceo-proposes-limits-on-ai-intelligence-to-ensure-human-control/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Politics",
+"t": "PROFILE: Catherine Pollard, first woman appointed to lead UN as caretaker secretary-general",
+"s": "Punch",
+"d": "2026-12-24",
+"u": "https://punchng.com/profile-catherine-pollard-first-woman-appointed-to-lead-un-as-caretaker-secretary-general/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Economy",
+"t": "Dollar to Naira exchange rate today, December 24, 2026",
+"s": "Vanguard",
+"d": "2026-12-24",
+"u": "https://www.vanguardngr.com/2026/12/dollar-to-naira-exchange-rate-today-december-24-2026/"
+},
+{
+"c": "Lifestyle",
+"t": "‘CCB travelled to UK to verify my assets declaration – Peter Obi",
+"s": "Vanguard",
+"d": "2026-12-24",
+"u": "https://www.vanguardngr.com/2026/12/ccb-travelled-to-uk-to-verify-assets-declaration-says-peter-obi/"
+},
+{
+"c": "Politics",
+"t": "US alert: States tighten Christmas security",
+"s": "Punch",
+"d": "2026-12-24",
+"u": "https://punchng.com/us-alert-states-tighten-christmas-security/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Politics",
+"t": "Amaechi alleges gunfire at Rivers campaign visit",
+"s": "Punch",
+"d": "2026-12-24",
+"u": "https://punchng.com/amaechi-alleges-gunfire-at-rivers-campaign-visit/?utm_source=rss.punchng.com&utm_medium=web"
 },
 {
 "c": "Security",
-"t": "Atiku tackles Tinubu over fresh killings, abductions in Zamfara, Niger",
-"s": "Punch",
-"d": "2026-12-23",
-"u": "https://punchng.com/atiku-tackles-tinubu-over-fresh-killings-abductions-in-zamfara-niger/?utm_source=rss.punchng.com&utm_medium=web"
+"t": "Attacks: FG reinforces security in Plateau, Kogi, others after US warning",
+"s": "Vanguard",
+"d": "2026-12-24",
+"u": "https://www.vanguardngr.com/2026/12/attacks-fg-reinforces-security-in-plateau-kogi-others-after-us-warning/"
 },
 {
 "c": "Politics",
-"t": "If disconnecting Nigerian consulate is xenophobia, it should be encouraged – Johannesburg mayor",
+"t": "ICYMI: Biafra separatist gives AGF 14 days to remove her from sanctions list",
 "s": "Punch",
-"d": "2026-12-23",
-"u": "https://punchng.com/if-disconnecting-nigerian-consulate-is-xenophobia-it-should-be-encouraged-johannesburg-mayor/?utm_source=rss.punchng.com&utm_medium=web"
+"d": "2026-12-24",
+"u": "https://punchng.com/biafra-separatist-gives-agf-14-days-to-remove-her-from-sanctions-list/?utm_source=rss.punchng.com&utm_medium=web"
 },
 {
-"c": "Politics",
-"t": "Anambra AIDS agency targets measurable results in HIV fight",
+"c": "Security",
+"t": "Campaign attacks: NDC plans January protest at police, INEC hqtrs",
 "s": "Punch",
-"d": "2026-12-23",
-"u": "https://punchng.com/anambra-aids-agency-targets-measurable-results-in-hiv-fight/?utm_source=rss.punchng.com&utm_medium=web"
+"d": "2026-12-24",
+"u": "https://punchng.com/campaign-attacks-ndc-plans-january-protest-at-police-inec-hqtrs/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Security",
+"t": "NDC: Dickson to lead protest march to IGP, INEC over attacks on members",
+"s": "Vanguard",
+"d": "2026-12-24",
+"u": "https://www.vanguardngr.com/2026/12/ndc-dickson-to-lead-protest-march-to-igp-inec-over-attacks-on-members/"
+},
+{
+"c": "Business",
+"t": "Nigerians received 69.2bn spam calls in 2026",
+"s": "Vanguard",
+"d": "2026-12-24",
+"u": "https://www.vanguardngr.com/2026/12/nigerians-received-69-2bn-spam-calls-in-2026/"
+},
+{
+"c": "Security",
+"t": "Frustration of Appeal Court ruling made Amaechi clash with LG Chairman - Lere",
+"s": "Daily Post",
+"d": "2026-12-24",
+"u": "https://dailypost.ng/2026/12/24/frustration-of-appeal-court-made-amaechi-clash-with-rivers-lg-chairman-wikes-aide/"
+},
+{
+"c": "Security",
+"t": "2027: Power is transient - Aisha Yesufu reacts to alleged attack on Amaechi by Rivers LG Chairman",
+"s": "Daily Post",
+"d": "2026-12-24",
+"u": "https://dailypost.ng/2026/12/24/2027-power-is-transient-aisha-yesufu-on-clash-between-amaechi-rivers-lg-chairman/"
+},
+{
+"c": "Business",
+"t": "Land-grabbing: Developers behind Greater Taf City in PH now in tears",
+"s": "BusinessDay",
+"d": "2026-12-24",
+"u": "https://businessday.ng/news-2/article/land-grabbing-developers-behind-greater-taf-city-in-ph-now-in-tears/"
+},
+{
+"c": "Health",
+"t": "Philanthropist rescues hospitals again with free solar power",
+"s": "BusinessDay",
+"d": "2026-12-24",
+"u": "https://businessday.ng/news-2/article/philanthropist-rescues-hospitals-again-with-free-solar-power/"
+},
+{
+"c": "Business",
+"t": "What should a company preserve – and what must it be willing to abandon?",
+"s": "BusinessDay",
+"d": "2026-12-24",
+"u": "https://businessday.ng/opinion/article/what-should-a-company-preserve-and-what-must-it-be-willing-to-abandon/"
+},
+{
+"c": "Health",
+"t": "“If people who have something to offer stand aside, the consequences will affect every one of us” – Pate",
+"s": "BusinessDay",
+"d": "2026-12-24",
+"u": "https://businessday.ng/interview/article/if-people-who-have-something-to-offer-stand-aside-the-consequences-will-affect-every-one-of-us-pate/"
 },
 {
 "c": "Sports",
-"t": "Cole Palmer, Bruno Fernandes, eight other footballers whose homes were burgled in 2026",
+"t": "Sacked Inter Lagos coach tags dismissal ‘inevitable’",
 "s": "Punch",
-"d": "2026-12-23",
-"u": "https://punchng.com/cole-palmer-bruno-fernandes-eight-other-footballers-whose-homes-were-burgled-in-2026/?utm_source=rss.punchng.com&utm_medium=web"
+"d": "2026-12-24",
+"u": "https://punchng.com/sacked-inter-lagos-coach-tags-dismissal-inevitable/?utm_source=rss.punchng.com&utm_medium=web"
 },
 {
-"c": "Politics",
-"t": "NSCDC assures Jigawa residents of peaceful Christmas, New Year celebrations",
-"s": "Punch",
+"c": "Business",
+"t": "Dangote Refinery faces new NGX 10% free float requirement",
+"s": "Daily Post",
 "d": "2026-12-23",
-"u": "https://punchng.com/nscdc-assures-jigawa-residents-of-peaceful-christmas-new-year-celebrations/?utm_source=rss.punchng.com&utm_medium=web"
+"u": "https://dailypost.ng/2026/12/23/dangote-refinery-faces-new-ngx-10-free-float-requirement/"
 },
 {
-"c": "Security",
-"t": "US raises alarm over attacks in Plateau, Kogi states",
-"s": "BusinessDay",
+"c": "Economy",
+"t": "Makinde Signs ₦1.115tn 2027 Budget Of Sustained Progress Into Law",
+"s": "Channels TV",
 "d": "2026-12-23",
-"u": "https://businessday.ng/uncategorized/article/us-raises-alarm-over-attacks-in-plateau-kogi-states/"
+"u": "https://www.channelstv.com/2026/12/23/makinde-signs-%e2%82%a61-115tn-2027-budget-of-sustained-progress-into-law/"
 },
 {
-"c": "Politics",
-"t": "2027: ADP presidential candidate unveils manifesto, promises Nigerians new deal",
-"s": "Punch",
+"c": "Economy",
+"t": "Exchange rate today, December 23, 2026: Naira returns to depreciation against dollar",
+"s": "Daily Post",
 "d": "2026-12-23",
-"u": "https://punchng.com/2027-adp-presidential-candidate-unveils-manifesto-promises-nigerians-new-deal/?utm_source=rss.punchng.com&utm_medium=web"
+"u": "https://dailypost.ng/2026/12/23/exchange-rate-today-december-23-2026-naira-returns-to-depreciation-against-dollar/"
 },
 {
-"c": "Security",
-"t": "PHOTOS: Army commander decorates newly promoted officers in Benue",
-"s": "Punch",
+"c": "Entertainment",
+"t": "Mikel Arteta gives update on Bukayo Saka's iniury",
+"s": "Notjustok",
 "d": "2026-12-23",
-"u": "https://punchng.com/photos-army-commander-decorates-newly-promoted-officers-in-benue/?utm_source=rss.punchng.com&utm_medium=web"
+"u": "https://notjustok.com/sports/mikel-arteta-gives-update-on-bukayo-sakas-iniury/"
+},
+{
+"c": "Entertainment",
+"t": "UBA Locale: Massive turnout as Davido ends festival with great performance",
+"s": "Premium Times",
+"d": "2026-12-23",
+"u": "https://www.premiumtimesng.com/promoted/934456-uba-locale-massive-turnout-as-davido-ends-festival-with-great-performance.html"
+},
+{
+"c": "Health",
+"t": "Nigeria released only 28% of health fund allocation in 2025, scorecard reveals",
+"s": "Premium Times",
+"d": "2026-12-23",
+"u": "https://www.premiumtimesng.com/health/health-news/934453-nigeria-released-only-28-of-health-fund-allocation-in-2025-scorecard-reveals.html"
+},
+{
+"c": "Lifestyle",
+"t": "Tinubu Arrives In Lagos For Christmas, New Year Holidays",
+"s": "Channels TV",
+"d": "2026-12-23",
+"u": "https://www.channelstv.com/2026/12/23/tinubu-arrives-lagos-for-christmas-new-year-holidays/"
+},
+{
+"c": "Lifestyle",
+"t": "Tinubu arrives Lagos for Christmas and New Year holidays",
+"s": "Premium Times",
+"d": "2026-12-23",
+"u": "https://www.premiumtimesng.com/news/more-news/934440-tinubu-arrives-lagos-for-christmas-and-new-year-holidays.html"
+},
+{
+"c": "Entertainment",
+"t": "Ore Agbako II Lyrics by Double Gee2x Feat. Zlatan",
+"s": "Notjustok",
+"d": "2026-12-23",
+"u": "https://notjustok.com/lyrics/ore-agbako-ii-lyrics-by-double-gee2x-ft-zlatan/"
+},
+{
+"c": "Economy",
+"t": "Otti Signs ₦1.2tn 2027 Budget, Approves ₦8bn For Outstanding Gratuities",
+"s": "Channels TV",
+"d": "2026-12-23",
+"u": "https://www.channelstv.com/2026/12/23/otti-signs-%e2%82%a61-2tn-2027-budget-approves-%e2%82%a68bn-for-outstanding-gratuities/"
+},
+{
+"c": "Entertainment",
+"t": "‘Honour concert promises or face jail, ₦100m fine,’ FCCPC warns show promoters",
+"s": "Vanguard Entertainment",
+"d": "2026-12-23",
+"u": "https://www.vanguardngr.com/2026/12/honour-concert-promises-or-face-jail-%e2%82%a6100m-fine-fccpc-warns-show-promoters/"
+},
+{
+"c": "Entertainment",
+"t": "Patoranking breaks his silence as Davido and Burna Boy reunite",
+"s": "Notjustok",
+"d": "2026-12-23",
+"u": "https://notjustok.com/news/patoranking-breaks-his-silence-as-davido-and-burna-boy-reunite/"
+},
+{
+"c": "Entertainment",
+"t": "How are fans reacting to Victony and Rema's 'Slick' remix?",
+"s": "Notjustok",
+"d": "2026-12-23",
+"u": "https://notjustok.com/news/how-are-fans-reacting-to-victony-and-remas-slick-remix/"
+},
+{
+"c": "Entertainment",
+"t": "NotJustOk's top 10 songs of 2026: The records that defined Nigerian music",
+"s": "Notjustok",
+"d": "2026-12-23",
+"u": "https://notjustok.com/article/notjustoks-top-songs-of-2026/"
+},
+{
+"c": "Entertainment",
+"t": "Nigerian Cinema Awards Set to Launch in 2027",
+"s": "BellaNaija",
+"d": "2026-12-23",
+"u": "https://www.bellanaija.com/2026/12/the-nigerian-cinema-awards/"
+},
+{
+"c": "Lifestyle",
+"t": "5 Nigerian Rice Recipes That Belong on Your Christmas Table",
+"s": "BellaNaija",
+"d": "2026-12-23",
+"u": "https://www.bellanaija.com/2026/12/5-nigerian-rice-recipes-christmas-table/"
+},
+{
+"c": "Entertainment",
+"t": "Grateful Lyrics by Wendy Shay",
+"s": "Notjustok",
+"d": "2026-12-23",
+"u": "https://notjustok.com/lyrics/grateful-lyrics-by-wendy-shay/"
+},
+{
+"c": "Entertainment",
+"t": "SLICK (Afro Remix) Lyrics by Victony & Rema",
+"s": "Notjustok",
+"d": "2026-12-23",
+"u": "https://notjustok.com/lyrics/slick-afro-remix-lyrics-by-victony-rema/"
 },
 {
 "c": "Economy",
@@ -72,67 +268,11 @@
 "u": "https://www.bellanaija.com/2026/12/dr-chinwe-iwuanyanwu-achievement/"
 },
 {
-"c": "Business",
-"t": "FAAN Tops ICPC’s 2026 Anti-Corruption, Transparency Ranking",
-"s": "Channels TV",
-"d": "2026-12-23",
-"u": "https://www.channelstv.com/2026/12/23/faan-tops-icpcs-2026-anti-corruption-transparency-ranking/"
-},
-{
-"c": "Politics",
-"t": "Christmas: FG Orders Deployment Of Security Operatives To Plateau, Kogi, Others After US Warning",
-"s": "Channels TV",
-"d": "2026-12-23",
-"u": "https://www.channelstv.com/2026/12/23/fg-orders-deployment-of-security-operatives-to-plateau-kogi-others-after-us-warning/"
-},
-{
-"c": "Business",
-"t": "inDrive launches ‘Mama Approved’ campaign to help small businesses reach more customers",
-"s": "Daily Post",
-"d": "2026-12-23",
-"u": "https://dailypost.ng/2026/12/23/indrive-launches-mama-approved-campaign-to-help-small-businesses-reach-more-customers/"
-},
-{
-"c": "Security",
-"t": "Terrorist sponsors' list: Why Nigerian Govt included US-based professional nurse Orabueze",
-"s": "Daily Post",
-"d": "2026-12-23",
-"u": "https://dailypost.ng/2026/12/23/terrorists-funders-list-why-nigerian-govt-included-us-based-professional-nurse-orabueze/"
-},
-{
-"c": "Business",
-"t": "Foundation, Rite Foods promote learning with donation of building to university",
-"s": "BusinessDay",
-"d": "2026-12-23",
-"u": "https://businessday.ng/news-2/article/foundation-rite-foods-promote-learning-with-donation-of-building-to-university/"
-},
-{
-"c": "Economy",
-"t": "Uzodinma presents N1.32trn Imo 2027 budget, targets industrialisation, votes 82.7% for CAPEX",
-"s": "BusinessDay",
-"d": "2026-12-23",
-"u": "https://businessday.ng/news-2/article/uzodinma-presents-n1-32trn-imo-2027-budget-targets-industrialisation-votes-82-7-for-capex/"
-},
-{
 "c": "Health",
-"t": "Victoria Wilson Reminds Us That Being Strong Doesn’t Mean Carrying Everything Alone | Watch",
+"t": "Victory Wilson Reminds Us That Being Strong Doesn’t Mean Carrying Everything Alone | Watch",
 "s": "BellaNaija",
 "d": "2026-12-23",
-"u": "https://www.bellanaija.com/2026/12/victoria-wilson-mental-health-campaign/"
-},
-{
-"c": "Lifestyle",
-"t": "Detty December: Davido, Burna Boy share stage at Flytime Fest [Photos]",
-"s": "Vanguard",
-"d": "2026-12-23",
-"u": "https://www.vanguardngr.com/2026/12/detty-december-davido-burna-boy-share-stage-at-flytime-fest-photos/"
-},
-{
-"c": "Lifestyle",
-"t": "Detty December: List of free events to attend in Lagos before 2026 ends",
-"s": "Vanguard",
-"d": "2026-12-23",
-"u": "https://www.vanguardngr.com/2026/12/detty-december-list-of-free-events-to-attend-in-lagos-before-2026-ends/"
+"u": "https://www.bellanaija.com/2026/12/victory-wilson-mental-health-campaign/"
 },
 {
 "c": "Health",
@@ -140,146 +280,6 @@
 "s": "Notjustok",
 "d": "2026-12-23",
 "u": "https://notjustok.com/sports/6-doctors-sentenced-to-prison-over-the-death-of-diego-maradona/"
-},
-{
-"c": "Security",
-"t": "Alleged terror financier threatens legal action as IPOB denies link",
-"s": "Premium Times",
-"d": "2026-12-23",
-"u": "https://www.premiumtimesng.com/news/top-news/934362-alleged-terror-financier-threatens-legal-action-as-ipob-denies-link.html"
-},
-{
-"c": "Health",
-"t": "EPL: Michael Owen names player who’s weak link in Chelsea",
-"s": "Daily Post",
-"d": "2026-12-23",
-"u": "https://dailypost.ng/2026/12/23/epl-michael-owen-names-player-whos-weak-point-in-chelsea-team/"
-},
-{
-"c": "Entertainment",
-"t": "#BN2026Epilogues: Bethel Paragon Hoped to Buy a Prado in 2026 – Did She Buy It?",
-"s": "BellaNaija",
-"d": "2026-12-23",
-"u": "https://www.bellanaija.com/2026/12/bn-2026-epilogues-bethel-paragon/"
-},
-{
-"c": "Health",
-"t": "Kenya declares end to Ebola outbreak after 42 days without new cases",
-"s": "Premium Times",
-"d": "2026-12-23",
-"u": "https://www.premiumtimesng.com/health/health-news/934360-kenya-declares-end-to-ebola-outbreak-after-42-days-without-new-cases.html"
-},
-{
-"c": "Lifestyle",
-"t": "Detty December: FAAN unveils new car park, access roads at Lagos airport",
-"s": "Vanguard",
-"d": "2026-12-23",
-"u": "https://www.vanguardngr.com/2026/12/detty-december-faan-unveils-new-car-park-access-roads-at-lagos-airport/"
-},
-{
-"c": "Business",
-"t": "South Korea Announces Plans To Move Institutions, Prompting Protest",
-"s": "Channels TV",
-"d": "2026-12-23",
-"u": "https://www.channelstv.com/2026/12/23/south-korea-announces-plans-to-move-institutions-prompting-protest/"
-},
-{
-"c": "Sports",
-"t": "UEFA considers fourth European competition for clubs missing continental football",
-"s": "Vanguard",
-"d": "2026-12-23",
-"u": "https://www.vanguardngr.com/2026/12/uefa-considers-fourth-european-competition-for-clubs-missing-continental-football/"
-},
-{
-"c": "Sports",
-"t": "Celebrity Boxing: ZFancy Stops Untouchable As Queen Atang, Nkechi Blessing’s Bout Ends In Draw",
-"s": "Channels TV",
-"d": "2026-12-23",
-"u": "https://www.channelstv.com/2026/12/23/celebrity-boxing-zfancy-stops-untouchable-as-queen-atang-nkechi-blessings-bout-ends-in-draw/"
-},
-{
-"c": "Lifestyle",
-"t": "'He asked if I had husband' - Tourist reveals new evidence against Daura Emir [VIDEO]",
-"s": "Daily Post",
-"d": "2026-12-23",
-"u": "https://dailypost.ng/2026/12/23/no-husband-polish-tourist-accuses-emir-of-daura-of-inappropriate-behaviour-in-fresh-video/"
-},
-{
-"c": "Entertainment",
-"t": "Detty December: ‘Odogwu,’ Davido Hails Burna Boy As Afrobeats Stars Reunite On Stage",
-"s": "Channels TV",
-"d": "2026-12-23",
-"u": "https://www.channelstv.com/2026/12/23/detty-december-odogwu-davido-hails-burna-boy-as-afrobeats-stars-reunite-on-stage/"
-},
-{
-"c": "Sports",
-"t": "'He wouldn't cause problems' - Sabuncuoğlu names striker Galatasaray should sign as Osimhen's back-up",
-"s": "Daily Post",
-"d": "2026-12-23",
-"u": "https://dailypost.ng/2026/12/23/he-wouldnt-cause-problems-sabuncuoglu-names-striker-galatasaray-should-sign-as-osimhens-back-up/"
-},
-{
-"c": "Entertainment",
-"t": "What Omotola Jalade-Ekeinde Wore to Her Daughter Meraiah’s Traditional Wedding",
-"s": "BellaNaija",
-"d": "2026-12-23",
-"u": "https://www.bellanaija.com/2026/12/omotola-look-meraiah-traditional-wedding/"
-},
-{
-"c": "Health",
-"t": "NCDC urges caution against festive-season infections",
-"s": "Premium Times",
-"d": "2026-12-23",
-"u": "https://www.premiumtimesng.com/health/health-news/934358-ncdc-urges-caution-against-festive-season-infections.html"
-},
-{
-"c": "Business",
-"t": "Jigawa approves ₦478.8m cattle contract for livestock development",
-"s": "Premium Times",
-"d": "2026-12-23",
-"u": "https://www.premiumtimesng.com/promoted/934331-jigawa-approves-%e2%82%a6478-8m-cattle-contract-for-livestock-development.html"
-},
-{
-"c": "Entertainment",
-"t": "Cole Palmer’s £4.5m Surrey Mansion Burgled while he played against Aston Villa",
-"s": "Notjustok",
-"d": "2026-12-23",
-"u": "https://notjustok.com/sports/cole-palmer-mansion-burgled-while-he-played-against-aston-villa/"
-},
-{
-"c": "Lifestyle",
-"t": "Ogun 2027: Abiodun backs Adeola, assures of continuity in governance",
-"s": "Premium Times",
-"d": "2026-12-23",
-"u": "https://www.premiumtimesng.com/entertainment/naija-fashion/934337-ogun-2027-abiodun-backs-adeola-assures-of-continuity-in-governance.html"
-},
-{
-"c": "Entertainment",
-"t": "Pochettino speaks on Manchester United's plan for January transfer window",
-"s": "Notjustok",
-"d": "2026-12-23",
-"u": "https://notjustok.com/sports/pochettino-speaks-on-manchester-uniteds-plan-for-january-transfer-window/"
-},
-{
-"c": "Sports",
-"t": "At 77, Gumel secures sixth term as NOC President",
-"s": "Premium Times",
-"d": "2026-12-23",
-"u": "https://www.premiumtimesng.com/news/top-news/934303-at-77-gumel-secures-sixth-term-as-noc-president.html"
-},
-{
-"c": "Economy",
-"t": "PZ Cussons records ₦145.08bn revenue in Q2 FY2027, ₦45.70bn gross profit",
-"s": "Premium Times",
-"d": "2026-12-23",
-"u": "https://www.premiumtimesng.com/promoted/934326-pz-cussons-records-%e2%82%a6145-08bn-revenue-in-q2-fy2027-%e2%82%a645-70bn-gross-profit.html"
-},
-{
-"c": "Entertainment",
-"t": "Gospel singer Sinach welcomes twin boys seven years after first child",
-"s": "Vanguard Entertainment",
-"d": "2026-12-23",
-"u": "https://www.vanguardngr.com/2026/12/gospel-singer-sinach-welcomes-twin-boys-seven-years-after-first-child/"
 }
 ]
 }
