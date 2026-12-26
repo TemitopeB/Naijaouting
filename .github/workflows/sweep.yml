@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       part:
-        description: "near = next 4 weeks, far = weeks 5-12, custom = the dates below, auto = by weekday"
+        description: "near = next 4 weeks, far = weeks 5-12, custom = the dates below, auto = by weekday, check = test the search only"
         default: auto
       start:
         description: "custom only: first date (YYYY-MM-DD)"
@@ -79,7 +79,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/smart_sweep.py --probe
       - name: Smart sweep (Gemini web search)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.inputs.part != 'check'
         env:
           SWEEP_PART: ${{ github.event.inputs.part }}
           SWEEP_START: ${{ github.event.inputs.start }}
@@ -88,3 +88,10 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/smart_sweep.py
+      - name: Search check (prints what Google returned, saves nothing)
+        if: github.event.inputs.part == 'check'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/search_check.py
