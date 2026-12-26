@@ -5,8 +5,8 @@ Small helper for Google's Gemini API, used by the smart sweep and the news leads
   sent in the x-goog-api-key header to the native Gemini endpoint.
 - Picks the newest available "Flash" model automatically, so it keeps working when Google
   retires old model names. Set GEMINI_MODEL to force one.
-- search=True lets Gemini run Google searches ("grounding"); the pages it used come back as
-  sources, which are resolved to their real web addresses here.
+- search=True lets Gemini run Google searches ("grounding") in two steps (see "web searches in two
+  steps" below); the pages it used come back as sources with their real web addresses.
 """
 import atexit
 import datetime as dt
@@ -316,7 +316,7 @@ def save_usage(job=None):
         urllib.request.urlopen(req, timeout=30).read()
         tot = sum(d["calls"] for d in USAGE.values())
         print(f"Gemini usage saved for the dashboard: {tot} requests, "
-              f"{sum(d['in'] for d in USAGE.values())} in / {sum(d['out'] + d['think'] for d in USAGE.values())} out tokens")
+              f"{sum(d['searches'] for d in USAGE.values())} Google searches, {sum(d['in'] for d in USAGE.values())} in / {sum(d['out'] + d['think'] for d in USAGE.values())} out tokens")
     except Exception as ex:
         print(f"Couldn't save Gemini usage: {ex}")
 
@@ -324,9 +324,64 @@ def save_usage(job=None):
 atexit.register(save_usage)
 
 
+# ---------------- web searches in two steps ----------------
+# Asked for "ONLY JSON", the newer Gemini models answer from memory: no search is run, no pages come back, and
+# the web addresses in the answer are made up (found 26 Dec 2026; scripts/search_check.py shows it). So a search
+# is asked in two steps: (1) search and write plain findings, which makes Google return the pages it really used;
+# (2) with no search tool, put those findings into the format the script needs, using only those pages.
+STEP1 = ("{prompt}\n\n----\nIMPORTANT: this is step 1 of 2. Ignore the answer format asked for above for now and do NOT write JSON. "
+         "Run several different Google searches for this task. Then write what you found as a plain bulleted list, one bullet "
+         "for each separate finding, giving every detail the task asks for (names, exact dates with the year, times, venue, "
+         "city, price; copy sentences word for word where a quote is asked for) and cite the page each one came from. "
+         "Write only what the pages say. If you find nothing, say so.")
+STEP2 = ("{prompt}\n\n----\nThis is step 2 of 2. The web search is already done. FINDINGS are below, with [n] marking the page each "
+         "statement came from, then the list of PAGES. Answer the task above now in exactly the format it asks for, using only the "
+         "FINDINGS. Any web address in your answer must be copied exactly from PAGES: the one marked on that finding, preferring the "
+         "organiser's or ticket seller's own page over news and listing sites. Leave out anything the FINDINGS don't support.\n\n"
+         "FINDINGS:\n{text}\n\nPAGES:\n{pages}")
+SEARCH_LOG = {"asked": 0, "searched": 0, "pages": 0}
+
+
+def _marked(text, meta):
+    """Put [n] page marks into the text where Google says a page supports it (offsets are in bytes)."""
+    b, at = text.encode("utf-8"), {}
+    for sup in meta.get("groundingSupports") or []:
+        end = (sup.get("segment") or {}).get("endIndex")
+        if end:
+            at.setdefault(min(int(end), len(b)), set()).update(sup.get("groundingChunkIndices") or [])
+    for end in sorted(at, reverse=True):
+        b = b[:end] + (" [" + ",".join(str(i + 1) for i in sorted(at[end])) + "]").encode() + b[end:]
+    return b.decode("utf-8", "ignore")
+
+
+def _lite():
+    """The cheap Flash-Lite models, for putting findings into a format; the normal ones if there are none."""
+    return [m for m in candidates() if "lite" in m][:2] + [m for m in candidates() if "lite" not in m][:1]
+
+
 def ask(prompt, search=False, temperature=0.2, models=None):
-    """Returns (text, sources). sources = [{'title': domain, 'uri': grounding link}].
+    """Returns (text, sources). sources = [{'title': domain, 'uri': real page address}] when search is on.
     models: try only these (in order), without affecting the shared model choice."""
+    if not search:
+        text, _ = _ask(prompt, False, temperature, models)
+        return text, []
+    text, meta = _ask(STEP1.format(prompt=prompt), True, temperature, models)
+    SEARCH_LOG["asked"] += 1
+    chunks = [(ch.get("web") or {}) for ch in meta.get("groundingChunks") or []]
+    if not chunks:
+        # nothing was searched (or no page came back): never pass on an answer from memory
+        print("  Google returned no pages for this question")
+        return "[]", []
+    SEARCH_LOG["searched"] += 1
+    SEARCH_LOG["pages"] += len(chunks)
+    pages = [{"title": (w.get("title") or "").lower(), "uri": real_url(w.get("uri", "")) or ""} for w in chunks]
+    listing = "\n".join(f"[{i + 1}] {p['uri'] or '(address not available)'} ({p['title']})" for i, p in enumerate(pages))
+    out, _ = _ask(STEP2.format(prompt=prompt, text=_marked(text, meta)[:24000], pages=listing), False, 0.0, _lite())
+    return out, [p for p in pages if p["uri"]]
+
+
+def _ask(prompt, search, temperature, models):
+    """One request. Returns (text, grounding details)."""
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature}}
     if search:
@@ -357,12 +412,7 @@ def ask(prompt, search=False, temperature=0.2, models=None):
         raise GeminiError("Empty answer: " + json.dumps(j.get("promptFeedback", {}))[:200])
     c = cands[0]
     text = "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts", []))
-    srcs = []
-    for ch in (c.get("groundingMetadata") or {}).get("groundingChunks", []) or []:
-        w = ch.get("web") or {}
-        if w.get("uri"):
-            srcs.append({"title": (w.get("title") or "").lower(), "uri": w["uri"]})
-    return text, srcs
+    return text, (c.get("groundingMetadata") or {})
 
 
 _resolved = {}

@@ -129,6 +129,24 @@ def risky(*texts):
     return any(r.search(t) for r in RISK_REJECT)
 
 
+def same_event(name, s, known_names):
+    """True when a listed event has nearly the same name within a day of this date (e.g. "Healthy Food Summit
+    Abuja 2027" and "Healthy Food Summit: Chefs, Nutritionists...")."""
+    w = set(lf.words(name))
+    for n, d in known_names:
+        try:
+            near = abs((dt.date.fromisoformat(d) - dt.date.fromisoformat(s)).days) <= 1
+        except ValueError:
+            continue
+        k = set(lf.words(n))
+        if near and w and k and len(w & k) >= max(min(2, len(w), len(k)), 0.7 * min(len(w), len(k))):
+            return True
+    return False
+
+
+NAMES = []  # (name, date) of everything on the site or waiting
+
+
 def clean_item(e, srcs, known, now_iso, online=False):
     """Validate one event from Gemini. Returns a Review-queue item, or (None, reason)."""
     if not isinstance(e, dict):
@@ -162,30 +180,31 @@ def clean_item(e, srcs, known, now_iso, online=False):
     nk = norm(name)
     if k in known or any(len(n) >= 10 and (n in nk or nk in n) for n, d in known if d == s):
         return None, "already on the site or waiting"
-    # source must be one of the pages Google actually returned
-    claimed = gemini.domain(str(e.get("source", "")))
-    match = next((x for x in srcs if claimed and (x["title"] == claimed or x["title"].endswith("." + claimed) or claimed.endswith(x["title"]))), None)
-    if match:
-        url = gemini.real_url(match["uri"])
-    else:
-        # Google's list of pages often leaves out the page Gemini quotes. Rather than drop the event, open that
-        # page (respecting robots.txt) and keep the event only if the page itself shows its name and date.
-        url = str(e.get("source", "")).strip()
-        if not url.startswith("http") or any(b in (claimed or "") for b in SKIP):
-            return None, "source not among the pages Google used"
-        if CHECKED[0] >= MAX_PAGE_CHECKS:
-            return None, "source not among the pages Google used (page checks used up)"
-        CHECKED[0] += 1
-        final, text, code = lf.open_page(url)
-        if code != 200:
-            return None, "source page couldn't be opened to confirm it"
-        nm, dm = lf.name_match(name, text), lf.date_match(s, text)
-        if not (dm and nm >= 0.6 or nm == 1.0 and dm):
-            return None, "source page doesn't show this event and date"
-        url = final
-    dom = gemini.domain(url) or match["title"]
+    if same_event(name, s, NAMES):
+        return None, "already on the site or waiting"
+    # The source must be a page Google really returned. Open it (respecting robots.txt) and check that it shows
+    # this event and date. Pages that refuse automated visits are kept, with a note for the reviewer.
+    url = str(e.get("source", "")).strip()
+    bare = lambda u: re.sub(r"^https?://(www\.)?|[?#].*$|/$", "", u.strip().lower())
+    match = next((x for x in srcs if bare(x["uri"]) == bare(url)), None)
+    if not match:
+        return None, "source not among the pages Google used"
+    url = match["uri"]
+    dom = gemini.domain(url)
     if any(b in dom for b in SKIP):
         return None, f"source site not accepted ({dom})"
+    note = "Check the details there before approving."
+    if CHECKED[0] < MAX_PAGE_CHECKS:
+        CHECKED[0] += 1
+        final, text, code = lf.open_page(url)
+        if code == 200 and len(text) > 600:
+            nm, dm = lf.name_match(name, text), lf.date_match(s, text)
+            if not dm or nm < 0.6:
+                return None, "source page doesn't show this event and date"
+            url, dom = final, gemini.domain(final) or dom
+            note = "The page was opened and shows this name and date."
+        else:
+            note = "NOT CHECKED: this page couldn't be read automatically, so open it and confirm the date before approving."
     cat = str(e.get("category", "")).strip()
     if cat not in CATS:
         cat = next((c for c in CATS if c.lower() in cat.lower()), "Festivals & Carnivals")
@@ -194,15 +213,18 @@ def clean_item(e, srcs, known, now_iso, online=False):
     org = str(e.get("organiser", "")).strip()[:80]
     if online and org:
         about = (about + " " if about else "") + f"Hosted by {org}."
-    official = any(dom == sdom or dom.endswith("." + sdom) for sdom in SELLERS)
-    src_note = f"Source: {dom}" + (f" ({url})" if url and not official else "") + ". Check the details there before approving."
+    official = any(dom == sdom or dom.endswith("." + sdom) for sdom in SELLERS) or lf.official(url) == "seller"
+    if lf.LISTING_PATH.search(lf.urllib.parse.urlparse(url).path):
+        official = False  # a search or listing page is never "the" ticket page
+    src_note = f"Source: {dom}" + (f" ({url})" if url and not official else "") + f". {note}"
     known.add(k)
+    NAMES.append((name, s))
     return {
         "iid": f"{int(time.time() * 1000)}-{random.randrange(36**5):05x}",
         "name": name, "cat": cat, "s": s, "e": ed.isoformat(), "time": str(e.get("time", "")).strip()[:30],
         "venue": str(e.get("venue", "")).strip()[:160], "city": city, "state": str(e.get("state", "")).strip()[:40],
         "fee": price, "about": (about + " " if about else "") + src_note,
-        "link": url if (official or online) else "", "img": "", "src": "smart-sweep", "at": now_iso,
+        "link": url if (official or (online and lf.official(url))) else "", "img": "", "src": "smart-sweep", "at": now_iso,
         **({"online": 1, "plat": next((p for p in PLATS if p.lower() == str(e.get("platform", "")).strip().lower()), "Online"),
             "venue": ""} if online else {}),
     }, "ok"
@@ -251,15 +273,18 @@ def main():
     try:
         for e in json.load(open(ROOT / "data" / "landing.json"))["ev"]:
             known.add(key(e))
+            NAMES.append((e.get("name") or e.get("n") or "", e.get("s") or ""))
     except Exception:
         pass
     waiting = []
     if db:
         for r in db.col("events"):
             known.add(key(r["data"]))
+            NAMES.append((r["data"].get("name") or r["data"].get("n") or "", r["data"].get("s") or ""))
         waiting = (db.get("submissions", "sweep") or {}).get("items", [])
         for it in waiting:
             known.add(key(it))
+            NAMES.append((it.get("name") or "", it.get("s") or ""))
 
     log("Models to try: " + ", ".join(m.split("/")[-1] for m in gemini.candidates()))
     now_iso = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -314,6 +339,7 @@ def main():
 
     for q in gemini.QUOTA_LOG:
         log(f"Quota: {q}")
+    log(f"Google searches that returned pages: {gemini.SEARCH_LOG['searched']} of {gemini.SEARCH_LOG['asked']} ({gemini.SEARCH_LOG['pages']} pages)")
     log(f"Model used: {gemini.model() if not gemini.QUOTA_LOG or len(gemini._dead) < len(gemini.candidates()) else 'none'}")
     log(f"\n{len(items)} new events for review. Skipped: " + ", ".join(f"{v} {k}" for k, v in sorted(reasons.items(), key=lambda x: -x[1])))
     for it in items[:60]:
