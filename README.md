@@ -195,6 +195,11 @@ through `api/notify.js` and `api/_gh.js` on Vercel, which start jobs with GitHub
 - **Every 15 minutes** a Supabase timer asks Vercel whether any job missed its time by 20 minutes or more, and
   starts it. Page jobs start one at a time so they never cancel each other. If GitHub's late timer run turns
   up afterwards, the Gemini jobs see they already ran and skip, so credit isn't spent twice.
+- **Find new events** (dashboard, admin only): pick dates and a place and press Find events. It starts the
+  "Monday event sweep" job with those dates (`/api/notify/?kick=search`, checked in `api/_gh.js`), progress is
+  saved in Supabase (`jobs/search`), and new events wait in Review. It uses the same GitHub token as below.
+  If the button ever stops working: GitHub → Actions → Monday event sweep → Run workflow → part `custom`,
+  with a first and last date like `2027-02-01`.
 - The dashboard warnings have **Publish now / Run it now** buttons (admin only).
 
 One-time setup:

@@ -4,6 +4,7 @@
 # Nothing goes live until an admin approves it.
 # Secrets: SUPABASE_URL, SUPABASE_SERVICE_KEY, GEMINI_API_KEY (and optionally EVENTBRITE_TOKEN).
 name: Monday event sweep
+run-name: ${{ github.event.inputs.button == '1' && 'Event search from the dashboard' || 'Monday event sweep' }}
 
 on:
   schedule:
@@ -19,6 +20,12 @@ on:
         default: ""
       end:
         description: "custom only: last date (YYYY-MM-DD)"
+        default: ""
+      where:
+        description: "all, lagos, abuja, ph, southwest, southeast, north or online"
+        default: all
+      button:
+        description: "leave this empty (the dashboard button sets it)"
         default: ""
   push:
     branches: [main]
@@ -51,8 +58,8 @@ jobs:
         run: |
           skip=0
           if [ "$EVENT" = "schedule" ]; then
-            n=$(gh run list -R "$GITHUB_REPOSITORY" -w "$WF" -L 6 --json databaseId,createdAt \
-                -q "[.[] | select(.databaseId != $RUN_ID) | select((now - (.createdAt | fromdateiso8601)) < 10800)] | length" || echo 0)
+            n=$(gh run list -R "$GITHUB_REPOSITORY" -w "$WF" -L 6 --json databaseId,createdAt,displayTitle \
+                -q "[.[] | select(.databaseId != $RUN_ID and .displayTitle != \"Event search from the dashboard\") | select((now - (.createdAt | fromdateiso8601)) < 10800)] | length" || echo 0)
             [ "${n:-0}" -gt 0 ] && skip=1
           fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
@@ -68,6 +75,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Sources list (sites, feeds, Eventbrite)
+        if: github.event.inputs.part != 'custom' && github.event.inputs.part != 'check'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -84,10 +92,27 @@ jobs:
           SWEEP_PART: ${{ github.event.inputs.part }}
           SWEEP_START: ${{ github.event.inputs.start }}
           SWEEP_END: ${{ github.event.inputs.end }}
+          SWEEP_WHERE: ${{ github.event.inputs.where }}
+          SWEEP_BUTTON: ${{ github.event.inputs.button }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/smart_sweep.py
+      - name: Tell the dashboard if the search stopped with an error
+        if: failure() && github.event_name != 'push' && github.event.inputs.part != 'check'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          cd scripts && python - <<'PY'
+          import datetime as dt, os
+          from sweep import DB
+          db = DB(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
+          d = db.get("jobs", "search") or {}
+          if d.get("state") != "done":
+              d.update(state="error", why="The search stopped with an error. Try again.", at=dt.datetime.now(dt.timezone.utc).isoformat())
+              db.put("jobs", "search", d)
+          PY
       - name: Search check (prints what Google returned, saves nothing)
         if: github.event.inputs.part == 'check'
         env:

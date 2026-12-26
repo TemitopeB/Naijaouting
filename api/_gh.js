@@ -47,10 +47,10 @@ async function recentRuns() {
 /* is a data job running or waiting? then starting another would cancel the waiting one */
 const dataBusy = runs => runs.some(x => DATA.has(x.name) && BUSY.has(x.status));
 
-async function dispatch(file) {
+async function dispatch(file, inputs) {
   const r = await gh("/workflows/" + file + "/dispatches", { method: "POST", headers: {
     Authorization: "Bearer " + token(), Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "naijaouting-site", "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main" }) });
+    "User-Agent": "naijaouting-site", "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ ref: "main" }, inputs ? { inputs } : {})) });
   return r.ok ? { ok: true } : { ok: false, why: r.message || ("GitHub said " + r.status) };
 }
 
@@ -64,6 +64,33 @@ async function kick(file) {
     return { ok: true, started: false, why: "already waiting to run" };
   if (job.data && dataBusy(runs)) return { ok: true, started: false, why: "another page job is running; it will be picked up next" };
   const d = await dispatch(file);
+  return d.ok ? { ok: true, started: true } : d;
+}
+
+/* "Find new events" on the dashboard: search chosen dates and places. Everything is checked here, because
+   these values are handed to a GitHub job. */
+const SEARCH_RUN = "Event search from the dashboard";
+const WHERE = new Set(["all", "lagos", "abuja", "ph", "southwest", "southeast", "north", "online"]);
+function searchInputs(q, now) {
+  const from = String(q.from || ""), to = String(q.to || ""), where = String(q.where || "all"), ok = /^\d{4}-\d{2}-\d{2}$/;
+  const day = s => { const t = Date.parse(s + "T00:00:00Z"); return ok.test(s) && !isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? t : NaN; };
+  const a = day(from), b = day(to), today = Date.parse(new Date((now || Date.now()) + 36e5).toISOString().slice(0, 10) + "T00:00:00Z");
+  if (isNaN(a) || isNaN(b)) return { why: "pick a first and a last date" };
+  if (b < a) return { why: "the last date is before the first one" };
+  if (b < today) return { why: "those dates have passed" };
+  if (b - a > 92 * 864e5) return { why: "search 3 months or less at a time" };
+  if (b > today + 370 * 864e5) return { why: "pick dates within the next 12 months" };
+  if (!WHERE.has(where)) return { why: "unknown place" };
+  return { inputs: { part: "custom", start: from, end: to, where, button: "1" } };
+}
+async function search(q) {
+  const x = searchInputs(q);
+  if (!x.inputs) return { ok: false, why: x.why };
+  if (!token()) return { ok: false, why: "GITHUB_DISPATCH_TOKEN is not set in Vercel" };
+  const runs = await recentRuns();
+  if (!runs) return { ok: false, why: "couldn't read the job list from GitHub (check the token)" };
+  if (runs.some(r => r.name === JOBS["sweep.yml"].name && BUSY.has(r.status))) return { ok: true, started: false, why: "a search is already running" };
+  const d = await dispatch("sweep.yml", x.inputs);
   return d.ok ? { ok: true, started: true } : d;
 }
 
@@ -94,7 +121,7 @@ async function tick() {
   for (const [file, job] of Object.entries(JOBS)) {
     const slot = lastSlot(job, now);
     if (!slot || now - slot < 20 * 60000 || now - slot > 20 * 3600000) continue;  // not due yet, or too old to matter
-    const ran = runs.some(x => x.name === job.name && new Date(x.created_at).getTime() >= slot - 5 * 60000);
+    const ran = runs.some(x => x.name === job.name && x.display_title !== SEARCH_RUN && new Date(x.created_at).getTime() >= slot - 5 * 60000);
     if (ran) continue;
     if (job.data && busy) { waiting.push(file); continue; }
     const d = await dispatch(file);
@@ -103,4 +130,4 @@ async function tick() {
   return { ok: true, started, waiting };
 }
 
-module.exports = { kick, tick, KICK, JOBS, lastSlot, token };
+module.exports = { kick, search, searchInputs, tick, KICK, JOBS, lastSlot, token };

@@ -2987,6 +2987,13 @@ button.dxk{cursor:pointer}
 .nxw .dqi{width:32px;height:32px;border-radius:10px}
 .nxok{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mu);padding-top:12px;margin-top:auto;border-top:1px solid var(--ln)}.nxok span{display:inline-flex;align-items:center;gap:7px}.nxok .dled{box-shadow:none;width:7px;height:7px}.nxv{margin-left:auto}
 .nxsp{margin-top:auto;padding-top:12px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:3px}.nxsph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.nxsph small{font-size:12px;color:var(--mu)}.nxsph b{font:600 16px var(--fd);font-variant-numeric:tabular-nums}.nxsp>span{font-size:12px;color:var(--mu);line-height:1.45}.nxsp+.nxok{margin-top:10px}
+.fnd .fnl{font-size:13px;font-weight:600;margin:2px 0 8px}.fnch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fnch button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--pn);color:var(--tx);font:600 13.5px var(--fb);cursor:pointer}.fnch button span{font-weight:500;font-size:12.5px;color:var(--mu);font-variant-numeric:tabular-nums}.fnch button:hover{border-color:var(--ac)}.fnch button.on{background:var(--ons);border-color:var(--on);color:var(--on)}.fnch button.on span{color:inherit}
+.fnf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:12px;align-items:end}.fnf label{display:block;font-size:12.5px;font-weight:600;min-width:0}.fnf input,.fnf select{display:block;width:100%;min-width:0;height:44px;margin-top:6px;border:1px solid var(--ln);border-radius:12px;background:var(--pn);color:var(--tx);font:500 14px var(--fb);padding:0 12px}.fnf .dbtn{height:44px;padding:0 20px;justify-content:center;white-space:nowrap}.fnf .dbtn:disabled{opacity:.5;cursor:default}
+.fnd .fnn{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--mu)}
+.fns{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--pn3)}.fns:empty{display:none}.fns .fnt{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}.fns b{font-size:14px;font-weight:600;display:block}.fns small{font-size:12.5px;color:var(--mu);line-height:1.5;display:block}.fns .nxbar i{transition:width .5s ease-out}
+@media(max-width:900px){.fnf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fnf .fnw,.fnf .dbtn{grid-column:1/-1}.fnf input,.fnf select{font-size:16px;-webkit-appearance:none;appearance:none}.fnf select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23789' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}}
+@media(prefers-reduced-motion:reduce){.fns .nxbar i{transition:none}}
 .nxgb{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:14px;background:var(--pn3);margin-bottom:6px}.nxgbt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.nxgbt b{font:600 24px/1 var(--fd);font-variant-numeric:tabular-nums}.nxgbt span{font-size:13px;color:var(--mu)}.nxgbt em{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--drs);color:#9B2A17}
 .nxbar{height:8px;border-radius:99px;background:var(--ln);overflow:hidden}.nxbar i{display:block;height:100%;border-radius:99px;background:var(--dg)}.nxgb.o .nxbar i{background:var(--do)}.nxgb.r .nxbar i{background:var(--dr)}
 .nxgbc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nxgbc label{font-size:13px;font-weight:600}.nxgbc input{width:84px;height:34px;border:1px solid var(--ln);border-radius:9px;background:var(--pn);color:var(--tx);font:600 14px var(--fb);padding:0 10px}.nxgbc small{flex-basis:100%;font-size:12px;color:var(--mu)}.nxbp{background:var(--tx)!important;color:var(--pn)!important}
@@ -4953,6 +4960,8 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="moresh"){e.tar
  if(t.tagName==="A"&&(a==="go"||a==="open"))e.preventDefault();
  if(a==="flyrm"){e.preventDefault();flyRemove();return}
  if(a==="kick"){e.preventDefault();kickJob(t.dataset.v,t);return}
+ if(a==="findgo"){e.preventDefault();findGo();return}
+ if(a==="findm"){FIND.from=t.dataset.f;FIND.to=t.dataset.t;const f=$("#fnfrom"),g=$("#fnto");if(f)f.value=FIND.from;if(g)g.value=FIND.to;findPaint();return}
  if(a==="asvis"||a==="asadm"){e.preventDefault();try{if(a==="asvis")sessionStorage.setItem("ne_asvis","1");else sessionStorage.removeItem("ne_asvis")}catch(x){}location.reload();return}
  if(a==="sideopen"||a==="sideclose"){sideMenu(a==="sideopen");return}
  if(document.documentElement.classList.contains("sbopen")&&t.closest("#side"))sideMenu(false,1);
@@ -6154,7 +6163,7 @@ async function dashLoad(force){if(DASH.prev==null){let l=0,p=0;try{l=+localStora
  const sb=window.NO_SB;
  try{if(sb){const r=await sb.from("daily_stats").select("day,k,n").gte("day",dashDay(61)).limit(20000);
    if(r.error){DASH.rows=null;DASH.err=/does not exist|not find|schema cache|42P01|PGRST205/i.test(r.error.message||"")?"setup":"error"}else{DASH.rows=r.data||[];DASH.err=""}
-   const j=await sb.from("docs").select("col,id,data").in("col",["jobs","leads"]);if(!j.error)DASH.gem={};(j.data||[]).forEach(x=>{if(x.col==="jobs"&&x.id==="recheck")DASH.jobs=x.data;if(x.col==="jobs"&&x.id==="links")DASH.links=x.data;if(x.col==="jobs"&&x.id==="sweep")DASH.sweep=x.data;if(x.col==="jobs"&&/^gem-/.test(x.id))(DASH.gem=DASH.gem||{})[x.id]=x.data;if(x.col==="jobs"&&x.id==="switches")DASH.sw=x.data;if(x.col==="leads"&&x.id==="news")DASH.leads=x.data})}}catch(x){DASH.err="error"}
+   const j=await sb.from("docs").select("col,id,data").in("col",["jobs","leads"]);if(!j.error)DASH.gem={};(j.data||[]).forEach(x=>{if(x.col==="jobs"&&x.id==="recheck")DASH.jobs=x.data;if(x.col==="jobs"&&x.id==="links")DASH.links=x.data;if(x.col==="jobs"&&x.id==="sweep")DASH.sweep=x.data;if(x.col==="jobs"&&x.id==="search"&&!(FIND.st&&Date.parse(FIND.st.at||0)>Date.parse((x.data||{}).at||0)))FIND.st=x.data;if(x.col==="jobs"&&/^gem-/.test(x.id))(DASH.gem=DASH.gem||{})[x.id]=x.data;if(x.col==="jobs"&&x.id==="switches")DASH.sw=x.data;if(x.col==="leads"&&x.id==="news")DASH.leads=x.data})}}catch(x){DASH.err="error"}
  /* people who signed in: totals, and the organiser names. Emails and saved lists are not downloaded. */
  try{if(sb){const q=()=>sb.from("docs").select("id",{count:"exact",head:true}).eq("col","users").neq("id",UID||"-"),wk=new Date(Date.now()-7*864e5).toISOString();
    const r=await Promise.all([q(),q().gte("created_at",wk),q().not("data->>org","is",null),sb.from("docs").select("id,created_at,org:data->org").eq("col","users").neq("id",UID||"-").not("data->>org","is",null).order("created_at",{ascending:false}).limit(5)]);
@@ -6179,9 +6188,9 @@ function dashChart(a,b){const W=640,H=190,L=34,B=165,T=14,n=a.length,mx=Math.max
   '<circle cx="'+X(n-1)+'" cy="'+Y(last[1])+'" r="5.5" class="ddot"/></svg>'}
 /* Gemini spend and switches, shared by the dashboard and the flyer reader */
 const GEMJOBS=[["recheck","Daily check","Reads event pages closely and searches the news for changes, twice a day. The free link and keyword checks keep running when this is off.","Event pages aren’t read closely and the news isn’t searched, so some cancellations and changes won’t be spotted."],
- ["news","News","Reads event news articles once a day.","New event news isn’t read."],["smart_sweep","Monday sweep","Searches the web for new events every Monday.","No new events are found by web search on Mondays."],
+ ["news","News","Reads event news articles once a day.","New event news isn’t read."],["smart_sweep","Event search","Searches the web for new events every Monday and Thursday, and when you use Find new events above.","No new events are found by web search, and Find new events won’t start."],
  ["linkfind","Link finder","Looks for missing ticket links every Monday.","Missing ticket links aren’t looked for."]];
-const GEMJN={recheck:"Daily check",news:"News",smart_sweep:"Monday sweep",sweep:"Monday sweep",linkfind:"Link finder",web:"Flyer reading"};
+const GEMJN={recheck:"Daily check",news:"News",smart_sweep:"Event search",sweep:"Event search",linkfind:"Link finder",web:"Flyer reading"};
 function gemPrice(m,d){const v=parseFloat((String(m).match(/gemini-(\d+(?:\.\d+)?)/)||[0,0])[1]);return v>=3.6?(d<"2027-01-01"?[.75,3.75]:[1.5,7.5]):v>=3.5?[1.5,9]:v>=3?[.5,3]:v>=2.5?[.3,2.5]:[1.5,7.5]}
 function gemSpend(gd,pred,job){let c=0,sr=0;const by={};Object.entries(gd||{}).forEach(([id,doc])=>{const jk=doc.job||id.replace(/^gem-/,"");if(job&&jk!==job&&!(job==="web"&&/^web/.test(jk))&&!(job==="smart_sweep"&&jk==="sweep"))return;const jn=GEMJN[jk]||jk||"Other";
  Object.entries(doc.days||{}).forEach(([d,ms])=>{if(!pred(d))return;Object.entries(ms||{}).forEach(([m,u])=>{const p=gemPrice(m,d),x=(+u.in||0)*p[0]/1e6+((+u.out||0)+(+u.think||0))*p[1]/1e6;c+=x;sr+=+u.searches||0;by[jn]=(by[jn]||0)+x})})});return {c,sr,by}}
@@ -6197,6 +6206,53 @@ async function gemGate(){if(Date.now()-GEMGATE.t<120e3)return GEMGATE.why;let wh
   if(sw.pause)why="Gemini is paused in your dashboard. Switch on “Use Gemini” there, then press Read again.";
   else if(b>0&&spent>=b&&sw.resume!==mon)why="This month’s Gemini budget ($"+b.toFixed(2)+") is used up. Raise it or tap Resume this month in your dashboard, then press Read again."}catch(x){}
  GEMGATE={t:Date.now(),why};return why}
+/* ---------- "Find new events": the admin picks dates and a place, a GitHub job searches, results wait in Review ---------- */
+const FINDW=[["all","All of Nigeria",20],["lagos","Lagos",3],["abuja","Abuja",3],["ph","Port Harcourt and Rivers",3],["southwest","Ibadan and the South West",3],["southeast","Enugu, Calabar and the South East",3],["north","Kano, Kaduna, Jos and the North",3],["online","Online events",2]];
+const FIND={from:"",to:"",where:"all",st:null,t:0};
+const findBusy=x=>!!(x&&/^(queued|running)$/.test(x.state)&&Date.now()-Date.parse(x.at||0)<(x.state==="queued"?12:10)*6e4);
+/* quick choices: this month from today, then the next three months, each with how many events you already have */
+function findMonths(){const y=+TODAY.slice(0,4),m=+TODAY.slice(5,7)-1,last=(Y,M)=>new Date(Date.UTC(Y,M+1,0)).toISOString().slice(0,10),L=[];
+ for(let i=0;i<4;i++){const d=new Date(Date.UTC(y,m+i,1)),Y=d.getUTCFullYear(),M=d.getUTCMonth(),f=i?d.toISOString().slice(0,10):TODAY;L.push([f,last(Y,M),i?MON[M]+(Y!==y?" "+Y:""):"Rest of "+MON[M]])}return L}
+const findCount=(a,b)=>all().filter(v=>v.s<=b&&(v.e||v.s)>=a&&!isCx(v)).length;
+const findDay=d=>{const x=new Date(d+"T00:00:00");return isNaN(x)?"":x.getDate()+" "+MON[x.getMonth()]};
+function findErr(){const a=FIND.from,b=FIND.to,n=(Date.parse(b)-Date.parse(a))/864e5;if(!a||!b||isNaN(n))return"Pick a first and a last date.";if(n<0)return"The last date is before the first one.";if(b<TODAY)return"Those dates have passed.";if(n>92)return"Search 3 months or less at a time.";if(b>add(TODAY,365))return"Pick dates within the next 12 months.";return""}
+function findStop(){const SW=gemSw();if(SW.pause)return"Gemini is paused. Switch it on under Automatic jobs and alerts.";if((SW.off||{}).smart_sweep)return"The event search is switched off under Automatic jobs and alerts.";
+ if(FIND.cap)return"This month’s Gemini budget is used up. Raise it under Automatic jobs and alerts.";return""}
+function findNote(){const er=findErr(),st=findStop(),w=FINDW.find(x=>x[0]===FIND.where)||FINDW[0];if(st)return esc(st);if(er)return esc(er);
+ const c=w[2]*(dashDay(0)>="2027-01-01"?.024:.012);return "You have "+findCount(FIND.from,FIND.to)+" events on in these dates, across all cities. This search takes about "+(w[2]>5?"10 to 15":"3")+" minutes and uses roughly $"+c.toFixed(2)+" of Gemini credit."}
+function findStatus(){const x=FIND.st;if(!x||!x.state)return"";const w=(FINDW.find(f=>f[0]===x.where)||FINDW[0])[1],t=Date.parse(x.at||0),when=findDay(x.from)+" to "+findDay(x.to),busy=findBusy(x);
+ if(!busy&&Date.now()-t>3*864e5)return"";
+ const box=(b,sm,btn)=>'<div class="fnt"><div><b>'+b+'</b><small>'+sm+'</small></div>'+(btn||"")+'</div>',rv='<button class="nxb nxbp" data-a="review">Open Review</button>',ne=n=>n+" new event"+(n===1?"":"s"),h=esc(w)+" · "+when;
+ if(x.state==="queued")return busy?box("Starting the search…",h+". This takes about a minute."):box("The search didn’t start",h+". Try again in a few minutes.");
+ if(x.state==="running"){if(!busy)return box("The search stopped before it finished",h+". Try again.");const tot=Math.max(1,+x.total||1),d=Math.min(tot,+x.done||0),p=Math.max(4,Math.round(d/tot*100));
+  return box("Searching "+esc(x.now||w)+"…",h+". "+d+" of "+tot+" searches done, "+(+x.kept||0)+" possible events so far. You can leave this page.")+'<div class="nxbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'" aria-label="Search progress"><i style="width:'+p+'%"></i></div>'}
+ if(x.state==="done"){const n=+x.kept||0,miss=x.why?" "+esc(x.why):+x.missed?" "+(+x.missed)+" of "+(+x.total)+" searches failed, so there may be more to find.":"";
+  return n?box(ne(n)+" sent to Review",h+". Finished "+dashAgo(t)+"."+miss,rv):box("Nothing new this time",h+". Finished "+dashAgo(t)+"."+(miss||" Everything found is already on the site, waiting, or was rejected before."))}
+ return box(x.state==="paused"?"The search is paused":"The search didn’t finish",esc((w=>w.charAt(0).toUpperCase()+w.slice(1).replace(/[.\s]*$/,"."))(String(x.why||"Try again")))+" "+h+".")}
+/* change only this box, so the dates you're choosing and the page position stay put */
+function findPaint(){const b=$("#nxfind");if(!b)return;const n=b.querySelector(".fnn"),s=b.querySelector(".fns"),g=b.querySelector(".dbtn"),h=findStatus(),busy=findBusy(FIND.st);
+ n.innerHTML=findNote();if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}g.disabled=busy||!!findErr()||!!findStop();g.textContent=busy?"Searching…":"Find events";
+ b.querySelectorAll(".fnch button").forEach(x=>{const on=x.dataset.f===FIND.from&&x.dataset.t===FIND.to;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})}
+async function findPoll(){clearTimeout(FIND.t);if(!ADMIN||!findBusy(FIND.st)){findPaint();return}
+ FIND.t=setTimeout(async()=>{if(!document.hidden&&S.view==="dash"&&window.NO_SB)try{const r=await NO_SB.from("docs").select("data").eq("col","jobs").eq("id","search").limit(1),d=r.data&&r.data[0]&&r.data[0].data;
+   if(d&&Date.parse(d.at||0)>=Date.parse(FIND.st.at||0)){FIND.st=d;if(d.state==="done")toast(+d.kept?(+d.kept)+" new event"+(+d.kept===1?"":"s")+" sent to Review.":"The search finished. Nothing new this time.")}}catch(x){}
+  findPaint();findPoll()},12e3)}
+async function findGo(){if(!ADMIN||findBusy(FIND.st))return;const er=findErr()||findStop();if(er){toast(er);return}
+ const old=FIND.st,q={state:"queued",from:FIND.from,to:FIND.to,where:FIND.where,at:new Date().toISOString(),by:"button"};FIND.st=q;findPaint();let m="";
+ try{const ss=window.NO_SB?await NO_SB.auth.getSession():null,tk=ss&&ss.data&&ss.data.session&&ss.data.session.access_token;
+  const r=await fetch("/api/notify/?kick=search&from="+FIND.from+"&to="+FIND.to+"&where="+FIND.where,{method:"POST",headers:tk?{Authorization:"Bearer "+tk}:{}}),j=await r.json().catch(()=>({}));
+  if(j.ok&&j.started){toast("Search started. New events will wait in Review.");findPoll();return}
+  m=j.ok?"A search is already running. Try again when it finishes.":/GITHUB_DISPATCH_TOKEN|check the token|credentials/i.test(j.why||"")?"The GitHub token in Vercel is missing or has expired. The README shows how to replace it.":j.why?"Couldn’t start it: "+j.why+".":"Couldn’t start it. Try again."}catch(x){m="Couldn’t start it. Check your connection and try again."}
+ FIND.st=old;findPaint();toast(m)}
+function findCard(cap){FIND.cap=!!cap;const M=findMonths();if(!FIND.from){const p=M[1];FIND.from=p[0];FIND.to=p[1]}
+ const busy=findBusy(FIND.st);if(busy)setTimeout(findPoll,0);
+ return '<div class="dc fnd" id="nxfind"><div class="dhd"><h3>Find new events</h3><small>Nothing goes live until you approve it</small></div>'+
+ '<div class="fnl" id="fnl">Which dates?</div><div class="fnch" role="group" aria-labelledby="fnl">'+M.map(x=>{const on=x[0]===FIND.from&&x[1]===FIND.to,n=findCount(x[0],x[1]);return '<button type="button" data-a="findm" data-f="'+x[0]+'" data-t="'+x[1]+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+x[2]+'<span>'+n+' event'+(n===1?"":"s")+'</span></button>'}).join("")+'</div>'+
+ '<div class="fnf"><label>From<input type="date" id="fnfrom" value="'+FIND.from+'" min="'+TODAY+'" max="'+add(TODAY,365)+'"></label><label>To<input type="date" id="fnto" value="'+FIND.to+'" min="'+TODAY+'" max="'+add(TODAY,365)+'"></label>'+
+ '<label class="fnw">Where<select id="fnwhere">'+FINDW.map(w=>'<option value="'+w[0]+'"'+(w[0]===FIND.where?" selected":"")+'>'+w[1]+'</option>').join("")+'</select></label>'+
+ '<button type="button" class="dbtn" data-a="findgo"'+(busy||findErr()||findStop()?" disabled":"")+'>'+(busy?"Searching…":"Find events")+'</button></div>'+
+ '<p class="fnn">'+findNote()+'</p><div class="fns" role="status">'+findStatus()+'</div></div>'}
+document.addEventListener("input",e=>{const k={fnfrom:"from",fnto:"to",fnwhere:"where"}[e.target&&e.target.id];if(!k)return;FIND[k]=e.target.value;findPaint()});
 function dashView(){
  if(!ADMIN)return '<div class="dpage"><div class="dsh"><div class="dnone"><h2 class="h">Admin dashboard</h2><p>Sign in as the admin to see the dashboard.</p><a class="btn p" href="/admin/">Admin sign-in</a></div></div></div>';
  dashLoad();
@@ -6305,6 +6361,7 @@ function dashView(){
  '<div class="dc" id="nxwarn"><div class="dhd"><h3>Warnings</h3><small>'+(W.length?W.length+" to look at":"All quiet")+'</small></div><div class="dcbody">'+warnH+'</div></div>'+
  '<div class="dc dfill" id="nxaway"><div class="dhd"><h3>While you were away</h3><small>'+(prev?"Last visit "+dashAgo(prev):"Newest first")+'</small></div><div class="dcbody">'+awH+'</div></div>'+
  '</div></div>'+
+ findCard(capHit)+
  (()=>{const pct=BUD>0?Math.min(100,Math.round(spentM/BUD*100)):0,lvl=capHit?"r":pct>=80?"o":"g",nm=new Date(NOW.getFullYear(),NOW.getMonth()+1,1);
   const tg=(k,on,dis)=>'<button class="nxt'+(on?" on":"")+(dis?" dim":"")+'" role="switch" aria-checked="'+on+'" data-a="gsw" data-v="'+k+'" aria-label="'+(k==="all"?"Use Gemini":esc((GEMJOBS.find(j=>j[0]===k)||[,k])[1]))+'"><i></i></button>';
   const lastRun=k=>{const ds=Object.entries(gd).filter(([id,d])=>{const jk=d.job||id.replace(/^gem-/,"");return jk===k||(k==="web"&&/^web/.test(jk))||(k==="smart_sweep"&&jk==="sweep")}).flatMap(([,d])=>Object.keys(d.days||{})).sort();return ds&&ds.length?"Last used "+(ds[ds.length-1]===dashDay(0)?"today":ds[ds.length-1]===dashDay(1)?"yesterday":new Date(ds[ds.length-1]+"T00:00:00").getDate()+" "+MON[new Date(ds[ds.length-1]+"T00:00:00").getMonth()]):"Not used yet"};

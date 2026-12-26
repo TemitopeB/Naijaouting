@@ -173,10 +173,10 @@ module.exports = async (req, res) => {
   /* dashboard button: "Publish now" and friends. Only for a signed-in admin. */
   if (q.kick !== undefined) {
     if (req.method !== "POST") return res.status(405).json({ ok: false, why: "Use POST" });
-    const file = GH.KICK[String(q.kick)];
+    const find = q.kick === "search", file = find ? "sweep.yml" : GH.KICK[String(q.kick)];
     if (!file) return res.status(400).json({ ok: false, why: "unknown job" });
     if (!(await isAdmin(req))) return res.status(401).json({ ok: false, why: "sign in as admin first" });
-    return res.status(200).json(await GH.kick(file));
+    return res.status(200).json(find ? await GH.search(q) : await GH.kick(file));
   }
   /* Supabase timer, every 15 minutes: start any job GitHub's own timer has missed */
   if (q.tick !== undefined) {

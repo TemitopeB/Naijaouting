@@ -63,6 +63,9 @@ THEMES = [
     ["Business", "Tech", "Careers & Education", "Expos & Trade Fairs", "Workshops & Classes"],
     ["Arts & Culture", "Fashion", "Food & Drink", "Books & Literature", "Sports", "Faith", "Kids & Family", "Markets & Pop-ups"],
 ]
+# What the dashboard's "Where" list sends (events/index.html FINDW) and the regions it searches
+WHERE = {"lagos": [REGIONS[0]], "abuja": [REGIONS[1]], "ph": [REGIONS[2]], "southwest": [REGIONS[3]],
+         "southeast": [REGIONS[4]], "north": [REGIONS[5]], "online": []}
 # Online events and webinars by Nigerian organisers (searched once each, nationwide)
 WEB_THEMES = [
     ["Business", "Tech", "Careers & Education"],
@@ -109,7 +112,7 @@ Answer with ONLY a JSON array (no other text), up to 12 items, each:
 
 WEB_PROMPT = """Today is {today} in Lagos, Nigeria.
 Use Google Search to find specific public ONLINE events and webinars (Zoom, Google Meet, Microsoft Teams, YouTube Live,
-LinkedIn Live and similar) hosted by Nigerian organisers or for a Nigerian audience, taking place between {today} and {end}.
+LinkedIn Live and similar) hosted by Nigerian organisers or for a Nigerian audience, taking place between {start} and {end}.
 Topics to look for: {cats}.
 
 Rules:
@@ -239,6 +242,7 @@ def main():
                     help="near = next 4 weeks, far = weeks 5-12, custom = --start/--end, auto = near on Mondays, far otherwise")
     ap.add_argument("--start", default=os.environ.get("SWEEP_START") or None)
     ap.add_argument("--end", default=os.environ.get("SWEEP_END") or None)
+    ap.add_argument("--where", choices=["all", *WHERE], default=os.environ.get("SWEEP_WHERE") or "all")
     args = ap.parse_args()
 
     if not os.environ.get("GEMINI_API_KEY"):
@@ -294,12 +298,35 @@ def main():
     set_window(part, args.start, args.end)
     log(f"Dates searched: {START} to {END} ({PART})")
     # webinars are announced late, so they're only searched on the near-term sweep
-    jobs = (([("Online", t) for t in WEB_THEMES] if PART == "near" else []) + [(r, t) for t in THEMES for r in REGIONS])[:args.max_calls]
+    # (or when asked for from the dashboard)
+    web = PART == "near" or args.where == "online" or (PART == "custom" and args.where == "all")
+    jobs = ([(r, t) for t in THEMES for r in WHERE.get(args.where, REGIONS)] + ([("Online", t) for t in WEB_THEMES] if web else []))[:args.max_calls]
+    status = {"state": "running", "from": START.isoformat(), "to": END.isoformat(), "where": args.where, "total": len(jobs),
+              "done": 0, "kept": 0, "by": "button" if os.environ.get("SWEEP_BUTTON") == "1" else "timer", "started": now_iso}
+
+    def tell(**kw):
+        """Progress for the dashboard's "Find new events" box (docs: jobs/search)."""
+        status.update(kw, at=dt.datetime.now(dt.timezone.utc).isoformat())
+        if db:
+            try:
+                db.put("jobs", "search", status)
+            except Exception as ex:
+                log(f"Couldn't save the progress: {ex}")
+
+    if END < START:
+        tell(state="error", why="Those dates have passed. Pick later ones.")
+        return
+    blocked = gemini.gate()
+    if blocked:
+        tell(state="paused", why=blocked.replace("Paused: ", ""))
+        return
+    tell()
     items, reasons, report = [], {}, ["| Region | Themes | Found | Kept |", "|---|---|---|---|"]
     for i, (region, cats) in enumerate(jobs):
         online = region == "Online"
+        tell(done=i, now="online events" if online else region.split(" (")[0], kept=len(items))
         if online:
-            prompt = WEB_PROMPT.format(today=TODAY.isoformat(), end=(TODAY + dt.timedelta(days=28)).isoformat(),
+            prompt = WEB_PROMPT.format(today=TODAY.isoformat(), start=START.isoformat(), end=END.isoformat(),
                                        cats=", ".join(cats), plats=", ".join(PLATS), allcats=" | ".join(CATS))
         else:
             prompt = PROMPT.format(today=TODAY.isoformat(), start=START.isoformat(), end=END.isoformat(), region=region,
@@ -309,6 +336,7 @@ def main():
         except (gemini.QuotaError, gemini.SlowError) as ex:
             log(f"- {region} / {cats[0]}…: stopped: {ex}")
             report.append(f"| {region} | {cats[0]}… | stopped | 0 |")
+            status["why"] = "Gemini stopped answering part of the way (limit or credit), so this search is not complete."
             if gemini.QUOTA_LOG and all("Google Search" in q for q in gemini.QUOTA_LOG):
                 log("Google refused web search on every model. Searching with Gemini needs billing turned on "
                     "for the Google AI Studio project (see README). Nothing was changed.")
@@ -318,7 +346,9 @@ def main():
         except gemini.GeminiError as ex:
             log(f"- {region} / {cats[0]}…: Gemini error: {ex}")
             report.append(f"| {region} | {cats[0]}… | error | 0 |")
+            status["missed"] = status.get("missed", 0) + 1
             if "HTTP 401" in str(ex) or "HTTP 403" in str(ex):
+                status["why"] = "Google refused the Gemini key. Check the key and its billing."
                 break  # key problem: no point trying the rest
             continue
         found = gemini.parse_json(text) or []
@@ -347,10 +377,12 @@ def main():
     summary(f"## Smart sweep (Gemini): {START} to {END}\n\n" + "\n".join(report) + f"\n\n**{len(items)} new events** added to the Review queue."
             + ("\n\nSkipped: " + ", ".join(f"{v} {k}" for k, v in reasons.items()) if reasons else "")
             + ("\n\nQuota notes:\n" + "\n".join("- " + q for q in gemini.QUOTA_LOG) if gemini.QUOTA_LOG else ""))
+    added = []
     if db and items:
         import dups
-        dups.save_new(db, "sweep", items, MAX_WAITING, TODAY.isoformat())
+        added = dups.save_new(db, "sweep", items, MAX_WAITING, TODAY.isoformat())
         log("Saved to the Review queue.")
+    tell(state="done", done=len(jobs), now="", kept=len(added))
 
 
 if __name__ == "__main__":
