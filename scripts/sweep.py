@@ -416,8 +416,8 @@ def main():
             log(f"  {it['s']}  {it['city']:<14} {it['cat']:<22} {it['name']}")
         return
     if items:
-        keep = [w for w in waiting if (w.get("s") or "") >= TODAY.isoformat()]
-        db.put("submissions", "sweep", {"items": (keep + items)[-MAX_WAITING:]})
+        import dups
+        dups.save_new(db, "sweep", items, MAX_WAITING, TODAY.isoformat())
         log("Saved to the Review queue.")
     try:  # for the admin dashboard: when the sweep last ran and what it found
         db.put("jobs", "sweep", {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "found": len(items)})

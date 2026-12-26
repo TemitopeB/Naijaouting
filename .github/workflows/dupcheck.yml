@@ -1,0 +1,28 @@
+# Compares everything waiting in Review with the site and with each other. Actions tab > Duplicate check > Run workflow.
+name: Duplicate check
+
+on:
+  workflow_dispatch:
+    inputs:
+      clean:
+        description: "yes = also take clear duplicates out of Review (a copy is kept), no = only list them"
+        default: "no"
+
+permissions:
+  contents: read
+
+jobs:
+  dups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check for duplicates
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          CLEAN: ${{ github.event.inputs.clean }}
+        run: python scripts/dups.py $([ "$CLEAN" = yes ] && echo --clean)

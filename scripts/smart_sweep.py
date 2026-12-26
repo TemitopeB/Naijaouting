@@ -348,8 +348,8 @@ def main():
             + ("\n\nSkipped: " + ", ".join(f"{v} {k}" for k, v in reasons.items()) if reasons else "")
             + ("\n\nQuota notes:\n" + "\n".join("- " + q for q in gemini.QUOTA_LOG) if gemini.QUOTA_LOG else ""))
     if db and items:
-        keep = [w for w in waiting if (w.get("s") or "") >= TODAY.isoformat()]
-        db.put("submissions", "sweep", {"items": (keep + items)[-MAX_WAITING:]})
+        import dups
+        dups.save_new(db, "sweep", items, MAX_WAITING, TODAY.isoformat())
         log("Saved to the Review queue.")
 
 

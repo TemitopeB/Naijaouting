@@ -107,8 +107,8 @@ def main():
             rows.append(f"| {f.name} | {str(e.get('name', ''))[:70]} | {why} |")
 
     if added:
-        cur = (db.get("submissions", "inbox") or {}).get("items", [])
-        db.put("submissions", "inbox", {"items": (cur + added)[-MAX_WAITING:]})
+        import dups
+        added = dups.save_new(db, "inbox", added, MAX_WAITING)
     db.put("inbox", "seen", {"keys": [list(x) for x in sorted(seen)][-5000:]})
     log(f"Inbox: {len(added)} event(s) sent to Review.")
     summary(f"**Inbox: {len(added)} event(s) sent to Review.**\n\n" + "\n".join(rows))
