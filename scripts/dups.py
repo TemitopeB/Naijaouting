@@ -27,6 +27,8 @@ STOP = set("""carnival the and for with from into live edition feat featuring pr
 summit expo exhibition fair party show experience annual tickets ticket nigeria nigerian lagos abuja ibadan enugu calabar kano
 kaduna jos uyo owerri harcourt port benin december january february march april 2025 2026 2027 2028 new year""".split())
 VSTOP = set("the and hall centre center hotel lagos abuja nigeria street road avenue island victoria lekki ikeja city venue announced confirmed".split())
+# One study-abroad fair is often listed under several names ("Study Abroad Expo", "College Fair", "Education Fair")
+EDU = re.compile(r"(study abroad|education|college|university|schools?)\b.*\b(fair|expo|tour|exhibition)", re.I)
 AUTO = ("sweep", "inbox")  # queues filled by our own jobs
 
 
@@ -80,6 +82,8 @@ def alike(a, b):
     strong = hit / union >= .6 or (hit >= 2 and hit / small >= .75)
     va, vb = toks(a["ve"], VSTOP), toks(b["ve"], VSTOP)
     venue = bool(va and vb and len(va & vb) / min(len(va), len(vb)) >= .6)
+    if a["s"] == b["s"] and city and venue and EDU.search(a["n"]) and EDU.search(b["n"]):
+        return "same"
     if strong and (near or multi):
         return "same" if city else "maybe"
     if near and city and venue:

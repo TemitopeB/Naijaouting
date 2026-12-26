@@ -333,6 +333,11 @@ def main():
                                    cats=", ".join(cats), allcats=" | ".join(CATS))
         try:
             text, srcs = gemini.ask(prompt, search=True)
+            if not srcs:  # now and then Google returns no pages at all: ask once more before moving on
+                time.sleep(7)
+                text, srcs = gemini.ask(prompt, search=True)
+            if not srcs:
+                status["missed"] = status.get("missed", 0) + 1
         except (gemini.QuotaError, gemini.SlowError) as ex:
             log(f"- {region} / {cats[0]}…: stopped: {ex}")
             report.append(f"| {region} | {cats[0]}… | stopped | 0 |")
