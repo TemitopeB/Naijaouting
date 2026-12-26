@@ -6227,7 +6227,7 @@ function findStatus(){const x=FIND.st;if(!x||!x.state)return"";const w=(FINDW.fi
  if(x.state==="running"){if(!busy)return box("The search stopped before it finished",h+". Try again.");const tot=Math.max(1,+x.total||1),d=Math.min(tot,+x.done||0),p=Math.max(4,Math.round(d/tot*100));
   return box("Searching "+esc(x.now||w)+"…",h+". "+d+" of "+tot+" searches done, "+(+x.kept||0)+" possible events so far. You can leave this page.")+'<div class="nxbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'" aria-label="Search progress"><i style="width:'+p+'%"></i></div>'}
  if(x.state==="done"){const n=+x.kept||0,miss=x.why?" "+esc(x.why):+x.missed?" "+(+x.missed)+" of "+(+x.total)+" searches failed, so there may be more to find.":"";
-  return n?box(ne(n)+" sent to Review",h+". Finished "+dashAgo(t)+"."+miss,rv):box("Nothing new this time",h+". Finished "+dashAgo(t)+"."+(miss||" Everything found is already on the site, waiting, or was rejected before."))}
+  return n?box(ne(n)+" sent to Review",h+". Finished "+dashAgo(t)+"."+miss,rv):box("Nothing new this time",h+". Finished "+dashAgo(t)+"."+(miss||" Anything it found was already listed, rejected before, or couldn’t be confirmed on a real page."))}
  return box(x.state==="paused"?"The search is paused":"The search didn’t finish",esc((w=>w.charAt(0).toUpperCase()+w.slice(1).replace(/[.\s]*$/,"."))(String(x.why||"Try again")))+" "+h+".")}
 /* change only this box, so the dates you're choosing and the page position stay put */
 function findPaint(){const b=$("#nxfind");if(!b)return;const n=b.querySelector(".fnn"),s=b.querySelector(".fns"),g=b.querySelector(".dbtn"),h=findStatus(),busy=findBusy(FIND.st);
