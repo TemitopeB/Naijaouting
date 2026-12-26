@@ -23,7 +23,7 @@ import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LAGOS = dt.timezone(dt.timedelta(hours=1))
-STOP = set("""the and for with from into live edition feat featuring presents event events festival fest concert conference
+STOP = set("""carnival the and for with from into live edition feat featuring presents event events festival fest concert conference
 summit expo exhibition fair party show experience annual tickets ticket nigeria nigerian lagos abuja ibadan enugu calabar kano
 kaduna jos uyo owerri harcourt port benin december january february march april 2025 2026 2027 2028 new year""".split())
 VSTOP = set("the and hall centre center hotel lagos abuja nigeria street road avenue island victoria lekki ikeja city venue announced confirmed".split())
@@ -83,7 +83,7 @@ def alike(a, b):
     if strong and (near or multi):
         return "same" if city else "maybe"
     if near and city and venue:
-        return "same" if hit / small >= .5 else "maybe"
+        return "same" if a["s"] == b["s"] and hit / small >= .67 else "maybe"
     if near and city and hit and hit / small >= .5:
         return "maybe"
     if strong and city and abs(days(a["s"], b["s"])) <= 45:
