@@ -71,6 +71,15 @@ WEB_THEMES = [
     ["Business", "Tech", "Careers & Education"],
     ["Health & Fitness", "Arts & Culture", "Books & Literature", "Workshops & Classes", "Faith"],
 ]
+# "Online events" on the dashboard searches every category, a few at a time
+WEB_ALL = [
+    ["Business", "Expos & Trade Fairs", "Civic"],
+    ["Tech", "Gaming & Esports"],
+    ["Careers & Education", "Workshops & Classes", "Kids & Family"],
+    ["Health & Fitness", "Food & Drink", "Agriculture", "Sports"],
+    ["Arts & Culture", "Books & Literature", "Fashion", "Film & Theatre", "Markets & Pop-ups"],
+    ["Faith", "Charity & Volunteering", "Music", "Comedy", "Nightlife & Parties", "Festivals & Carnivals"],
+]
 PLATS = ["Zoom", "Google Meet", "Microsoft Teams", "YouTube Live", "LinkedIn Live", "X Spaces", "Instagram Live", "Online"]
 # Listing rules (README, "Webinar and listing rules"): anything matching these is never sent to Review.
 RISK_REJECT = [re.compile(p, re.I) for p in (
@@ -300,7 +309,7 @@ def main():
     # webinars are announced late, so they're only searched on the near-term sweep
     # (or when asked for from the dashboard)
     web = PART == "near" or args.where == "online" or (PART == "custom" and args.where == "all")
-    jobs = ([(r, t) for t in THEMES for r in WHERE.get(args.where, REGIONS)] + ([("Online", t) for t in WEB_THEMES] if web else []))[:args.max_calls]
+    jobs = ([(r, t) for t in THEMES for r in WHERE.get(args.where, REGIONS)] + ([("Online", t) for t in (WEB_ALL if args.where == "online" else WEB_THEMES)] if web else []))[:args.max_calls]
     status = {"state": "running", "from": START.isoformat(), "to": END.isoformat(), "where": args.where, "total": len(jobs),
               "done": 0, "kept": 0, "by": "button" if os.environ.get("SWEEP_BUTTON") == "1" else "timer", "started": now_iso}
 

@@ -6207,7 +6207,7 @@ async function gemGate(){if(Date.now()-GEMGATE.t<120e3)return GEMGATE.why;let wh
   else if(b>0&&spent>=b&&sw.resume!==mon)why="This month’s Gemini budget ($"+b.toFixed(2)+") is used up. Raise it or tap Resume this month in your dashboard, then press Read again."}catch(x){}
  GEMGATE={t:Date.now(),why};return why}
 /* ---------- "Find new events": the admin picks dates and a place, a GitHub job searches, results wait in Review ---------- */
-const FINDW=[["all","All of Nigeria",20],["lagos","Lagos",3],["abuja","Abuja",3],["ph","Port Harcourt and Rivers",3],["southwest","Ibadan and the South West",3],["southeast","Enugu, Calabar and the South East",3],["north","Kano, Kaduna, Jos and the North",3],["online","Online events",2]];
+const FINDW=[["all","All of Nigeria",20],["lagos","Lagos",3],["abuja","Abuja",3],["ph","Port Harcourt and Rivers",3],["southwest","Ibadan and the South West",3],["southeast","Enugu, Calabar and the South East",3],["north","Kano, Kaduna, Jos and the North",3],["online","Online events and webinars",6]];
 const FIND={from:"",to:"",where:"all",st:null,t:0};
 const findBusy=x=>!!(x&&/^(queued|running)$/.test(x.state)&&Date.now()-Date.parse(x.at||0)<(x.state==="queued"?12:10)*6e4);
 /* quick choices: this month from today, then the next three months, each with how many events you already have */
@@ -6219,7 +6219,7 @@ function findErr(){const a=FIND.from,b=FIND.to,n=(Date.parse(b)-Date.parse(a))/8
 function findStop(){const SW=gemSw();if(SW.pause)return"Gemini is paused. Switch it on under Automatic jobs and alerts.";if((SW.off||{}).smart_sweep)return"The event search is switched off under Automatic jobs and alerts.";
  if(FIND.cap)return"This month’s Gemini budget is used up. Raise it under Automatic jobs and alerts.";return""}
 function findNote(){const er=findErr(),st=findStop(),w=FINDW.find(x=>x[0]===FIND.where)||FINDW[0];if(st)return esc(st);if(er)return esc(er);
- const c=w[2]*(dashDay(0)>="2027-01-01"?.024:.012);return "You have "+findCount(FIND.from,FIND.to)+" events on in these dates, across all cities. This search takes about "+(w[2]>5?"10 to 15":"3")+" minutes and uses roughly $"+c.toFixed(2)+" of Gemini credit."}
+ const c=w[2]*(dashDay(0)>="2027-01-01"?.024:.012);return "You have "+findCount(FIND.from,FIND.to)+" events on in these dates, across all cities. This search takes about "+(w[2]>9?"10 to 15":w[2]>5?"5":"3")+" minutes and uses roughly $"+c.toFixed(2)+" of Gemini credit."}
 function findStatus(){const x=FIND.st;if(!x||!x.state)return"";const w=(FINDW.find(f=>f[0]===x.where)||FINDW[0])[1],t=Date.parse(x.at||0),when=findDay(x.from)+" to "+findDay(x.to),busy=findBusy(x);
  if(!busy&&Date.now()-t>3*864e5)return"";
  const box=(b,sm,btn)=>'<div class="fnt"><div><b>'+b+'</b><small>'+sm+'</small></div>'+(btn||"")+'</div>',rv='<button class="nxb nxbp" data-a="review">Open Review</button>',ne=n=>n+" new event"+(n===1?"":"s"),h=esc(w)+" · "+when;
