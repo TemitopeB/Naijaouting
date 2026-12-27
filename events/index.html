@@ -2903,6 +2903,39 @@ html:not(.app) .page .stopc,html:not(.app) .page .stopc~.empty{max-width:880px}
 @media (max-width:600px){.faq{padding:2px 16px;border-radius:18px}.faq summary{padding:14px 0}}
 /* search open: give the field and Cancel the whole row */
 html.app.sopen .mnub{display:none}
+
+/* ===== event details: side page and full page ===== */
+.mbar{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--pn);border-bottom:1px solid var(--ln)}.msp{flex:1}
+.mb{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;min-width:40px;padding:0;border:1px solid var(--ln);border-radius:12px;background:var(--pn);color:var(--tx);font:600 14px var(--fd);white-space:nowrap;cursor:pointer}.mb.t{padding:0 14px}.mb.g{border-color:var(--ac);color:var(--ac)}.mb.b{padding:0 12px 0 8px;border-color:transparent;background:none;color:var(--ac)}.mb:hover:not(:disabled){background:var(--pn2)}.mb:disabled{opacity:.35;cursor:default}.mb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.dr .xbar.xback1{justify-content:flex-start}.dr .xbar.xback1 .x{margin:calc(12px + env(safe-area-inset-top,0px)) 0 0 max(12px,env(safe-area-inset-left,0px))}html.evphone #drawer .hero .htop{justify-content:flex-end}
+@media(min-width:1200px){html.evdock{--dw:clamp(430px,37vw,560px)}
+ html.evdock:not(.app) #app{padding-right:calc(var(--dw) + 24px)}
+ html.evdock:not(.app) .dr{width:var(--dw);border:1px solid var(--ln);box-shadow:0 1px 2px rgba(0,0,0,.05),0 18px 50px -24px rgba(0,0,0,.28)}
+ html.evdock .evpan :is(.fmore,.curd,.ssort){display:none!important}html.evdock:not(.app) .hr :is(#dashbtn,#revbtn){width:48px!important;padding:0;justify-content:center}html.evdock:not(.app) .hr #dashbtn{font-size:0!important}html.evdock:not(.app) .hr #dashbtn>:not(svg),html.evdock:not(.app) .hr #revbtn .rl{display:none}
+ html.evdock:not(.app) .el{grid-template-columns:52px 64px minmax(0,1fr) auto}html.evdock:not(.app) :is(.elw,.ele){display:none}html.evdock:not(.app) .elv{display:inline}html.evdock:not(.app) .elt,html.evdock:not(.app) .elt:not(:has(.tag:not(.onw):not(.en2))){display:flex}html.evdock:not(.app) .elt :is(.en2,.onw){display:inline-flex}
+ html.evdock .calwrap{grid-template-columns:minmax(0,1fr)!important}html.evdock .ticker :is(.nw,#tkCnt,[data-a="tkp"]){display:none}
+ html.evdock #view :is(.tc,.el){scroll-margin:270px 0 24px}}
+#view :is(.tc,.el).evsel{outline:3px solid var(--ac);outline-offset:3px}#view .el.evsel{outline-offset:-3px;border-radius:16px}#view .ce.evsel{outline:2px solid var(--ac);outline-offset:1px}
+@media(min-width:1200px) and (max-width:1380px){html.evdock .evpan .dz-c{display:none}}
+html:not(.evdock) #view :is(.tc,.el,.ce).evsel{outline:0}
+html.evfull main{visibility:hidden}
+html.evfull:not(.app) .dr{left:280px;top:72px;right:12px;bottom:12px;width:auto;border:0;border-radius:26px;background:var(--bg);box-shadow:none;animation:fpin .22s ease-out both}@keyframes fpin{from{opacity:0}}
+@media(max-width:900px){html.evfull:not(.app) .dr{border-radius:0;right:0;bottom:0}}
+.fpp{max-width:1320px;margin:0 auto;padding:2px 2px 40px}.fpt{display:flex;align-items:center;gap:10px;padding:2px 0 14px}
+.fph{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;display:flex;align-items:center;gap:36px;padding:28px;min-height:360px;color:#fff}.fph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,22,16,.5),rgba(6,22,16,.8))}
+.fpb{position:absolute;inset:-60px;z-index:-2;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(38px);opacity:.75}
+.fpi{flex:none;display:block;padding:0;border:0;background:none;border-radius:18px;line-height:0;cursor:zoom-in}.fpi img{display:block;width:auto;height:auto;max-width:320px;max-height:380px;border-radius:18px;box-shadow:0 22px 50px rgba(0,0,0,.42)}.fpi.cov{cursor:default}.fpi.cov img{width:280px;height:320px;object-fit:cover}.fpi:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.fpx{min-width:0;flex:1}.fpc{display:flex;flex-wrap:wrap;gap:8px}.fpc span{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.18);font:600 13px/1 var(--fd)}
+.fph h1{margin:16px 0 18px;font:700 clamp(28px,3.3vw,46px)/1.1 var(--fd);letter-spacing:-.02em;color:#fff;text-wrap:balance;overflow-wrap:anywhere;max-width:20em}
+.fpl{display:flex;align-items:flex-start;gap:10px;margin-top:10px;font:500 17px/1.45 var(--fb)}.fpl svg{flex:none;width:20px;height:20px;margin-top:2px}
+.fpg{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:28px;align-items:start;margin-top:26px}.fpd.dx{padding:0}.fpd>.dxs:first-child{margin-top:0}
+.fpa{position:sticky;top:16px;padding:22px;border:1px solid var(--ln);border-radius:22px;background:var(--pn);box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 44px -28px rgba(0,0,0,.3)}.fpr{font:700 26px/1.2 var(--fd);letter-spacing:-.01em;overflow-wrap:anywhere}.fps{margin:5px 0 16px;font-size:13.5px;color:var(--mu)}
+.fpa .dbar{position:static;display:flex;flex-wrap:wrap;gap:8px;padding:0;background:none;border:0;box-shadow:none}.fpa .dbar .btn.p{flex:1 0 100%;height:54px;justify-content:center;font-size:16px}.fpa .dbar .ib{flex:1 1 72px;width:auto!important;height:60px}
+.fptr{margin-top:8px}.fptr .dxp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:1px solid var(--ln);border-radius:14px;background:var(--pn);color:var(--tx);font:600 14px var(--fd);cursor:pointer}.fptr .dxp:hover{background:var(--pn2)}.fptr .dxp.on{background:var(--acs);border-color:transparent;color:var(--ac)}.fptr .dxp svg{flex:none}.fpd>.dxh+*{margin-top:12px}.fpk{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:15px;border-top:1px solid var(--ln);font:600 14px var(--fb)}.fpk i{width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.fpd .nbg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.fpm .tgrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px}@media(max-width:1240px){.fpm .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.fpm h2{margin:40px 0 16px;font:700 24px var(--fd);letter-spacing:-.01em}
+@media(max-width:1240px){.fpg{grid-template-columns:minmax(0,1fr) 290px;gap:20px}.fph{gap:26px;padding:22px;min-height:300px}.fpi img{max-width:240px;max-height:310px}.fpi.cov img{width:210px;height:260px}}
+@media(max-width:900px){.fpp{padding:12px 12px 40px}.fpg{grid-template-columns:minmax(0,1fr)}.fpa{position:static;order:-1}}
+@media(prefers-reduced-motion:reduce){html.evfull:not(.app) .dr{animation:none}}
 </style>
 <style id="air-v1">
 /* phones (20 Dec 2026): more breathing room on the events list */
@@ -4324,9 +4357,49 @@ function extra(v){
  '<div class="h3">Getting there</div><p class="sm" style="margin:0">Use Bolt, Uber or inDrive at night rather than street taxis. '+esc(TIPS[v.city]||"Allow extra time for traffic and security checks.")+'</p>'+
  (pl.length?'<div class="h3">Make a day of it</div>'+pl.map(p=>'<a class="pl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0]+" "+v.city+" Nigeria")+'"><span>'+esc(p[0])+'</span><span>'+esc(p[1])+(p[2]?" · "+esc(p[2]):"")+'</span></a>').join(""):"")+
  '<div class="h3">Past editions</div>'+(h.length?h.map(x=>'<p class="sm" style="margin:0 0 4px">'+esc(x)+'</p>').join(""):'<p class="sm" style="margin:0">No past-edition records added yet.</p>')}
-function drawer(){{const k=S.place||S.open||"",D=$("#drawer");if(D.dataset.k!==k){D.dataset.k=k;D.scrollTop=0}}if(S.place){const pp=PL.find(x=>x.id===S.place);if(pp){$("#scrim").hidden=false;const D=$("#drawer");D.hidden=false;D.innerHTML=placeDrawer(pp);return}}const D=$("#drawer"),v=all().find(x=>x.id===S.open);$("#scrim").hidden=!v;if(!v){D.hidden=true;return}
+/* ---------- event details, shown four ways in the same #drawer:
+   "dock"  a page on the right with the list still usable beside it (laptops, list-style pages)
+   "full"  the whole area beside the menu ("Open full page", and links people share)
+   "over"  on top of the page, as before (small windows, Map, Near me, Tourism)
+   "phone" the whole screen, with a back arrow ---------- */
+const DOCKV=new Set(["events","saved","cal","news","trip"]);
+const phW=()=>APP||innerWidth<=600;
+const dockOK=()=>!phW()&&innerWidth>=1200&&DOCKV.has(S.view);
+function dMode(){if(S.place)return PL.some(x=>x.id===S.place)?(S.back&&S.back.k==="e"&&dockOK()?"dock":"over"):"";if(!S.open||!all().some(x=>x.id===S.open))return"";return phW()?"phone":S.full?"full":dockOK()?"dock":"over"}
+/* the full page sits exactly over the main area, whatever the header and menu look like */
+function dPos(){const D=$("#drawer"),m=document.querySelector("#app main");if(D.dataset.m!=="full"||!m){D.style.left=D.style.top="";return}const b=m.getBoundingClientRect();D.style.left=Math.round(b.left)+"px";D.style.top=Math.round(b.top)+"px"}
+function dMark(){document.querySelectorAll("#view .evsel").forEach(e=>e.classList.remove("evsel"));if(!S.open||S.place)return null;let f=null;document.querySelectorAll('#view :is(.tc,.el,.ce)[data-id="'+CSS.escape(S.open)+'"]').forEach(e=>{e.classList.add("evsel");f=f||e});return f}
+function dShell(m){const h=document.documentElement,D=$("#drawer"),was=D.dataset.m||"",k=(S.place||S.open||"")+"|"+m;
+ h.classList.toggle("evdock",m==="dock");h.classList.toggle("evfull",m==="full");h.classList.toggle("evphone",m==="phone");D.dataset.m=m;
+ $("#scrim").hidden=!(m==="over"||m==="phone");D.hidden=!m;D.setAttribute("role",m==="dock"||m==="full"?"region":"dialog");
+ if(D.dataset.k!==k){D.dataset.k=k;D.scrollTop=0}dPos();
+ /* the list gets narrower or wider: keep the chosen event where people can see it */
+ const c=dMark()||(was==="dock"&&!m&&dShell.last?document.querySelector('#view :is(.tc,.el)[data-id="'+CSS.escape(dShell.last)+'"]'):null);if(c&&was!==m&&(m==="dock"||was==="dock"))c.scrollIntoView({block:"nearest"});if(S.open)dShell.last=S.open}
+/* the events in the order they are on the page, for the up and down arrows */
+function dSibs(){const seen=new Set();return [...document.querySelectorAll("#view :is(.tc,.el)[data-id]")].map(e=>e.dataset.id).filter(i=>!seen.has(i)&&seen.add(i))}
+function dStep(n){const L=dSibs(),i=L.indexOf(S.open),id=L[i+n];if(i<0||!id)return;S.back=null;S.open=id;BK.rep=1;lightOpen();const c=document.querySelector("#view .evsel");if(c)c.scrollIntoView({block:"nearest"});const b=document.querySelector('#drawer [data-a="'+(n<0?"evprev":"evnext")+'"]');if(b)(b.disabled?document.querySelector("#drawer .mb.g"):b).focus({preventScroll:true})}
+const DVI=(d,w)=>'<svg width="'+(w||18)+'" height="'+(w||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>',DVB=DVI('<path d="M19 12H5M11 6l-6 6 6 6"/>',20);
+/* the bar above the details: arrows, full page, close */
+function dBar(v){if(phW())return '<div class="xbar xback1"><button class="x" data-a="close" aria-label="Back to events">'+DVB+'</button></div>';
+ const L=dSibs(),i=L.indexOf(v.id);
+ return '<div class="mbar">'+(i>-1&&L.length>1?'<button class="mb" data-a="evprev" aria-label="Previous event" title="Previous event"'+(i?"":" disabled")+'>'+DVI('<path d="M6 15l6-6 6 6"/>')+'</button><button class="mb" data-a="evnext" aria-label="Next event" title="Next event"'+(i<L.length-1?"":" disabled")+'>'+DVI('<path d="M6 9l6 6 6-6"/>')+'</button>':"")+
+  '<span class="msp"></span><button class="mb t g" data-a="evfull">'+DVI('<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',17)+'Open full page</button><button class="mb" data-a="close" aria-label="Close">'+DVI('<path d="M6 6l12 12M18 6L6 18"/>')+'</button></div>'}
+/* the full page: a wide header, the details on the left, price and tickets on the right */
+function dFull(v,o){const img=safeImg(v.img),cv=coverImg(v.cat),pic=img||cv,en=entLabel(v),now=isLive(v),day=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const price=en[0]?String(en[0]):v.fee&&v.fee!==SEE?v.fee:"See organiser",sim=all().filter(x=>x.id!==v.id&&!x.pend&&!isOff(x)&&x.e>=TODAY&&!!x.online===!!v.online);
+ const near=sim.filter(x=>x.cat===v.cat).concat(sim.filter(x=>x.cat!==v.cat&&x.city===v.city)).slice(0,4);
+ return '<div class="fpp"><div class="fpt"><button class="mb b" data-a="close">'+DVB+(REVBACK?"Back to review":S.view==="saved"?"Back to saved":S.view==="cal"?"Back to calendar":"Back to events")+'</button><span class="msp"></span><button class="mb t" data-a="evside">'+DVI('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 4v16"/>',17)+'Side view</button></div>'+
+ '<div class="fph" style="background-color:#0D2A20">'+(pic?'<img class="fpb" src="'+esc(pic)+'" alt="" aria-hidden="true" onerror="this.remove()">':"")+
+  (img?'<button class="fpi" type="button" data-a="flv" data-id="'+v.id+'" aria-label="View flyer"><img src="'+esc(img)+'" alt="Flyer for '+esc(v.name)+'" onerror="fpBad(this)" data-cv="'+esc(cv)+'"></button>':cv?'<span class="fpi cov"><img src="'+esc(cv)+'" alt=""></span>':"")+
+  '<div class="fpx"><div class="fpc"><span>'+esc(v.cat)+'</span>'+(now?"<span>On now</span>":"")+'</div><h1>'+esc(v.name)+'</h1>'+
+  '<div class="fpl">'+DXI.cal+'<span>'+esc(v.e&&v.e!==v.s?day(v.s)+" to "+day(v.e):day(v.s))+(v.time?" · "+esc(v.time)+(v.online&&!/WAT|lagos/i.test(v.time)?" (Lagos time)":""):"")+'</span></div>'+
+  '<div class="fpl">'+(v.online?ONLSVG:DXI.pin)+'<span>'+esc(v.online?"Online"+(v.plat&&v.plat!=="Online"?" · "+v.plat:""):(v.venue||"Venue to be confirmed")+(v.city&&!String(v.venue||"").toLowerCase().endsWith(String(v.city).toLowerCase())?", "+v.city:""))+'</span></div></div></div>'+
+ '<div class="fpg"><div class="dx dx2 fpd">'+o.top+o.body+'</div><aside class="fpa" aria-label="Price and tickets"><div class="fpr">'+esc(price)+'</div><div class="fps">'+(v.online?"Register on the official page":/^free/i.test(price)?"No ticket price listed":price==="See organiser"?"Ask the organiser about entry":"Prices are set by the organiser")+'</div>'+o.bar+(o.trip?'<div class="fptr">'+o.trip+'</div>':"")+(chkAt(v)?'<div class="fpk"><i aria-hidden="true"></i>Checked '+esc(chkTxt(chkAt(v)))+'</div>':"")+'</aside></div>'+
+ (near.length?'<section class="fpm"><h2>More like this</h2><div class="tgrid">'+near.map(evCard).join("")+'</div></section>':"")+'</div>'}
+function fpBad(i){const c=i.dataset.cv,b=i.closest(".fpi");if(c&&i.getAttribute("src")!==c){i.src=c;if(b){b.classList.add("cov");b.disabled=true}}else if(b)b.remove()}
+function drawer(){dShell(dMode());if(S.place){const pp=PL.find(x=>x.id===S.place);if(pp){$("#drawer").innerHTML=placeDrawer(pp);return}}const D=$("#drawer"),v=all().find(x=>x.id===S.open);if(!v)return;
  const d1=v.s.replace(/-/g,""),d2=add(v.e,1).replace(/-/g,""),q=encodeURIComponent(v.name+" "+(v.venue||"")+" "+v.city+" Nigeria");
- D.hidden=false;D.innerHTML=drawerHTML(v,q,d1,d2);try{const sk="ne_ho:"+v.id;if(window.noHit&&!sessionStorage.getItem(sk)){sessionStorage.setItem(sk,"1");noHit(["ev:"+evSlug(v)])}}catch(x){}}
+ D.innerHTML=drawerHTML(v,q,d1,d2);try{const sk="ne_ho:"+v.id;if(window.noHit&&!sessionStorage.getItem(sk)){sessionStorage.setItem(sk,"1");noHit(["ev:"+evSlug(v)])}}catch(x){}}
 function dbar(v,q){const a=access(v),L=(a.l||[]).filter(x=>/^https:\/\//.test(x[1]||"")),dir="https://www.google.com/maps/dir/?api=1&destination="+q;
  let p=null;if(L.length){p=[v.online?"Register":a.t==="paid"||a.t==="mixed"?"Get tickets":a.t==="reg"?"Register":"Event page",L[0][1]]}else if(v.online&&safeUrl(v.link)){p=["Register",safeUrl(v.link)]}
  const ico=(d)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
@@ -4974,6 +5047,9 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="moresh"){e.tar
  if(a.slice(0,4)==="acct"){const m=$("#moresh");if(m)m.hidden=true;if(window.ACCT)ACCT.act(a,v,t,e);else if(t.tagName==="A")e.preventDefault();return}
  if(a==="sopen"){const o=!document.documentElement.classList.contains("sopen");document.documentElement.classList.toggle("sopen",o);t.setAttribute("aria-expanded",String(o));if(o)setTimeout(()=>$("#q").focus(),40);else if($("#q").value){$("#q").value="";S.q="";render()}return}
  if(a==="fav"&&t.closest(".tc")){e.stopPropagation();togFav(id);const on=FAV.includes(id);t.classList.toggle("on",on);t.setAttribute("aria-pressed",String(on));t.setAttribute("aria-label",on?"Remove from saved":"Save event");const g=t.querySelector("svg");if(g)g.setAttribute("fill",on?"currentColor":"none");toast(on?"Saved. Find it under Saved.":"Removed from saved.");side();return}
+ if(a==="evprev"||a==="evnext"){e.preventDefault();dStep(a==="evprev"?-1:1);return}
+ if(a==="evfull"||a==="evside"){e.preventDefault();S.full=a==="evfull"?1:0;BK.rep=1;lightOpen();const b=document.querySelector('#drawer [data-a="'+(S.full?"evside":"evfull")+'"]');if(b)b.focus({preventScroll:true});return}
+ if(a==="go"&&(S.open||S.place)){S.open=null;S.place=null;S.back=null;S.full=0}
  if(a==="go"){if(v==="online"){S.view="events";S.onl=1}else{S.view=v;S.onl=0}S.sel=null;$("#view").scrollTop=0}
  else if(a==="catdd"){const d=t.closest(".cdd"),o=!d.classList.contains("open");d.classList.toggle("open",o);t.setAttribute("aria-expanded",String(o));if(o){const c=d.querySelector(".cddo.on");if(c)c.focus({preventScroll:true})}return}
  else if(a==="cat"){S.cat=v;if(S.view!=="map"&&S.view!=="events"&&S.view!=="near"&&S.view!=="cal")S.view="events"}
@@ -4985,7 +5061,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="moresh"){e.tar
  else if(a==="mz"){S.mz=v;S.zg="";S.sel=null}
  else if(a==="zin"){const c=Object.keys(CITY).map(k=>[k,list().filter(x=>x.city===k).length]).sort((p,q)=>q[1]-p[1])[0];if(c&&c[1])S.city=c[0]}
  else if(a==="sel"){S.back=null;S.open=id;S.sel=id;const D=$("#drawer");if(D)D.scrollTop=0}
- else if(a==="unsel")S.sel=null;else if(a==="open"){S.back=null;S.open=id}else if(a==="close"){S.back=null;S.open=null;S.place=null;S.sel=null;if(REVBACK)setTimeout(revBack,0)}
+ else if(a==="unsel")S.sel=null;else if(a==="open"){if(S.open&&S.open!==id&&dMode()==="dock")BK.rep=1;S.back=null;S.open=id}else if(a==="close"){S.back=null;S.full=0;S.open=null;S.place=null;S.sel=null;if(REVBACK)setTimeout(revBack,0)}
  else if(a==="mo"){if(S.calMode!=="month"){S.calMode="month";S.y=NOW.getFullYear();S.m=NOW.getMonth();if(+v<0)v=0}S.m+=+v;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}}else if(a==="mot"){S.calMode="weeks";S.y=NOW.getFullYear();S.m=NOW.getMonth();S.cd=TODAY}else if(a==="cday"){S.cd=v;if(APP)setTimeout(()=>{const g=document.querySelector(".cagenda");if(g)g.scrollIntoView({block:"start",behavior:"smooth"})},60)}else if(a==="catmore"){S.catOpen=S.catOpen?0:1}
  else if(a==="nc")S.nc=v;
  else if(a==="flv"){flvOpen(id);return}else if(a==="flvclose"){flvClose();return}else if(a==="flvbg"){if(e.target.id!=="flvimg")flvClose();return}else if(a==="flvzoom"){e.target.classList.toggle("z");return}else if(a==="flvsave"){flvSave();return}else if(a==="flvshare"){const i=FLV&&FLV.id;flvClose();if(i)setTimeout(()=>shOpen(i),60);return}
@@ -5104,7 +5180,7 @@ document.addEventListener("change",e=>{if(e.target.dataset.chk){const c=CHK[e.ta
  else return;render()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("input[data-vin]")){e.preventDefault();vSave(e.target.dataset.vin,e.target);return}if(S.view==="quiz"&&window.QUIZ_READY&&Q.list&&!Q.fin&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target.matches&&e.target.matches("input,textarea,select,[contenteditable]"))){const k="1234".indexOf(e.key)>-1?"1234".indexOf(e.key):"abcd".indexOf(String(e.key).toLowerCase());if(e.key.length===1&&k>-1&&Q.picks[Q.i]===undefined){e.preventDefault();qAns(k);render();return}if(e.key==="Enter"&&Q.picks[Q.i]!==undefined&&!(e.target.matches&&e.target.matches("button,a"))){e.preventDefault();qNext();render();return}}
 if((e.key==="Enter"||e.key===" ")&&e.target.matches("g[data-a],div[data-a]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}
- if(e.key==="Escape"){const dd=document.querySelector(".cdd.open");if(dd){dd.classList.remove("open");const b=dd.querySelector(".cddb");if(b){b.setAttribute("aria-expanded","false");b.focus()}return}const fromRev=REVBACK&&$("#rev").hidden;S.fs=0;S.curp=0;S.fyp=0;S.open=null;S.place=null;REVEDIT=null;["#modal","#cm","#rev","#setm","#moresh","#imp"].forEach(s=>$(s).hidden=true);render();if(fromRev)revBack();else{REVBACK=false;$("#revpill").hidden=true}}});
+ if(e.key==="Escape"){const dd=document.querySelector(".cdd.open");if(dd){dd.classList.remove("open");const b=dd.querySelector(".cddb");if(b){b.setAttribute("aria-expanded","false");b.focus()}return}const fromRev=REVBACK&&$("#rev").hidden;S.fs=0;S.curp=0;S.fyp=0;S.open=null;S.place=null;S.full=0;REVEDIT=null;["#modal","#cm","#rev","#setm","#moresh","#imp"].forEach(s=>$(s).hidden=true);render();if(fromRev)revBack();else{REVBACK=false;$("#revpill").hidden=true}}});
 let qT;$("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{S.q=e.target.value;if(S.q&&S.view!=="news"&&S.view!=="map"&&S.view!=="tour"&&S.view!=="near")S.view="events";render()},150)});
 /* desktop: the search pill lives inside the page's filter bar (map + events); the news ticker takes the top row */
 const QL=$("#q").closest(".search"),QH=QL.parentNode;
@@ -5382,14 +5458,14 @@ function nbPlaces(v){const n=plNearEv(v);if(!n)return "";
 function nbEvents(p){const n=evNearPl(p);if(!n)return "";
  return '<div class="nbg">'+n.L.map(x=>{const v=x[0],live=isLive(v),when=live&&v.e>TODAY?"Until "+fdS(v.e):fdS(v.s);
   return nbCard('data-a="xnav" data-v="e" data-id="'+v.id+'" aria-label="'+esc(v.name)+', '+esc(fd(v.s,v.e))+'"',safeImg(v.img)||coverImg(v.cat),grad(v.cat),ico(v.cat,30),v.name,'<span class="tnum">'+esc(when)+'</span>'+(n.wide?' · '+esc(v.city):""),live?'<span class="onb nbb"><i aria-hidden="true"></i>On now</span>':isTd(v)?'<span class="onb td nbb">Today</span>':"",n.wide?"":fk(x[1])+" away")}).join("")+'</div>'}
-function backLnk(){const b=S.back;if(!b)return "";const n=b.k==="p"?(PL.find(x=>x.id===b.id)||{}).name:(all().find(x=>x.id===b.id)||{}).name;return n?'<button class="xback" type="button" data-a="xback">'+DXI.chev+'<span>Back to '+esc(n)+'</span></button>':""}
+function backLnk(){const b=S.back;if(!b||b.id===(S.place||S.open))return "";const n=b.k==="p"?(PL.find(x=>x.id===b.id)||{}).name:(all().find(x=>x.id===b.id)||{}).name;return n?'<button class="xback" type="button" data-a="xback">'+DXI.chev+'<span>Back to '+esc(n)+'</span></button>':""}
 function drawerHTML(v,q,d1,d2){
  // the heading above the title says when it's on (On now / Today / Starts tomorrow / Starts in N days), not the checked badge
  const tg=cdown(v)+tags(v).replace('<span class="tag on"><i class="lvd" aria-hidden="true"></i>On now</span>',"").replace('<span class="tag td">Today</span>',"").replace('<span class="tag ok">✓ Verified</span>',"").replace('<span class="tag ok">✓ Checked</span>',"").replace('<span class="tag ok">Still on</span>',"");
  const ven=!v.venue&&ADMIN&&DB&&/^[br]/.test(v.id)?'<span class="vedit"><input data-vin="'+v.id+'" placeholder="Add the venue" aria-label="Venue for '+esc(v.name)+'" autocomplete="off"><button class="btn p" data-a="vsave" data-id="'+v.id+'">Save</button></span>':'<b>'+esc(v.venue||"Venue to be confirmed")+'</b>';
  const place=[v.city,v.state&&v.state!==v.city&&v.state!=="FCT"?v.state+" State":v.state==="FCT"?"FCT":""].filter(Boolean).join(", ")+(NEAR&&evKm(v)!=null?" · "+(evLL(v)[2]==="v"?"":"≈")+fk(evKm(v))+" away":"");
  const facts='<div class="dxf"><div class="dxr"><span class="dxi">'+DXI.cal+'</span><span class="dxs"><b class="tnum">'+fd(v.s,v.e)+'</b>'+(v.time?'<span class="tnum">'+esc(v.time)+(v.online&&!/WAT|lagos/i.test(v.time)?" (Lagos time)":"")+'</span>':"")+tzBlock(v)+'</span><a class="dxl" target="_blank" rel="noopener" href="'+esc(calUrl(v,d1,d2))+'">Add to calendar</a></div>'+
-  (v.online?'<div class="dxr"><span class="dxi">'+ONLSVG.replace('width="14" height="14"','width="18" height="18"')+'</span><span class="dxs"><b>Online · '+esc(v.plat||"Webinar")+'</b><span>The join link usually comes after you register on the official page.</span></span></div></div>':'<div class="dxr"><span class="dxi">'+DXI.pin+'</span><span class="dxs">'+ven+'<span>'+esc(place)+'</span></span><a class="dxl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">Map</a></div>'+
+  (v.online?'<div class="dxr"><span class="dxi">'+ONLSVG.replace('width="14" height="14"','width="18" height="18"')+'</span><span class="dxs"><b>Online · '+esc(v.plat&&v.plat!=="Online"?v.plat:"Webinar")+'</b><span>The join link usually comes after you register on the official page.</span></span></div></div>':'<div class="dxr"><span class="dxi">'+DXI.pin+'</span><span class="dxs">'+ven+'<span>'+esc(place)+'</span></span><a class="dxl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">Map</a></div>'+
    (vxOf(v).length?'<div class="dxvxh">Also at '+vxOf(v).length+' more venue'+(vxOf(v).length===1?"":"s")+'</div>'+vxOf(v).map(x=>{const c=x.city||v.city,lx=NEAR?vxLL(v,x):null;return '<div class="dxr dxvx"><span class="dxi">'+DXI.pin+'</span><span class="dxs"><b>'+esc(x.venue)+'</b><span>'+esc(c)+(x.s?' · <span class="tnum">'+fd(x.s,x.s)+'</span>':"")+(lx?" · "+(lx[2]==="v"?"":"≈")+fk(km(NEAR.lat,NEAR.lon,lx[0],lx[1]))+" away":"")+'</span></span><a class="dxl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.venue+", "+c+", Nigeria")+'">Map</a></div>'}).join(""):"")+'</div>');
  const g=igOf(v),src=g?'<a class="dxsrc" href="'+esc(safeUrl(g[1])||("https://www.instagram.com/"+encodeURIComponent(g[0]||"")+"/"))+'" target="_blank" rel="noopener">'+(v.img?"Flyer from ":"Source: ")+(g[0]?"@"+esc(g[0])+" on Instagram":"Instagram post")+' '+DXI.ext+'</a>':"";
  const adm=ADMIN&&DB&&/^[br]/.test(v.id)?'<div class="adm"><span>Owner tools</span><button class="btn" data-a="aedit" data-id="'+v.id+'">Edit</button><button class="btn" data-a="adel" data-id="'+v.id+'">Remove</button></div><div class="adm stadm"><span>Live status</span>'+Object.keys(STX).map(k=>'<button class="btn'+((stOf(v)||{}).st===k?" p":"")+'" data-a="ast" data-v="'+k+'" data-id="'+v.id+'">'+STX[k][0].replace("✓ ","")+'</button>').join("")+(stOf(v)?'<button class="btn g" data-a="ast" data-v="" data-id="'+v.id+'">Clear</button>':"")+'<input id="stnote" placeholder="Note for everyone (optional)" aria-label="Status note" value="'+esc((stOf(v)||{}).note||"")+'"></div>':"";
@@ -5410,8 +5486,8 @@ function drawerHTML(v,q,d1,d2){
  const sec=(t,h,c)=>h?'<section class="dxs'+(c?" "+c:"")+'">'+(t?'<h3 class="dxgh">'+t+'</h3>':"")+h+'</section>':"";
  const trv=travelBlock(v,1),about=(v.about?'<p class="dxab">'+esc(v.about)+'</p>':"")+gfBlock(v)+src;
  const nbp=v.online?"":nbPlaces(v),nbw=nbp&&(plNearEv(v)||{}).wide;
- return XBAR+evHero(v)+'<div class="in dx dx2">'+backLnk()+'<div class="dxh">'+(tg?'<div class="dxt">'+tg+'</div>':"")+'<h2>'+esc(v.name)+'</h2>'+(v.vorg&&/^[br]/.test(v.id)?'<div class="vorg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Verified organiser</b> · '+esc(String(v.vorg).slice(0,80))+'</span></div>':"")+(trip?'<div class="dxsub">'+trip+'</div>':"")+'</div>'+stBanner(v)+
-  sec("When and where",facts)+
+ const vorg=v.vorg&&/^[br]/.test(v.id)?'<div class="vorg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Verified organiser</b> · '+esc(String(v.vorg).slice(0,80))+'</span></div>':"";
+ const body=sec("When and where",facts)+
   sec(v.online?"Joining":"Tickets and entry",entryBox(v)+(elink?'<div class="dxa">'+elink+'</div>':"")+intlEd(v))+
   (abroad()||CUR!=="NGN"?arriveCard():"")+
   (trv?sec("Getting there from "+esc(NEAR.name||"you"),trv,"dxtrv"):"")+
@@ -5419,7 +5495,9 @@ function drawerHTML(v,q,d1,d2){
   sec(nbw?"Places to visit in "+esc(dn(v.state)):"Places to visit nearby",nbp,"dxnb")+
   (v.online?'<div class="websafe" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>'+WEBSAFE+'</span></div>':sec("Plan your visit",'<div class="dxg">'+tools+'</div>'))+
   sec("",stq.replace(/<\/div><\/div>$/,'</div><div class="stqf"><button class="dxcr" data-a="corr" data-id="'+v.id+'">'+(v.online?"Report this webinar":"Report a correction")+'</button>'+(window.ACCT&&ACCT.evLink?ACCT.evLink(v):"")+'</div></div>'),"dxstq")+
-  '<p class="dxnote">Dates and venues can change. Check with the organiser before you travel.</p></div>'+dbar(v,q)}
+'<p class="dxnote">Dates and venues can change. Check with the organiser before you travel.</p>';
+ if(dMode()==="full")return dFull(v,{top:backLnk()+(tg||vorg?'<div class="dxh">'+(tg?'<div class="dxt">'+tg+'</div>':"")+vorg+'</div>':"")+stBanner(v),body,bar:dbar(v,q),trip});
+ return dBar(v)+evHero(v)+'<div class="in dx dx2">'+backLnk()+'<div class="dxh">'+(tg?'<div class="dxt">'+tg+'</div>':"")+'<h2>'+esc(v.name)+'</h2>'+vorg+(trip?'<div class="dxsub">'+trip+'</div>':"")+'</div>'+stBanner(v)+body+'</div>'+dbar(v,q)}
 
 
 
@@ -6430,7 +6508,7 @@ function deepLink(){let P;try{P=new URLSearchParams(((location.hash||"").replace
  if(P.get("add")==="1"){const pf=P.get("pf"),ff=P.get("ff")==="1";setTimeout(()=>{try{openForm(null);$("#modal").hidden=false;if(pf){const o=JSON.parse(pf);if(o&&typeof o==="object")ffApply(o)}
    /* from "Fill from flyer": point at the flyer button straight away */
    if(ff){const b=document.querySelector("#form .ffb");if(b){b.classList.add("ffpulse");b.scrollIntoView({block:"center"});setTimeout(()=>b.classList.remove("ffpulse"),4200)}}}catch(x){}},400);hit=true}
- const e=P.get("e");if(e){const v=evFind(e);if(v){S.open=v.id;S.sel=v.id;PENDLINK=null;hit=true}else{PENDLINK=e;if(REMLOADED)endedLookup(e);else setTimeout(()=>{if(PENDLINK===e)endedLookup(e)},6000)}}
+ const e=P.get("e");if(e){const v=evFind(e);S.full=1;/* a shared link opens the full page */if(v){S.open=v.id;S.sel=v.id;PENDLINK=null;hit=true}else{PENDLINK=e;if(REMLOADED)endedLookup(e);else setTimeout(()=>{if(PENDLINK===e)endedLookup(e)},6000)}}
  return hit}
 addEventListener("hashchange",()=>{if(deepLink())render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#shw")){e.stopPropagation();shClose()}},true);
@@ -6496,10 +6574,11 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset)return
 /* ---------- phone back button: step back through screens and close what's open ---------- */
 const BK={keys:[],i:0,busy:0,skip:0,q:0};
 function bkSnap(){const ov=[...document.querySelectorAll(".md:not([hidden])")].map(e=>e.id).filter(Boolean);if(document.getElementById("shw"))ov.push("shw");
- return {v:S.view,o:S.open||null,p:S.place||null,st:S.st||null,mz:S.mz||null,zg:S.zg||null,fs:S.fs?1:0,cm:S.calMode||null,ov:ov.sort()}}
+ return {v:S.view,o:S.open||null,fu:S.open&&S.full?1:0,p:S.place||null,st:S.st||null,mz:S.mz||null,zg:S.zg||null,fs:S.fs?1:0,cm:S.calMode||null,ov:ov.sort()}}
 const bkKey=x=>JSON.stringify(x);
 function bkPush(k){BK.keys.length=BK.i+1;BK.keys.push(k);BK.i++;try{history.pushState({bk:BK.i,k},"")}catch(x){}}
-function bkSync(){BK.q=0;if(BK.busy)return;const k=bkKey(bkSnap());if(k===BK.keys[BK.i])return;
+function bkSync(){BK.q=0;if(BK.busy)return;const k=bkKey(bkSnap()),rep=BK.rep;BK.rep=0;if(k===BK.keys[BK.i])return;
+ if(rep){BK.keys[BK.i]=k;try{history.replaceState({bk:BK.i,k},"")}catch(x){}return}   /* same step, shown another way (side or full page, next event): Back still returns to the list */
  if(BK.i>0&&k===BK.keys[BK.i-1]){BK.i--;BK.skip++;try{history.back()}catch(x){BK.skip--}return}   /* closed with ✕: same as pressing back */
  const cur=JSON.parse(BK.keys[BK.i]||"{}"),nw=JSON.parse(k);
  if(cur.ov&&cur.ov.some(o=>!nw.ov.includes(o))||(cur.fs&&!nw.fs)){BK.keys[BK.i]=k;try{history.replaceState({bk:BK.i,k},"")}catch(x){}return}   /* left a sheet by choosing something in it: back skips the sheet */
@@ -6509,14 +6588,14 @@ function bkApply(t){BK.busy=1;
  document.querySelectorAll(".md:not([hidden])").forEach(m=>{if(!t.ov.includes(m.id))m.hidden=true});
  if(!t.ov.includes("shw")&&document.getElementById("shw"))shClose(1);
  const onlyPanel=S.view===t.v&&LIGHT.has(t.v)&&(S.st||null)===t.st&&(S.mz||null)===t.mz&&(S.zg||null)===t.zg&&(S.fs?1:0)===t.fs&&(S.calMode||null)===t.cm;
- Object.assign(S,{view:t.v,open:t.o,place:t.p,st:t.st,mz:t.mz,zg:t.zg,fs:t.fs,calMode:t.cm});
+ Object.assign(S,{view:t.v,open:t.o,full:t.fu||0,place:t.p,st:t.st,mz:t.mz,zg:t.zg,fs:t.fs,calMode:t.cm});
  document.body.style.overflow="";if(onlyPanel)lightOpen();else render();
  setTimeout(()=>{BK.keys[BK.i]=bkKey(bkSnap());BK.busy=0},0)}
 addEventListener("popstate",e=>{const st=e.state;if(!st||st.bk==null)return;
  if(BK.skip){BK.skip--;BK.i=st.bk;return}
  BK.i=st.bk;try{bkApply(JSON.parse(st.k))}catch(x){BK.busy=0}});
 function bkInit(){const now=bkSnap();
- if(now.o||now.p){const base=Object.assign({},now,{o:null,p:null});BK.keys=[bkKey(base)];BK.i=0;try{history.replaceState({bk:0,k:BK.keys[0]},"")}catch(x){}bkPush(bkKey(now))}  /* opened from a shared link: back shows the list */
+ if(now.o||now.p){const base=Object.assign({},now,{o:null,p:null,fu:0});BK.keys=[bkKey(base)];BK.i=0;try{history.replaceState({bk:0,k:BK.keys[0]},"")}catch(x){}bkPush(bkKey(now))}  /* opened from a shared link: back shows the list */
  else{BK.keys=[bkKey(now)];BK.i=0;try{history.replaceState({bk:0,k:BK.keys[0]},"")}catch(x){}}
  const _render=render;render=function(){_render.apply(this,arguments);if(!BK.busy)bkQueue()};
  const mo=new MutationObserver(()=>{if(!BK.busy)bkQueue()});
@@ -6538,7 +6617,7 @@ document.addEventListener("keydown",e=>{const r=document.getElementById("rev");i
 /* ---------- start ---------- */
 function liveTick(){const t=iso(new Date());if(t!==TODAY){NOW=new Date();TODAY=t;if(S.sel&&!all().some(v=>v.id===S.sel))S.sel=null;if(S.open&&!all().some(v=>v.id===S.open))S.open=null;TRIP=TRIP.filter(id=>all().some(v=>v.id===id));render()}}
 setInterval(liveTick,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)liveTick()});
-applySet();applyLayout();addEventListener("resize",()=>{if(applyLayout())render()});if(SET.home&&SET.home!=="All"&&CITY[SET.home])S.city=SET.home;
+applySet();applyLayout();addEventListener("resize",()=>{if(applyLayout())render();else if((S.open||S.place)&&dMode()!==($("#drawer").dataset.m||""))lightOpen();else dPos()});if(SET.home&&SET.home!=="All"&&CITY[SET.home])S.city=SET.home;
 deepLink();render();placesLoad();bkInit();tkPause(!!SET.rm);tkShow(true);tkArm();
 
 /* pull down to refresh, for iPhones and the installed app (where the browser doesn't offer it inside the app's scrolling page) */
