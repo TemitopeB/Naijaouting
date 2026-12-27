@@ -1,13 +1,13 @@
 {
  "base": "NGN",
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "rates": {
-  "GBP": 0.000563,
+  "GBP": 0.000564,
   "USD": 0.000716,
-  "EUR": 0.000672,
+  "EUR": 0.000674,
   "CAD": 0.001029,
-  "GHS": 0.008647,
-  "ZAR": 0.012732
+  "GHS": 0.008648,
+  "ZAR": 0.012746
  },
  "source": "ExchangeRate-API",
  "credit": "https://www.exchangerate-api.com"
