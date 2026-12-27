@@ -1,0 +1,56 @@
+{
+ "checked_by": "Claude",
+ "checked_on": "2026-12-27",
+ "events": {
+  "d979u2eqr6g7gbkbcd2c": {
+   "set": {
+    "online": 1,
+    "plat": "Online",
+    "city": "Online",
+    "state": "",
+    "venue": ""
+   },
+   "why": "online event: the Edit first form had saved it as a Lagos event, so it showed on the map"
+  },
+  "f62hs6lk3qg7j6a5j47s": {
+   "set": {
+    "online": 1,
+    "plat": "Zoom",
+    "city": "Online",
+    "state": "",
+    "venue": ""
+   },
+   "why": "online event: the Edit first form had saved it as a Lagos event, so it showed on the map"
+  },
+  "k5abepiuh2gcg5m68iid": {
+   "set": {
+    "online": 1,
+    "plat": "Online",
+    "city": "Online",
+    "state": "",
+    "venue": ""
+   },
+   "why": "online event: the Edit first form had saved it as a Lagos event, so it showed on the map"
+  },
+  "nh7kpeuki9d0qdta1utp": {
+   "set": {
+    "online": 1,
+    "plat": "Online",
+    "city": "Online",
+    "state": "",
+    "venue": ""
+   },
+   "why": "online event: the Edit first form had saved it as a Lagos event, so it showed on the map"
+  },
+  "rfsy8xgny9kj5y6h0n7p": {
+   "set": {
+    "online": 1,
+    "plat": "Online",
+    "city": "Online",
+    "state": "",
+    "venue": ""
+   },
+   "why": "online event: the Edit first form had saved it as a Lagos event, so it showed on the map"
+  }
+ }
+}

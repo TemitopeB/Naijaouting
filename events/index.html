@@ -5141,7 +5141,7 @@ $("#form").addEventListener("submit",async e=>{e.preventDefault();const F=e.targ
   const oops=()=>toast("That didn’t save. Check your connection and try again.");
   if(eid){saveEdit(eid,d).catch(oops);toast("Saved. The change is live.")}
   else if(ADMIN&&DB){d.rev=1;d.at=new Date().toISOString();const rs=REVEDIT;REVEDIT=null;{const pv=rs&&PEND.find(x=>x.sid===rs),vr=pv&&orgVer(pv.uid);if(vr)d.vorg=vr.name}const add=DB.collection("events").add(d);add.catch(oops);
-   if(rs){revDrop(rs,add,d).catch(()=>{});toast("Approved and published. It is now on the map.")}else toast("Published. It is now on the map.")}
+   if(rs){revDrop(rs,add,d).catch(()=>{});toast("Approved and published. "+pubWhere(d))}else toast("Published. "+pubWhere(d))}
   else{const on=window.ACCT&&ACCT.orgName?ACCT.orgName():"";const sent=await sendItem("submissions",Object.assign({},d,on?{org:on}:{}));
    if(sent)toast("Sent for review. It will appear on the map once approved.");
    else if(sent===null){await blobDel(upImg);btn.disabled=false;return}
@@ -5206,9 +5206,12 @@ async function orgUnver(uid){const vr=orgVer(uid);if(!vr||!DB)return;try{const e
 function revDrop(sid,saved,d0){const v=PEND.find(x=>x.sid===sid);if(!v||!DB)return Promise.resolve();revHide(sid);return Promise.resolve(saved).then(()=>Promise.all([qDrop("submissions",v),Promise.resolve(saved).then(ref=>outcome(v.uid,v.iid,v.name,"approved",outEv(ref&&ref.id?ref:null,Object.assign({},v,d0||{}))))])).catch(e=>{revUnhide(sid,"submissions");throw e})}
 function revEdit(sid){const v=PEND.find(x=>x.sid===sid);if(!v)return;revLeave();openForm(null);REVEDIT=sid;const E=$("#form").elements,set=(k,val)=>{if(E[k]&&val!=null&&val!=="")E[k].value=val};
  set("name",v.name);if(CAT[v.cat])E.cat.value=v.cat;if(CITY[v.city])E.city.value=v.city;set("venue",v.venue);set("s",v.s);if(v.e&&v.e!==v.s)set("e",v.e);set("time",v.time);if(v.fee&&v.fee!==SEE)set("fee",v.fee);set("about",v.about);{const T=Array.isArray(v.tl)&&v.tl.length?v.tl:null;set("link",T?T[0][1]:v.link);set("linkl",T?T[0][0]:"");tlFill(T?T.slice(1):[])}set("img",v.img);vxFill(vxOf(v));
+ /* an online event stays online: without this the form fell back to Lagos and put it on the map */
+ if(E.online){E.online.checked=revOn(v);onlForm();if(revOn(v)&&E.plat)E.plat.value=PLATS.includes(v.plat)?v.plat:"Online"}
  $("#form h2").textContent="Check and approve";$("#fbtn").textContent="Approve and publish"}
 /* events with a venue and online events are reviewed in separate lists, soonest first */
 let REVT="";
+const pubWhere=v=>v&&v.online?"It is now under Online events.":"It is now on the map.";
 const revOn=v=>!!v.online||/^online$/i.test(String(v.city||"").trim());
 const revSplit=()=>{const o={venue:[],online:[]};PEND.forEach(v=>o[revOn(v)?"online":"venue"].push(v));return o};
 const revTab=()=>{if(REVT)return REVT;const o=revSplit();return !o.venue.length&&o.online.length?"online":"venue"};
@@ -5496,7 +5499,7 @@ function modMsg(id){const v=MSG.find(x=>x.sid===id);if(!v||!DB)return;revHide(id
  qDrop("messages",v).catch(()=>{revUnhide(id,"messages");toast("That didn’t save. Check your connection and try again.")})}
 function moderate(a,id){const isC=a==="dismiss",v=(isC?CORR:PEND).find(x=>x.sid===id);if(!v||!DB)return Promise.resolve();const col=isC?"corrections":"submissions";
  let o=null;if(a==="approve"){o={};["name","cat","s","e","venue","city","state","fee","about","link","tl","img","time","ig","online","plat","vx"].forEach(k=>{if(v[k]!=null&&v[k]!=="")o[k]=v[k]});Object.assign(o,cleanEv(o));if(!o.name||!/^\d{4}-\d{2}-\d{2}$/.test(o.s||"")){toast("This submission is missing a name or date, so it can’t be approved.");return Promise.resolve()}o.rev=1;o.at=new Date().toISOString();const vr=orgVer(v.uid);if(vr)o.vorg=vr.name}
- revHide(id);toast(a==="approve"?"Approved. It is now on the map.":a==="reject"?"Rejected and removed.":"Marked as done.");
+ revHide(id);toast(a==="approve"?"Approved. "+pubWhere(v):a==="reject"?"Rejected and removed.":"Marked as done.");
  /* approve: the event is saved first; the submission is removed only once the event is safely saved */
  const job=(o?DB.collection("events").add(o):Promise.resolve()).then(ref=>Promise.all([qDrop(col,v),!isC&&(a==="approve"||a==="reject")?outcome(v.uid,v.iid,v.name,a==="approve"?"approved":"rejected",outEv(ref,o||v)):null]));
  if(a==="reject")job.then(()=>blobDel(v.img));
