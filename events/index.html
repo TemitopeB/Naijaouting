@@ -3104,7 +3104,7 @@ button.dxk{cursor:pointer}
  <label class="fvenl">Venue<input name="venue" placeholder="Venue and area"></label>
  <div class="fvx" id="fvx"></div><button type="button" class="fvxadd" id="fvxadd"><span aria-hidden="true">+</span> Add another venue <span class="opt">optional</span></button>
  <div class="row2"><label><span class="lt">Start date <span class="rq">Required</span></span><input name="s" type="date" required></label><label><span class="lt">End date <span class="opt">if longer</span></span><input name="e" type="date"></label></div>
- <div class="row2"><label>Time<input name="time" placeholder="e.g. 7pm"></label><label>Entry or price<input name="fee" placeholder="e.g. Free, ₦10,000, Free with RSVP"></label></div>
+ <div class="row2"><label>Time<input name="time" placeholder="e.g. 6pm - 9pm"></label><label>Entry or price<input name="fee" placeholder="e.g. Free, ₦10,000, Free with RSVP"></label></div>
  <div class="row2 ftl1"><label>Official ticket or info link<input name="link" type="url" placeholder="https://"><span class="fuph">Where people buy tickets or register. No resale links.</span></label><label><span class="lt">Button name <span class="opt">optional</span></span><input name="linkl" maxlength="60" placeholder="e.g. Tix.Africa, Regular"></label></div>
  <div class="fvx" id="ftl"></div><button type="button" class="fvxadd" id="ftladd"><span aria-hidden="true">+</span> Add another ticket link <span class="opt">optional</span></button>
  <label>Short description<textarea name="about" rows="3" placeholder="One or two sentences about the event"></textarea></label>
@@ -4838,7 +4838,10 @@ function tlName(u){const h=hostOf(u),K={"tix.africa":"Tix.Africa","eventbrite.co
 /* the main link plus any extra rows → [[name, url], …]; first one stays the main link */
 function tlRead(main,mainName){const rows=[[String(mainName||"").trim(),String(main||"").trim()]].concat([...document.querySelectorAll("#ftl .ftlr")].map(r=>[r.querySelector(".tll").value.trim(),r.querySelector(".tlu").value.trim()]));const seen=new Set();return rows.filter(x=>/^https:\/\//i.test(x[1])&&safeUrl(x[1])&&!seen.has(x[1])&&seen.add(x[1])).slice(0,6).map(x=>[(x[0]||tlName(x[1])).slice(0,60),safeUrl(x[1])])}
 function vxRead(){return [...document.querySelectorAll("#fvx .fvxr")].map(r=>({venue:r.querySelector(".vxv").value.trim(),city:r.querySelector(".vxc").value,s:r.querySelector(".vxs").value||""})).filter(x=>x.venue).map(x=>Object.assign(x,{city:CITY[x.city]?x.city:""}))}
-function cleanEv(o){if(!o||typeof o!=="object")return o;const v=Object.assign({},o);
+/* times always read "6pm - 7pm", however they were typed or imported ("6pm to 7pm", "6pm–7pm") */
+function tDash(t){t=String(t||"");return /\d{4}-\d\d/.test(t)?t:t.replace(/(\d{1,2}(?:[:.]\d{2})?(?:\s*[ap]\.?m\b\.?)?(?:\s*WAT\b)?|\bnoon|\bmidnight)\s*(?:to\b|[-–—])\s*(?=\d|noon\b|midnight\b|dawn\b|late\b)/ig,"$1 - ")}
+document.addEventListener("change",e=>{const i=e.target;if(i&&i.name==="time"&&i.type==="text"&&i.value)i.value=tDash(i.value.trim())});
+function cleanEv(o){if(!o||typeof o!=="object")return o;const v=Object.assign({},o);if(typeof v.time==="string")v.time=tDash(v.time);
  /* "Source: … CONFIRM …" is written for the reviewer. It is kept apart (rnote), shown only in Review, never to visitors */
  if(typeof v.about==="string"){const m=v.about.match(/(?:^|\s)(Source: [\s\S]*)$/);if(m){v.about=v.about.slice(0,m.index).trim();if(!v.rnote)v.rnote=m[1]}}
  if("vx" in v)v.vx=(Array.isArray(v.vx)?v.vx:[]).map(x=>({venue:String(x&&x.venue||"").trim().slice(0,160),city:CITY[x&&x.city]?x.city:"",s:/^\d{4}-\d{2}-\d{2}$/.test(x&&x.s||"")?x.s:""})).filter(x=>x.venue).slice(0,5);
@@ -5254,7 +5257,7 @@ function outEv(ref,o){return ref&&ref.id?{ev:"r"+ref.id,sl:evSlug(o),s:o.s||""}:
 function orgEv(c){return all().find(x=>x.id===c.eid)||all().find(x=>x.name===c.name)}
 function orgOwns(uid,v){return !!v&&((OUTC[uid]||{}).items||[]).some(x=>x.st==="approved"&&x.k!=="chg"&&x.k!=="ver"&&(x.ev?x.ev===v.id:x.sl?x.sl===evSlug(v):x.n===v.name))}
 /* only these details can change, and only in a safe form, whatever the request contains */
-function orgSet(o){const r={},D=/^\d{4}-\d{2}-\d{2}$/;o=o&&typeof o==="object"?o:{};if(D.test(o.s||""))r.s=o.s;if(D.test(o.e||""))r.e=o.e;[["time",60],["venue",160],["fee",80]].forEach(k=>{if(typeof o[k[0]]==="string"&&o[k[0]].trim())r[k[0]]=o[k[0]].trim().slice(0,k[1])});
+function orgSet(o){const r={},D=/^\d{4}-\d{2}-\d{2}$/;o=o&&typeof o==="object"?o:{};if(D.test(o.s||""))r.s=o.s;if(D.test(o.e||""))r.e=o.e;[["time",60],["venue",160],["fee",80]].forEach(k=>{if(typeof o[k[0]]==="string"&&o[k[0]].trim())r[k[0]]=o[k[0]].trim().slice(0,k[1])});if(r.time)r.time=tDash(r.time);
  if(typeof o.link==="string"&&safeUrl(o.link))r.link=safeUrl(o.link);if(/^\/_blob\/s-[0-9a-z]{16,40}$/.test(o.img||""))r.img=o.img;if(typeof o.st==="string"&&Object.prototype.hasOwnProperty.call(STX,o.st))r.st=o.st;return r}
 function orgRow(c){const v=c.kind==="orgver"?null:orgEv(c),own=orgOwns(c.uid,v),vr=orgVer(c.uid),url=safeUrl(c.url),n=((OUTC[c.uid]||{}).items||[]).filter(x=>x.st==="approved"&&!/^(chg|ver)$/.test(x.k||"")).length,b=(a,l,p)=>'<button class="btn'+(p?" p":"")+'" data-a="'+a+'" data-id="'+esc(c.sid)+'">'+l+'</button>';
  let h='<div class="rv rvorg"><b>'+esc(c.kind==="orgver"?c.org||c.name:c.name)+'</b><span class="sm"><span class="rvtag">'+ORGK[c.kind]+'</span> '+esc(c.org||"No name given")+(vr?" · ✓ verified organiser":"")+(c.contact?" · "+esc(c.contact):"")+'</span>';
