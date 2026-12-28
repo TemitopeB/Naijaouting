@@ -247,3 +247,9 @@ Setup (once):
    URL `https://naijaouting-ng.vercel.app/api/notify/` (keep the final slash), header
    `x-notify-secret: <NOTIFY_SECRET>`.
 Optional `NOTIFY_SKIP` (e.g. `sweep,link`) leaves those alert types out.
+
+---
+
+## Copyright
+
+© 2026 NaijaOuting. All rights reserved. The code is public to view, not to reuse. See [LICENSE](LICENSE).
