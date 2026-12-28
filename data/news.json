@@ -1,47 +1,264 @@
 {
-"updated": "28 Dec 2026, 7:00 am WAT",
+"updated": "28 Dec 2026, 3:32 pm WAT",
 "items": [
 {
-"c": "Politics",
-"t": "Bolaji Idowu: Lawyers demand release of detained hairstylist",
+"c": "Security",
+"t": "Tinubu’s Sokoto visit: Police deploy personnel, announce traffic restrictions",
 "s": "Punch",
 "d": "2026-12-28",
-"u": "https://punchng.com/bolaji-idowu-lawyers-demand-release-of-detained-hairstylist/?utm_source=rss.punchng.com&utm_medium=web"
+"u": "https://punchng.com/tinubus-sokoto-visit-police-deploy-personnel-announce-traffic-restrictions/?utm_source=rss.punchng.com&utm_medium=web"
 },
 {
 "c": "Politics",
-"t": "2027: Makinde proposes N200 petrol credit, eight-hour power",
+"t": "Residents protest as seven die in Sagamu crash",
 "s": "Punch",
 "d": "2026-12-28",
-"u": "https://punchng.com/2027-makinde-proposes-n200-petrol-credit-eight-hour-power/?utm_source=rss.punchng.com&utm_medium=web"
+"u": "https://punchng.com/residents-protest-as-seven-die-in-sagamu-crash/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Politics",
+"t": "2027: APC targets North-West votes for Tinubu, receives 300 defectors",
+"s": "Punch",
+"d": "2026-12-28",
+"u": "https://punchng.com/2027-apc-targets-north-west-votes-for-tinubu-receives-300-defectors/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Politics",
+"t": "Ousted Bangladesh PM Hasina denied entry at border",
+"s": "Punch",
+"d": "2026-12-28",
+"u": "https://punchng.com/ousted-bangladesh-pm-hasina-denied-entry-at-border/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Politics",
+"t": "Meet chemistry professor elected Serbia’s president",
+"s": "Punch",
+"d": "2026-12-28",
+"u": "https://punchng.com/meet-chemistry-professor-elected-serbias-president/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Politics",
+"t": "‘Atiku’s presidency has been settled in heavens’ – Kenneth Okonkwo",
+"s": "Vanguard",
+"d": "2026-12-28",
+"u": "https://www.vanguardngr.com/2026/12/atikus-presidency-has-been-settled-in-heavens-kenneth-okonkwo/"
+},
+{
+"c": "Lifestyle",
+"t": "10 countries changing visa and travel rules in 2027",
+"s": "Vanguard",
+"d": "2026-12-28",
+"u": "https://www.vanguardngr.com/2026/12/10-countries-changing-visa-and-travel-rules-in-2027/"
+},
+{
+"c": "Business",
+"t": "Obi’s aide releases Fidelity letter on disputed bank account",
+"s": "Punch",
+"d": "2026-12-28",
+"u": "https://punchng.com/obis-aide-releases-fidelity-letter-on-disputed-bank-account/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Sports",
+"t": "CAF to announce AFCON 2028 host in February 2027",
+"s": "Daily Post",
+"d": "2026-12-28",
+"u": "https://dailypost.ng/2026/12/28/caf-to-announce-afcon-2028-host-in-february-2027/"
 },
 {
 "c": "Security",
-"t": "State police: Falana warns against replicating federal police abuses",
+"t": "Ekiti approves N12.4bn for township roads, airport agriculture",
+"s": "Vanguard",
+"d": "2026-12-28",
+"u": "https://www.vanguardngr.com/2026/12/ekiti-approves-n12-4bn-for-township-roads-airport-agriculture/"
+},
+{
+"c": "Health",
+"t": "Those who did not emerge properly from parties will be excluded from 2027 ballot - Showunmi",
+"s": "Daily Post",
+"d": "2026-12-28",
+"u": "https://dailypost.ng/2026/12/28/2027-if-law-says-you-are-not-on-ballot-you-are-not-on-ballot-showunmi-warns/"
+},
+{
+"c": "Sports",
+"t": "CAF to announce 2028 AFCON host in February, evaluates 2031, 2033 bids",
 "s": "Punch",
 "d": "2026-12-28",
-"u": "https://punchng.com/state-police-falana-warns-against-replicating-federal-police-abuses/?utm_source=rss.punchng.com&utm_medium=web"
+"u": "https://punchng.com/caf-to-announce-2028-afcon-host-in-february-evaluates-2031-2033-bids/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Business",
+"t": "MTN secures NCC approval for N754bn Mafab spectrum acquisition",
+"s": "Punch",
+"d": "2026-12-28",
+"u": "https://punchng.com/mtn-secures-ncc-approval-for-n754bn-mafab-spectrum-acquisition/?utm_source=rss.punchng.com&utm_medium=web"
+},
+{
+"c": "Sports",
+"t": "UEFA gives update on date and time for the 2027 Champions League final",
+"s": "Notjustok",
+"d": "2026-12-28",
+"u": "https://notjustok.com/sports/2027-champions-league-final-kick-off-time/"
+},
+{
+"c": "Health",
+"t": "Ebola toll rises to 7,070 deaths, 14,032 cases",
+"s": "BusinessDay",
+"d": "2026-12-28",
+"u": "https://businessday.ng/health/article/ebola-toll-rises-to-7070-deaths-14032-cases/"
+},
+{
+"c": "Business",
+"t": "NYSC raises bar, foreign-trained graduates face assessment tests",
+"s": "BusinessDay",
+"d": "2026-12-28",
+"u": "https://businessday.ng/education/article/nysc-raises-bar-foreign-trained-graduates-face-assessment-tests/"
 },
 {
 "c": "Security",
-"t": "Gunmen kill 10 in fresh Benue attack",
-"s": "Punch",
+"t": "Residents Protest Death Of Seven Killed In Sagamu Expressway Crash, Ogun Govt Orders Investigation",
+"s": "Channels TV",
 "d": "2026-12-28",
-"u": "https://punchng.com/gunmen-kill-10-in-fresh-benue-attack/?utm_source=rss.punchng.com&utm_medium=web"
+"u": "https://www.channelstv.com/2026/12/28/residents-protest-as-seven-killed-on-sagamu-expressway-ogun-govt-orders-investigation/"
 },
 {
-"c": "Politics",
-"t": "FG bars MDAs from proposing new projects in 2027",
-"s": "Punch",
+"c": "Sports",
+"t": "CAF to announce 2028 AFCON host before February ends",
+"s": "Vanguard",
 "d": "2026-12-28",
-"u": "https://punchng.com/fg-bars-mdas-from-proposing-new-projects-in-2027/?utm_source=rss.punchng.com&utm_medium=web"
+"u": "https://www.vanguardngr.com/2026/12/caf-to-announce-2028-afcon-host-before-february-ends/"
+},
+{
+"c": "Security",
+"t": "Russia, China, Iran, others condemn US military strikes on Cuba",
+"s": "Vanguard",
+"d": "2026-12-28",
+"u": "https://www.vanguardngr.com/2026/12/russia-china-iran-others-condemn-us-military-strikes-on-cuba/"
+},
+{
+"c": "Health",
+"t": "Seven dead, 201 hospitalised as cholera spreads across three Nasarawa communities",
+"s": "Daily Post",
+"d": "2026-12-28",
+"u": "https://dailypost.ng/2026/12/28/cholera-outbreak-kills-seven-hospitalises-201-in-nasarawa-communities/"
+},
+{
+"c": "Entertainment",
+"t": "Mikel Arteta expresses disappointment following draw against Crystal Palace",
+"s": "Notjustok",
+"d": "2026-12-28",
+"u": "https://notjustok.com/sports/mikel-arteta-draw-against-crystal-palace/"
+},
+{
+"c": "Sports",
+"t": "Guinea head coach Duarte resigns over unpaid salaries",
+"s": "Daily Post",
+"d": "2026-12-28",
+"u": "https://dailypost.ng/2026/12/28/guinea-head-coach-duarte-resigns-over-unpaid-salaries/"
+},
+{
+"c": "Business",
+"t": "The world is returning to the law of the strong",
+"s": "BusinessDay",
+"d": "2026-12-28",
+"u": "https://businessday.ng/opinion/article/the-world-is-returning-to-the-law-of-the-strong/"
+},
+{
+"c": "Security",
+"t": "Gunmen attack Benue commissioner’s home, shoot sister",
+"s": "Daily Post",
+"d": "2026-12-28",
+"u": "https://dailypost.ng/2026/12/28/gunmen-attack-benue-commissioners-home-shoot-sister/"
 },
 {
 "c": "Economy",
-"t": "Dollar to Naira exchange rate today, December 28, 2026",
+"t": "2027: Why Tinubu will secure re-election in Imo – Budget Minister Uzoka-Anite",
+"s": "Daily Post",
+"d": "2026-12-28",
+"u": "https://dailypost.ng/2026/12/28/2027-why-tinubu-will-secure-re-election-in-imo-budget-minister/"
+},
+{
+"c": "Entertainment",
+"t": "The Four becomes fastest Nollywood film to gross ₦1bn in 18 days",
 "s": "Vanguard",
 "d": "2026-12-28",
-"u": "https://www.vanguardngr.com/2026/12/dollar-to-naira-exchange-rate-today-december-28-2026/"
+"u": "https://www.vanguardngr.com/2026/12/the-four-becomes-fastest-nollywood-film-to-gross-%e2%82%a61bn-in-18-days/"
+},
+{
+"c": "Economy",
+"t": "N35.3trn Borrowing: How local investors help FG deal with budget deficit",
+"s": "Vanguard",
+"d": "2026-12-28",
+"u": "https://www.vanguardngr.com/2026/12/local-investors-help-fg-deal-with-budget-deficit/"
+},
+{
+"c": "Entertainment",
+"t": "#BN2026Epilogues: Ololade Okelana Reflects on Her Growth and Achievements as a Marketing Manager",
+"s": "BellaNaija",
+"d": "2026-12-28",
+"u": "https://www.bellanaija.com/2026/12/bn2026epilogues-ololade-okelana-reflects-on-her-growth-and-achievements-as-a-marketing-manager-in-2026/"
+},
+{
+"c": "Entertainment",
+"t": "Bimbo Ademoye’s new film hits 25m YouTube views in 48 hours",
+"s": "Vanguard Entertainment",
+"d": "2026-12-28",
+"u": "https://www.vanguardngr.com/2026/12/bimbo-ademoyes-new-film-hits-25m-youtube-views-in-48-hours/"
+},
+{
+"c": "Entertainment",
+"t": "Money Lyrics by Abefe",
+"s": "Notjustok",
+"d": "2026-12-28",
+"u": "https://notjustok.com/uncategorized/money-lyrics-by-abefe/"
+},
+{
+"c": "Health",
+"t": "SPECIAL REPORT: Kaduna communities where inadequate health facilities put pregnant women at risk",
+"s": "Premium Times",
+"d": "2026-12-28",
+"u": "https://www.premiumtimesng.com/health/health-investigations/935240-special-report-kaduna-communities-where-inadequate-health-facilities-put-pregnant-women-at-risk.html"
+},
+{
+"c": "Entertainment",
+"t": "Silly Talk Lyrics by Lyta",
+"s": "Notjustok",
+"d": "2026-12-28",
+"u": "https://notjustok.com/lyrics/silly-talk-lyrics-by-lyta/"
+},
+{
+"c": "Entertainment",
+"t": "GBOSA! Lyrics by JELEEL!",
+"s": "Notjustok",
+"d": "2026-12-28",
+"u": "https://notjustok.com/lyrics/gbosa-lyrics-by-jeleel/"
+},
+{
+"c": "Entertainment",
+"t": "Adekunle Gold defends legal action over daughter’s death claims",
+"s": "Vanguard Entertainment",
+"d": "2026-12-28",
+"u": "https://www.vanguardngr.com/2026/12/adekunle-gold-defends-legal-action-over-daughters-death-claims/"
+},
+{
+"c": "Entertainment",
+"t": "BADDIE Lyrics by Uncle Waffles, Skillibeng & Ice Beats Slide",
+"s": "Notjustok",
+"d": "2026-12-28",
+"u": "https://notjustok.com/lyrics/baddie-lyrics-by-uncle-waffles-skillibeng-ice-beats-slide/"
+},
+{
+"c": "Entertainment",
+"t": "Zombie Lyrics by Kwesi Arthur",
+"s": "Notjustok",
+"d": "2026-12-28",
+"u": "https://notjustok.com/lyrics/zombie-lyrics-by-kwesi-arthur/"
+},
+{
+"c": "Sports",
+"t": "NPFL Preview: Kano Pillars host Rivers United in blockbuster top-of-the-table clash",
+"s": "Premium Times",
+"d": "2026-12-28",
+"u": "https://www.premiumtimesng.com/news/more-news/935211-npfl-preview-kano-pillars-host-rivers-united-in-blockbuster-top-of-the-table-clash.html"
 },
 {
 "c": "Economy",
@@ -51,83 +268,6 @@
 "u": "https://www.premiumtimesng.com/opinion/935201-five-tests-the-2027-budget-must-pass-by-posi-olatubosun.html"
 },
 {
-"c": "Politics",
-"t": "EDITORIAL: Mahamid Arabs in Yobe: A potential security nightmare?",
-"s": "Premium Times",
-"d": "2026-12-28",
-"u": "https://www.premiumtimesng.com/news/headlines/935202-editorial-mahamid-arabs-in-yobe-a-potential-security-nightmare.html"
-},
-{
-"c": "Politics",
-"t": "May we rethink the NYSC scheme?, By Uddin Ifeanyi",
-"s": "Premium Times",
-"d": "2026-12-28",
-"u": "https://www.premiumtimesng.com/opinion/935194-may-we-rethink-the-nysc-scheme-by-uddin-ifeanyi.html"
-},
-{
-"c": "Economy",
-"t": "Budget: Obasa urges scrutiny amid access concerns",
-"s": "Punch",
-"d": "2026-12-28",
-"u": "https://punchng.com/budget-obasa-urges-scrutiny-amid-access-concerns/?utm_source=rss.punchng.com&utm_medium=web"
-},
-{
-"c": "Business",
-"t": "AI films threaten Nollywood’s business model",
-"s": "Punch",
-"d": "2026-12-28",
-"u": "https://punchng.com/ai-films-threaten-nollywoods-business-model/?utm_source=rss.punchng.com&utm_medium=web"
-},
-{
-"c": "Business",
-"t": "Festive food stampede exposes worsening cost-of-living crisis",
-"s": "BusinessDay",
-"d": "2026-12-28",
-"u": "https://businessday.ng/news-2/article/festive-food-stampede-exposes-worsening-cost-of-living-crisis/"
-},
-{
-"c": "Health",
-"t": "Review: How Nigeria confronted Ebola threat, unlocked $2.8bn in health aid, attracted pharma investments",
-"s": "BusinessDay",
-"d": "2026-12-28",
-"u": "https://businessday.ng/health/article/review-how-nigeria-confronted-ebola-threat-unlocked-2-8bn-in-health-aid-attracted-pharma-investments/"
-},
-{
-"c": "Economy",
-"t": "Weak project readiness, investor concerns undermine states’ bid to attract FDI",
-"s": "BusinessDay",
-"d": "2026-12-28",
-"u": "https://businessday.ng/business-economy/article/weak-project-readiness-investor-concerns-undermine-states-bid-to-attract-fdi/"
-},
-{
-"c": "Business",
-"t": "Africa’s digital expansion leaves nearly a billion people disconnected",
-"s": "BusinessDay",
-"d": "2026-12-28",
-"u": "https://businessday.ng/technology/article/africa-has-the-cell-towers-but-906m-people-still-cannot-get-online/"
-},
-{
-"c": "Business",
-"t": "Tech firms turn to high seas to set up data centres",
-"s": "Vanguard",
-"d": "2026-12-28",
-"u": "https://www.vanguardngr.com/2026/12/tech-firms-turn-to-high-seas-to-set-up-data-centres/"
-},
-{
-"c": "Sports",
-"t": "TFF, Gaziantep mourn ex-Olympic Eagles player Bitok",
-"s": "Punch",
-"d": "2026-12-28",
-"u": "https://punchng.com/tff-gaziantep-mourn-ex-olympic-eagles-player-bitok/?utm_source=rss.punchng.com&utm_medium=web"
-},
-{
-"c": "Economy",
-"t": "Yuletide: Nigerians slash Christmas spending ahead of post-election uncertainty",
-"s": "Vanguard",
-"d": "2026-12-28",
-"u": "https://www.vanguardngr.com/2026/12/yuletide-nigerians-slash-christmas-spending-ahead-of-post-election-uncertainty/"
-},
-{
 "c": "Business",
 "t": "Diane Russet Earns First Class Honours in Business Management From the University of Buckingham",
 "s": "BellaNaija",
@@ -135,151 +275,11 @@
 "u": "https://www.bellanaija.com/2026/12/diane-russet-first-class-university-of-buckingham/"
 },
 {
-"c": "Health",
-"t": "Bakura has benefited from projects in health, education, infrastructure, security worth N30bn- Gov Lawal",
-"s": "Premium Times",
-"d": "2026-12-28",
-"u": "https://www.premiumtimesng.com/promoted/935184-bakura-has-benefited-from-projects-in-health-education-infrastructure-security-worth-n30bn-gov-lawal.html"
-},
-{
-"c": "Security",
-"t": "Pension: Restoring dignity, rewarding police service, securing futures",
-"s": "Vanguard",
-"d": "2026-12-28",
-"u": "https://www.vanguardngr.com/2026/12/pension-restoring-dignity-rewarding-police-service-securing-futures/"
-},
-{
-"c": "Security",
-"t": "NSITF pays N404.8m to families of deceased, injured Police, Customs officers",
-"s": "Vanguard",
-"d": "2026-12-28",
-"u": "https://www.vanguardngr.com/2026/12/nsitf-pays-n404-8m-to-families-of-deceased-injured-police-customs-officers/"
-},
-{
-"c": "Sports",
-"t": "Disasi Scores Late Equaliser As Struggling Palace Hold Arsenal To A Draw",
-"s": "Channels TV",
-"d": "2026-12-27",
-"u": "https://www.channelstv.com/2026/12/27/disasi-scores-late-equaliser-as-struggling-palace-hold-arsenal-to-a-draw/"
-},
-{
-"c": "Security",
-"t": "Niger Police warn against unsafe festive season giveaways, direct organisers to notify command",
-"s": "Daily Post",
-"d": "2026-12-27",
-"u": "https://dailypost.ng/2026/12/27/niger-police-warn-against-unsafe-festive-season-giveaways-direct-organisers-to-notify-command/"
-},
-{
-"c": "Entertainment",
-"t": "'I have no regret supporting Peter Obi' - Comedian AY",
-"s": "Daily Post",
-"d": "2026-12-27",
-"u": "https://dailypost.ng/2026/12/27/i-have-no-regret-supporting-peter-obi-comedian-ay/"
-},
-{
 "c": "Lifestyle",
 "t": "How to Make Creamy Nigerian Coleslaw at Home Using KikiFoodies’ Easy Recipe",
 "s": "BellaNaija",
 "d": "2026-12-27",
 "u": "https://www.bellanaija.com/2026/12/how-to-make-creamy-nigerian-coleslaw-kikifoodies/"
-},
-{
-"c": "Lifestyle",
-"t": "Turkey: Why Osimhen travelled to Germany",
-"s": "Daily Post",
-"d": "2026-12-27",
-"u": "https://dailypost.ng/2026/12/27/turkey-why-osimhen-travelled-to-germany/"
-},
-{
-"c": "Sports",
-"t": "Man Utd Beat Forest To Climb Out Of Premier League Relegation Zone",
-"s": "Channels TV",
-"d": "2026-12-27",
-"u": "https://www.channelstv.com/2026/12/27/man-utd-beat-forest-to-climb-out-of-premier-league-relegation-zone/"
-},
-{
-"c": "Health",
-"t": "CPPE projects 5.5% GDP growth for Nigeria in 2027, warns of election risks",
-"s": "Premium Times",
-"d": "2026-12-27",
-"u": "https://www.premiumtimesng.com/business/business-news/935166-cppe-projects-5-5-gdp-growth-for-nigeria-in-2027-warns-of-election-risks.html"
-},
-{
-"c": "Health",
-"t": "Man who lies about everything cannot be trusted to lead Nigeria - APC tackles Obi",
-"s": "Daily Post",
-"d": "2026-12-27",
-"u": "https://dailypost.ng/2026/12/27/man-who-lies-about-everything-cannot-be-trusted-to-lead-nigeria-apc-tackles-obi/"
-},
-{
-"c": "Sports",
-"t": "Joao Pedro Hat-Trick Inspires Chelsea’s Win Over Coventry",
-"s": "Channels TV",
-"d": "2026-12-27",
-"u": "https://www.channelstv.com/2026/12/27/joao-pedro-hat-trick-inspires-chelseas-win-over-coventry/"
-},
-{
-"c": "Entertainment",
-"t": "Xabi Alonso showers praise on Joao Pedro hat-trick performance",
-"s": "Notjustok",
-"d": "2026-12-27",
-"u": "https://notjustok.com/sports/xabi-alonso-showers-praise-on-joao-pedro-hat-trick-performance/"
-},
-{
-"c": "Lifestyle",
-"t": "[IN PICTURES] Victony Brings Out FOLA, Patoranking At Lagos Bonfire Experience",
-"s": "Channels TV",
-"d": "2026-12-27",
-"u": "https://www.channelstv.com/2026/12/27/in-pictures-victony-brings-out-fola-patoranking-at-lagos-bonfire-experience/"
-},
-{
-"c": "Entertainment",
-"t": "#BN2026Epilogues: 2026 Taught Kehinde Ajose Resilience and Deepened His Faith in God",
-"s": "BellaNaija",
-"d": "2026-12-27",
-"u": "https://www.bellanaija.com/2026/12/bn-2026-epilogues-kehinde-ajose/"
-},
-{
-"c": "Entertainment",
-"t": "Big Brother Naija Stars Went All Out for Their 2026 Christmas Photoshoots",
-"s": "BellaNaija",
-"d": "2026-12-27",
-"u": "https://www.bellanaija.com/2026/12/big-brother-naija-stars-2026-christmas-photoshoot-looks/"
-},
-{
-"c": "Lifestyle",
-"t": "“Habibi, Let’s Go to Dubai!” || Follow Ahmad’s Travel to Dubai for the World Sports Summit",
-"s": "BellaNaija",
-"d": "2026-12-27",
-"u": "https://www.bellanaija.com/2026/12/ahmad-dubai-world-sports-summit/"
-},
-{
-"c": "Entertainment",
-"t": "Omotola Jalade-Ekeinde Swapped Crimson Velvet for Bronze Asooke at Meraiah’s Wedding",
-"s": "BellaNaija",
-"d": "2026-12-27",
-"u": "https://www.bellanaija.com/2026/12/omotola-jalade-ekeinde-bronze-asooke-meraiah-wedding-second-look/"
-},
-{
-"c": "Entertainment",
-"t": "#BN2026Epilogues: In 2026, Elizabeth Agboola Turned Possibilities into Reality",
-"s": "BellaNaija",
-"d": "2026-12-27",
-"u": "https://www.bellanaija.com/2026/12/bn-2026-epilogues-elizabeth-agboola/"
-},
-{
-"c": "Health",
-"t": "11 women who defined Nollywood in 2026",
-"s": "Vanguard Entertainment",
-"d": "2026-12-27",
-"u": "https://www.vanguardngr.com/2026/12/11-women-who-defined-nollywood-in-2026/"
-},
-{
-"c": "Entertainment",
-"t": "Funke Akindele, Toyin Abraham, Mo Abudu in battle for Nollywood’s December box office",
-"s": "Vanguard Entertainment",
-"d": "2026-12-27",
-"u": "https://www.vanguardngr.com/2026/12/funke-akindele-toyin-abraham-mo-abudu-in-battle-for-nollywoods-december-box-office/"
 }
 ]
 }
